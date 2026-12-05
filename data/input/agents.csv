@@ -1,37 +1,23 @@
 id_agent,grade,cout_heure,disponibilite,competence_securite,vacations_autorisees
-AG01,Brigadier,21.93,1;3;5;6;7,2,matin;soir;nuit
-AG02,Chef de poste,25.27,1;2;4;5;6,3,matin;soir;nuit
-AG03,Surveillant,14.59,2;3;4;5;7,1,matin;soir;nuit
-AG04,Surveillant,15.09,4;5;6;7,2,matin;soir;nuit
-AG05,Surveillant,16.75,1;2;4;5;6;7,2,matin;soir;nuit
-AG06,Major,30.33,1;2;3;4;5;6,3,matin;soir
-AG07,Brigadier,19.04,2;3;4;5;6,3,matin;soir;nuit
-AG08,Brigadier,19.14,1;2;3;5,3,matin;soir;nuit
-AG09,Surveillant,17.34,1;2;3;5;6;7,2,matin;soir
-AG10,Chef de poste,24.57,1;2;3;5;6;7,3,matin;soir
-AG11,Brigadier,19.97,1;2;3;5;7,3,matin;soir;nuit
-AG12,Surveillant,14.86,1;2;3;4;6,1,matin;soir
-AG13,Chef de poste,22.62,1;2;3;4;5;7,3,matin;soir;nuit
-AG14,Brigadier,19.97,1;3;4;5;6;7,3,matin;soir
-AG15,Brigadier,19.47,1;2;3;4;5;6;7,2,matin;soir;nuit
-AG16,Brigadier,21.37,2;4;5;7,2,matin;soir
-AG17,Surveillant,14.04,2;3;4;5;6;7,2,matin;soir
-AG18,Brigadier,19.2,1;2;3;4;5,2,matin;soir;nuit
-AG19,Surveillant,17.69,1;2;3;6;7,2,matin;soir
-AG20,Brigadier,20.03,1;2;3;4;6;7,3,matin;soir;nuit
-AG21,Brigadier,19.0,1;3;5;6;7,3,matin;soir;nuit
-AG22,Surveillant,16.14,1;2;3;4;5;6;7,2,matin;soir
-AG23,Chef de poste,23.94,2;3;4;5;6;7,3,soir;nuit
-AG24,Chef de poste,25.16,1;2;3;4;6;7,3,matin;soir
-AG25,Surveillant,15.16,1;2;3;4;5;6,2,matin;soir;nuit
-AG26,Surveillant,14.86,1;3;4;5;6;7,1,soir;nuit
-AG27,Surveillant,14.07,1;2;4;5;6;7,2,matin;soir;nuit
-AG28,Chef de poste,22.09,1;2;4;6,3,matin;soir;nuit
-AG29,Surveillant,15.3,1;2;3;5;6;7,2,matin;soir;nuit
-AG30,Major,29.28,1;2;4;5;7,3,matin;soir;nuit
-AG31,Surveillant,17.21,2;3;4;5;6;7,2,matin;soir;nuit
-AG32,Brigadier,21.04,2;3;4;5;6;7,2,matin;soir;nuit
-AG33,Chef de poste,26.51,1;3;4;5;6;7,3,matin;soir;nuit
-AG34,Surveillant,16.02,2;4;5;6,1,matin;soir;nuit
-AG35,Surveillant,16.6,1;4;5;6;7,2,matin;soir;nuit
-AG36,Major,29.01,1;2;3;4;5;6;7,3,soir;nuit
+AG01,Brigadier,18.43,1;2;3;5;6,2,matin;soir;nuit
+AG02,Surveillant,17.58,1;2;4;5;6,2,matin;soir;nuit
+AG03,Surveillant,15.92,1;2;4;5;6;7,1,matin;soir
+AG04,Surveillant,15.73,1;3;4;5;7,2,matin;soir;nuit
+AG05,Surveillant,14.13,1;3;4;5;6;7,2,matin;soir;nuit
+AG06,Brigadier,21.37,2;3;4;6;7,3,matin;soir;nuit
+AG07,Brigadier,21.73,2;3;4;5;6;7,2,matin;soir;nuit
+AG08,Surveillant,16.75,1;2;3;5;6;7,2,matin;soir;nuit
+AG09,Major,30.57,1;2;3;4;5;6,3,matin;soir;nuit
+AG10,Brigadier,21.91,1;2;4;5;6;7,2,matin;soir;nuit
+AG11,Brigadier,19.0,1;3;4;5;7,3,matin;soir;nuit
+AG12,Chef de poste,23.96,1;3;4;5;6;7,3,matin;soir;nuit
+AG13,Brigadier,21.19,1;2;3;4;6;7,3,matin;soir;nuit
+AG14,Brigadier,19.82,2;3;4;5;6;7,2,matin;soir;nuit
+AG15,Surveillant,16.95,1;2;3;5;6,1,matin;soir;nuit
+AG16,Surveillant,17.22,1;2;3;4;5;6,2,matin;soir;nuit
+AG17,Brigadier,20.61,1;2;4;5;6;7,3,soir;nuit
+AG18,Surveillant,16.53,1;2;3;4;5;7,2,matin;soir;nuit
+AG19,Surveillant,15.96,1;3;4;5;6;7,2,matin;soir;nuit
+AG20,Surveillant,15.66,1;2;3;4;6;7,2,matin;soir;nuit
+AG21,Brigadier,20.04,2;3;5;6;7,2,matin;soir;nuit
+AG22,Chef de poste,24.54,1;2;3;5;6;7,3,matin;soir;nuit

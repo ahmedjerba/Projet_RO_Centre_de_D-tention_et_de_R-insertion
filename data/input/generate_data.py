@@ -5,8 +5,8 @@ generate_data.py : générateur UNIQUE des données du projet RO
 Centre de Détention et Réinsertion Sociale (CDRS)
 
 Usage (depuis la racine du dépôt) :
-    python data/input/generate_data.py                  # base : 180 résidents
-    python data/input/generate_data.py --residents 216  # scénario M1 « +20 % »
+    python data/input/generate_data.py                  # base : 100 résidents
+    python data/input/generate_data.py --residents 120  # scénario M1 « +20 % »
     python data/input/generate_data.py --out /tmp/test  # écrire ailleurs
 
 Principes
@@ -14,11 +14,21 @@ Principes
 * Aucune dépendance externe (bibliothèque standard uniquement).
 * Reproductible : seed fixe. Chaque module a son propre sous-générateur
   (seed + étiquette), donc modifier un module ne change pas les autres.
-* Population emboîtée : avec --residents 216, les 180 premiers résidents
-  (et leurs incompatibilités) sont IDENTIQUES à la base ; seuls 36 s'ajoutent.
+* Population emboîtée : avec --residents 120, les 100 premiers résidents
+  (et leurs incompatibilités) sont IDENTIQUES à la base ; seuls 20 s'ajoutent.
 * Cohérence : residents.csv est généré en premier ; M3, M4 et M7 réutilisent
   les mêmes id_resident.
 * Faisabilité par construction + validation (fonction valider_donnees()).
+* TAILLE DES MODÈLES : les volumes sont dimensionnés pour que CHAQUE modèle Gurobi
+  (8 modules, scénarios du guide inclus) reste sous la limite de la licence d'essai
+  (pip install gurobipy : 2000 variables ET 2000 contraintes linéaires). La
+  validation affiche le pire cas de chaque module et refuse toute configuration
+  dépassant 1800 (marge de 10 %). Les hypothèses d'écriture des modèles sont
+  décrites dans la section « TAILLE DES MODÈLES GUROBI » ci-dessous : en
+  particulier, ne créer que les variables possibles (M1, M2, M6) au lieu de
+  créer toutes les variables puis de les fixer à 0 (elles seraient comptées).
+* Si vous modifiez CONFIG (nombre de résidents, d'agents, de transferts...),
+  relancez le script : la validation signale tout dépassement.
 
 Organisation : une fonction par module
     generer_m1 : residents, unites, compatibilite
@@ -53,20 +63,23 @@ from datetime import date, timedelta
 # ════════════════════════════════════════════════════════════════════
 CONFIG = {
     "seed": 42,
-    "n_residents": 180,            # base du guide ; scénario +20 % = 216
-    "n_reference": 180,            # dimensionnement physique du centre
+    "n_residents": 100,            # base ; scénario +20 % = 120 (--residents 120)
+    "n_reference": 100,            # dimensionnement physique du centre
     "marge_capacite": 1.10,        # capacité >= 1.10 x (1.2 x n_reference)
     "date_reference": date(2026, 12, 1),   # « aujourd'hui » des données
     "debut_semaine": date(2026, 12, 7),    # lundi de la semaine planifiée
-    "nb_agents": 36,
-    "nb_transferts": 28,
-    "budget_total": 150000.0,      # budget hebdomadaire total (M8)
+    "nb_agents": 22,
+    "nb_transferts": 20,
+    "budget_total": 88000.0,       # budget hebdomadaire total (M8)
     "part_max_securite": 0.45,     # plafond réglementaire (M8, C4)
     # Rivalités entre factions (M1, C5)
-    "nb_factions": 8,
-    "proba_faction": 0.35,
-    "nb_paires_factions_rivales": 5,
-    "proba_conflit_individuel": 0.12,
+    "nb_factions": 6,
+    "proba_faction": 0.27,
+    "nb_paires_factions_rivales": 3,
+    "proba_conflit_individuel": 0.10,
+    # Limite de la licence Gurobi d'essai (pip install gurobipy)
+    "limite_gurobi": 2000,         # 2000 variables ET 2000 contraintes linéaires
+    "seuil_securite": 1800,        # on exige <= 1800 (marge de 10 %) pour tout module
 }
 
 JOURS = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"]
@@ -116,12 +129,14 @@ def hhmm(minutes):
 # M1 : AFFECTATION RÉSIDENTS → UNITÉS (PLNE)
 # ════════════════════════════════════════════════════════════════════
 # Plan physique du centre : (niveau_securite, nombre d'unités) par aile.
+# NB : l'aile B contient 2 unités de niveau 5 (quartier d'isolement) pour que le
+# scénario M1 « niveau de sécurité de l'aile C réduit d'un cran » reste faisable.
 PLAN_UNITES = {
-    "A": [(1, 4), (2, 6), (3, 6)],     # aile ouverte      : 16 unités
-    "B": [(3, 5), (4, 10)],            # aile intermédiaire : 15 unités
-    "C": [(4, 4), (5, 10)],            # aile haute sécurité: 14 unités
+    "A": [(1, 2), (2, 2), (3, 3)],     # aile ouverte       :  7 unités
+    "B": [(3, 2), (4, 2), (5, 2)],     # aile intermédiaire :  6 unités
+    "C": [(4, 2), (5, 4)],             # aile haute sécurité:  6 unités
 }
-NB_UNITES_MEDICALISEES = {"A": 4, "B": 4, "C": 4}
+NB_UNITES_MEDICALISEES = {"A": 2, "B": 2, "C": 2}
 
 
 def _poids_profil(age):
@@ -205,7 +220,7 @@ def generer_unites(cfg):
                 unites.append({
                     "aile": aile,
                     "niveau_securite": niveau,
-                    "capacite_max": choix_pondere(rng, [4, 5, 6, 7], [1, 4, 4, 1]),
+                    "capacite_max": choix_pondere(rng, [5, 6, 7, 8], [1, 3, 3, 1]),
                     "equipement_medical": 0,
                 })
     # Unités médicalisées : réparties par aile, avec des niveaux élevés couverts
@@ -215,8 +230,10 @@ def generer_unites(cfg):
         if aile == "C":      # 2 unités de niveau 5 médicalisées au minimum
             n5 = [k for k in idx if unites[k]["niveau_securite"] == 5]
             choisies.update(rng.sample(n5, 2))
-        if aile == "B":      # au moins 1 unité de niveau 4
+        if aile == "B":      # 1 unité de niveau 5 + 1 de niveau 4 (scénario « C réduit »)
+            n5 = [k for k in idx if unites[k]["niveau_securite"] == 5]
             n4 = [k for k in idx if unites[k]["niveau_securite"] == 4]
+            choisies.update(rng.sample(n5, 1))
             choisies.update(rng.sample(n4, 1))
         reste = [k for k in idx if k not in choisies]
         rng.shuffle(reste)
@@ -228,7 +245,7 @@ def generer_unites(cfg):
     cible = math.ceil(cfg["marge_capacite"] * 1.2 * cfg["n_reference"])
     while sum(u["capacite_max"] for u in unites) < cible:
         k = rng.randrange(len(unites))
-        if unites[k]["capacite_max"] < 7:
+        if unites[k]["capacite_max"] < 8:
             unites[k]["capacite_max"] += 1
     unites.sort(key=lambda u: (u["aile"], u["niveau_securite"]))
     for k, u in enumerate(unites, start=1):
@@ -292,10 +309,15 @@ def generer_m2(cfg, out_dir):
     for k in range(1, cfg["nb_agents"] + 1):
         grade, _, (lo, hi), comps = choix_pondere(
             rng, GRADES, [g[1] for g in GRADES])
-        nb_jours = choix_pondere(rng, [7, 6, 5, 4], [10, 55, 30, 5])
-        jours = sorted(rng.sample(range(1, 8), nb_jours))
+        nb_jours = choix_pondere(rng, [7, 6, 5], [10, 60, 30])
+        # Jours de repos répartis par ROTATION : la disponibilité de chaque jour reste
+        # équilibrée, donc le scénario « -15 % d'agents » reste faisable quels que
+        # soient les agents retirés.
+        debut = (3 * k) % 7
+        repos = {(debut + 3 * m) % 7 + 1 for m in range(7 - nb_jours)}
+        jours = [j for j in range(1, 8) if j not in repos]
         vac = choix_pondere(rng, ["matin;soir;nuit", "matin;soir", "soir;nuit"],
-                            [72, 18, 10])
+                            [85, 10, 5])
         agents.append({
             "id_agent": f"AG{k:02d}",
             "grade": grade,
@@ -312,7 +334,7 @@ def generer_m2(cfg, out_dir):
     k = 1
     for vac, cfmin, cfmax, emax in [("matin", 120, 180, 8), ("soir", 140, 200, 8),
                                     ("nuit", 220, 300, 6)]:
-        for _ in range(4):
+        for _ in range(2):
             equipes.append({
                 "id_equipe": f"E{k:02d}", "type_vacation": vac,
                 "cout_fixe_lancement": int(round(rng.uniform(cfmin, cfmax), -1)),
@@ -324,9 +346,9 @@ def generer_m2(cfg, out_dir):
                 "effectif_min", "effectif_max"], equipes)
 
     ailes = [
-        {"id_aile": "A", "niveau_surveillance_requis": 2, "nb_agents_min_par_vacation": 3},
-        {"id_aile": "B", "niveau_surveillance_requis": 3, "nb_agents_min_par_vacation": 4},
-        {"id_aile": "C", "niveau_surveillance_requis": 5, "nb_agents_min_par_vacation": 5},
+        {"id_aile": "A", "niveau_surveillance_requis": 2, "nb_agents_min_par_vacation": 2},
+        {"id_aile": "B", "niveau_surveillance_requis": 3, "nb_agents_min_par_vacation": 2},
+        {"id_aile": "C", "niveau_surveillance_requis": 5, "nb_agents_min_par_vacation": 3},
     ]
     ecrire_csv(out_dir, "ailes.csv",
                ["id_aile", "niveau_surveillance_requis", "nb_agents_min_par_vacation"], ailes)
@@ -632,15 +654,11 @@ DESTINATIONS = [
     ("D01", "Tribunal de première instance de Sousse", "tribunal", 35.8256, 10.6084),
     ("D02", "Tribunal de première instance de Monastir", "tribunal", 35.7770, 10.8262),
     ("D03", "Tribunal de première instance de Mahdia", "tribunal", 35.5047, 11.0622),
-    ("D04", "Tribunal de première instance de Kairouan", "tribunal", 35.6781, 10.0963),
-    ("D05", "Tribunal de première instance de Tunis", "tribunal", 36.8065, 10.1815),
-    ("D06", "Hôpital universitaire de Sousse", "hopital", 35.8128, 10.5870),
-    ("D07", "Hôpital régional de Monastir", "hopital", 35.7643, 10.8113),
-    ("D08", "Hôpital régional de Mahdia", "hopital", 35.5090, 11.0560),
-    ("D09", "Hôpital universitaire de Sfax", "hopital", 34.7406, 10.7603),
-    ("D10", "Établissement pénitentiaire de Nabeul", "autre_centre", 36.4513, 10.7357),
-    ("D11", "Établissement pénitentiaire de Sfax", "autre_centre", 34.7398, 10.7600),
-    ("D12", "Établissement pénitentiaire de Kairouan", "autre_centre", 35.6700, 10.1000),
+    ("D04", "Hôpital universitaire de Sousse", "hopital", 35.8128, 10.5870),
+    ("D05", "Hôpital régional de Monastir", "hopital", 35.7643, 10.8113),
+    ("D06", "Hôpital universitaire de Sfax", "hopital", 34.7406, 10.7603),
+    ("D07", "Établissement pénitentiaire de Nabeul", "autre_centre", 36.4513, 10.7357),
+    ("D08", "Établissement pénitentiaire de Sfax", "autre_centre", 34.7398, 10.7600),
 ]
 DEPART_MIN = 6 * 60 + 30     # départ le plus tôt : 06h30
 
@@ -649,13 +667,13 @@ def generer_m7(cfg, out_dir, residents):
     rng = rng_pour(cfg, "m7")
     vehicules = []
     modeles = [("minibus", 9, 1.05), ("minibus", 9, 1.10), ("fourgon", 6, 1.30),
-               ("fourgon", 6, 1.30), ("fourgon", 6, 1.35), ("fourgon", 4, 1.40),
-               ("fourgon", 4, 1.40), ("fourgon", 6, 1.30)]
+               ("fourgon", 6, 1.35), ("fourgon", 6, 1.30), ("fourgon", 4, 1.40),
+               ("fourgon", 4, 1.40)]
     for k, (typ, cap, cout) in enumerate(modeles, start=1):
         vehicules.append({
             "id_vehicule": f"V{k:02d}", "capacite_personnes": cap,
             "cout_km": round(cout + rng.uniform(-0.03, 0.03), 2),
-            "disponible": 0 if k == 8 else 1,       # V08 en maintenance
+            "disponible": 0 if k == 7 else 1,       # V07 en maintenance
             "type": typ,
         })
     ecrire_csv(out_dir, "vehicules.csv",
@@ -741,16 +759,19 @@ def generer_m7(cfg, out_dir, residents):
 # ════════════════════════════════════════════════════════════════════
 # id, nom, alloué, min requis, max autorisé, priorité (alpha_d)
 DEPARTEMENTS = [
-    ("SEC", "Sécurité", 60000, 52000, 66000, 5),
-    ("RES", "Restauration", 18000, 11500, 24000, 4),
+    ("SEC", "Sécurité", 33000, 28000, 40000, 5),
+    ("RES", "Restauration", 9000, 6500, 13000, 4),
     ("REI", "Réinsertion", 14000, 12800, 20000, 3),
-    ("TRA", "Transport", 8000, 3500, 12000, 3),
-    ("MAI", "Maintenance", 12000, 6000, 16000, 2),
-    ("ADM", "Administration", 16000, 10000, 22000, 1),
+    ("TRA", "Transport", 3500, 2000, 6000, 3),
+    ("MAI", "Maintenance", 7000, 4000, 10000, 2),
+    ("ADM", "Administration", 9000, 6000, 13000, 1),
 ]
 # module, département, coût réel hebdomadaire de référence (€)
-COUTS_REFERENCE = [(2, "SEC", 49500.0), (3, "RES", 5200.0), (4, "REI", 12800.0),
-                   (5, "SEC", 1300.0), (6, "RES", 5900.0), (7, "TRA", 2900.0)]
+# Calibrés sur la résolution réelle des modèles (base : 100 résidents, 22 agents) :
+#   M2 ≈ 25 500 (≈ 34 700 si effectif de l'aile B doublé), M4 ≈ budget (14 000),
+#   M6 ≈ 3 200, M7 ≈ 1 300 ; M3 et M5 : valeurs indicatives.
+COUTS_REFERENCE = [(2, "SEC", 25500.0), (3, "RES", 2900.0), (4, "REI", 13000.0),
+                   (5, "SEC", 1300.0), (6, "RES", 3200.0), (7, "TRA", 1300.0)]
 
 
 def generer_m8(cfg, out_dir):
@@ -777,6 +798,141 @@ def generer_m8(cfg, out_dir):
                ["id_contrainte", "type", "valeur"], contraintes)
     return {"budget": budget, "couts": couts, "contraintes": contraintes}
 
+
+
+# ════════════════════════════════════════════════════════════════════
+# TAILLE DES MODÈLES GUROBI (licence d'essai : 2000 variables / 2000 contraintes)
+# ════════════════════════════════════════════════════════════════════
+# La licence d'essai compte TOUTES les variables créées (même fixées à 0) et
+# TOUTES les contraintes linéaires du modèle soumis. Les estimations ci-dessous
+# supposent les conventions d'écriture suivantes (mathématiquement équivalentes
+# au modèle du rapport, voir README des modules) :
+#   M1 : C3 et C4 sont appliquées en NE CRÉANT PAS x[i,j] si NP_i > NS_j ou si
+#        M_i = 1 et EM_j = 0 (aucune contrainte ajoutée). C5 : une contrainte par
+#        paire incompatible et par unité commune aux deux résidents.
+#   M2 : z[a,e,t] n'est créée que si l'équipe e correspond à la vacation de t et
+#        si l'agent a est disponible/autorisé (C4 devient implicite). y[e,t] n'est
+#        créée que pour la vacation de e. C3 reste écrite individuellement.
+#   M3 : q[f,r,t] par jour ; portions min/max = bornes de variables (lb/ub).
+#   M4 : C3 écrite explicitement (une contrainte par couple résident-atelier).
+#   M5 : une ronde par vacation (3) dans un même modèle ; circuit où un point peut
+#        être revisité (arcs binaires), connexité par flot depuis le point de départ.
+#   M6 : q[p,s,t] créée uniquement pour les couples (p,s) de fournisseurs.csv.
+#   M7 : modèle complet (tous les transferts, tous les véhicules, tous les noeuds)
+#        avec MTZ + propagation du temps ; en pratique on peut aussi résoudre
+#        jour par jour (modèle encore plus petit).
+def _taille_m1(residents, unites, compat, decalage_c=0):
+    """(variables, contraintes, résidents sans unité possible)."""
+    niv = {u["id_unite"]: u["niveau_securite"] - (decalage_c if u["aile"] == "C" else 0)
+           for u in unites}
+    med = {u["id_unite"]: u["equipement_medical"] for u in unites}
+    J = {}
+    for r in residents:
+        J[r["id_resident"]] = {j for j in niv if niv[j] >= r["profil_securitaire"]
+                               and med[j] >= r["besoins_medicaux"]}
+    nv = sum(len(v) for v in J.values())
+    nc = len(residents) + len(unites)
+    for p in compat:
+        a, b = p["id_resident1"], p["id_resident2"]
+        if a in J and b in J:
+            nc += len(J[a] & J[b])
+    return nv, nc, sum(1 for v in J.values() if not v)
+
+
+def _taille_m2(d, nb_agents_retires=0):
+    ag = d["m2"]["agents"][:len(d["m2"]["agents"]) - nb_agents_retires]
+    per, eq, ailes = d["m2"]["periodes"], d["m2"]["equipes"], d["m2"]["ailes"]
+    n_eq = {v: sum(1 for e in eq if e["type_vacation"] == v) for v in VACATIONS}
+    Z = a_t = 0
+    for a in ag:
+        jours = set(a["disponibilite"].split(";"))
+        vacs = set(a["vacations_autorisees"].split(";"))
+        for p in per:
+            if str(p["num_jour"]) in jours and p["vacation"] in vacs:
+                Z += n_eq[p["vacation"]]
+                a_t += 1
+    Y = len(eq) * len(JOURS)
+    T = len(per)
+    nv = Z + Y
+    nc = len(ailes) * T + a_t + Z + len(ag) * (T - 3) + 2 * Y
+    return nv, nc
+
+
+def _taille_m3(d, jours=7):
+    F, R = len(d["m3"]["aliments"]), len(d["m3"]["regimes"])
+    return F * R * jours, 9 * R * jours + F * jours
+
+
+def _taille_m4(d, n_max):
+    K = len(d["m4"]["ateliers"])
+    ext = sum(1 for a in d["m4"]["ateliers"] if a["lieu"] == "exterieur")
+    n_haut = math.ceil(0.35 * n_max)          # majorant des profils >= 4
+    return n_max * K, K + n_max + n_max * K + 1 + n_haut * ext
+
+
+def _taille_m5(d, vacations=3):
+    P, A = len(d["m5"]["points"]), len(d["m5"]["arcs"])
+    L = len(d["m5"]["ailes_priorite"])
+    crit = sum(1 for p in d["m5"]["points"] if p["priorite"] == 1)
+    nv = 2 * A + P                             # u, f (flot de connexité), v
+    nc = 1 + 2 * P + crit + (P - 1) + 1 + L + A    # racine, C1, C2, C3, flot, C4, C5, f<=(P-1)u
+    return vacations * nv, vacations * nc
+
+
+def _taille_m6(d):
+    P, S = len(d["m6"]["produits"]), len({f["id_fournisseur"] for f in d["m6"]["fournisseurs"]})
+    T = len({x["periode"] for x in d["m6"]["demande"]})
+    Q = len(d["m6"]["fournisseurs"]) * T
+    return S * T + Q + P * T, P * T + 2 * P * T + 2 * Q
+
+
+def _taille_m7(d):
+    N = len(d["m7"]["destinations"])
+    V = len(d["m7"]["vehicules"])            # majorant : véhicules en panne inclus
+    R = len(d["m7"]["transferts"])
+    nv = N * (N - 1) * V + 2 * R * V + 2 * N * V           # p, a, AR, t, u (MTZ)
+    nc = R + V * (4 + N + 3 * R) + 2 * V * N * (N - 1)     # C1..C5, lien a-p, temps, MTZ
+    return nv, nc
+
+
+def _taille_m8(d):
+    D = len(d["m8"]["budget"])
+    return D, 1 + 3 * D + 1
+
+
+def estimer_tailles(cfg, d):
+    """Retourne une liste (module, scénario, variables, contraintes, remarque)."""
+    lignes = []
+    n_ref = cfg["n_reference"]
+    n_max = max(cfg["n_residents"], math.ceil(1.2 * n_ref))
+    cfg_max = dict(cfg, n_residents=n_max)
+    res_max = generer_residents(cfg_max)           # population emboîtée
+    compat_max = generer_compatibilite(cfg_max, res_max)
+    uni = d["m1"]["unites"]
+    for nom, res, comp in (("base", d["m1"]["residents"], d["m1"]["compat"]),
+                           (f"+20 % ({n_max} rés.)", res_max, compat_max)):
+        nv, nc, vides = _taille_m1(res, uni, comp)
+        lignes.append(("M1", nom, nv, nc, ""))
+        nv, nc, vides = _taille_m1(res, uni, comp, decalage_c=1)
+        rq = f"{vides} résident(s) sans unité possible" if vides else ""
+        lignes.append(("M1", f"{nom}, aile C -1 niveau", nv, nc, rq))
+    nv, nc = _taille_m2(d)
+    lignes.append(("M2", "base", nv, nc, ""))
+    nv, nc = _taille_m2(d, math.ceil(0.15 * len(d["m2"]["agents"])))
+    lignes.append(("M2", "-15 % d'agents (≤ base)", nv, nc, ""))
+    nv, nc = _taille_m3(d)
+    lignes.append(("M3", "base / hausse prix / rupture", nv, nc, ""))
+    nv, nc = _taille_m4(d, n_max)
+    lignes.append(("M4", f"tous scénarios ({n_max} rés.)", nv, nc, ""))
+    nv, nc = _taille_m5(d)
+    lignes.append(("M5", "base / alerte B / T_max 40", nv, nc, ""))
+    nv, nc = _taille_m6(d)
+    lignes.append(("M6", "base / prix +20 % / délai +2 j", nv, nc, ""))
+    nv, nc = _taille_m7(d)
+    lignes.append(("M7", "base / panne / fenêtres -30 min", nv, nc, ""))
+    nv, nc = _taille_m8(d)
+    lignes.append(("M8", "base / -15 % / priorité x2", nv, nc, ""))
+    return lignes
 
 # ════════════════════════════════════════════════════════════════════
 # VALIDATION GLOBALE
@@ -820,12 +976,23 @@ def valider_donnees(cfg, d):
     nb_med = sum(r["besoins_medicaux"] for r in res) * facteur
     cap_med = sum(u["capacite_max"] for u in uni if u["equipement_medical"])
     exige(cap_med >= nb_med, "capacité médicalisée insuffisante")
+    # Scénario M1 « niveau de sécurité de l'aile C réduit d'un cran » (population de base)
+    niv_s = [(u["niveau_securite"] - (1 if u["aile"] == "C" else 0), u) for u in uni]
+    for k in range(1, 6):
+        besoin = sum(1 for r in res if r["profil_securitaire"] >= k)
+        cap = sum(u["capacite_max"] for n_, u in niv_s if n_ >= k)
+        exige(cap >= besoin, f"scénario C-1 : niveau >= {k} : capacité {cap} < besoin {besoin}")
+        bm = sum(1 for r in res if r["profil_securitaire"] >= k and r["besoins_medicaux"])
+        cm = sum(u["capacite_max"] for n_, u in niv_s if n_ >= k and u["equipement_medical"])
+        exige(cm >= bm, f"scénario C-1 : médical + niveau >= {k} : capacité {cm} < besoin {bm}")
     infos.append(f"M1 : {len(res)} résidents, capacité {cap_tot} "
                  f"(taux {len(res) / cap_tot:.0%}), {len(d['m1']['compat'])} paires incompatibles")
 
-    # M2 : couverture des périodes
+    # M2 : couverture des périodes (base + scénarios « -15 % agents » / « aile B x2 »)
     ag = d["m2"]["agents"]
     base_need = sum(a["nb_agents_min_par_vacation"] for a in d["m2"]["ailes"])
+    need_b2 = base_need + next(a["nb_agents_min_par_vacation"]
+                               for a in d["m2"]["ailes"] if a["id_aile"] == "B")
     minimum = 10 ** 9
     for j in range(1, 8):
         for v in VACATIONS:
@@ -833,10 +1000,14 @@ def valider_donnees(cfg, d):
                           if str(j) in a["disponibilite"].split(";")
                           and v in a["vacations_autorisees"].split(";"))
             minimum = min(minimum, n_dispo)
-    exige(minimum >= 1.5 * base_need,
-          f"M2 : minimum d'agents disponibles {minimum} < 1.5 x besoin {base_need}")
-    infos.append(f"M2 : {len(ag)} agents, besoin {base_need}/période, "
-                 f"disponibles au pire : {minimum}")
+    retires = math.ceil(0.15 * len(ag))
+    # repos obligatoire (C5) : au plus 75 % de présence -> marge x1.5 exigée
+    exige(minimum - retires >= 1.5 * base_need,
+          f"M2 scénario -15 % : {minimum - retires} agents au pire < 1.5 x {base_need}")
+    exige(minimum >= 1.5 * need_b2,
+          f"M2 scénario aile B x2 : {minimum} agents au pire < 1.5 x {need_b2}")
+    infos.append(f"M2 : {len(ag)} agents, besoin {base_need}/période ({need_b2} si aile B x2), "
+                 f"disponibles au pire : {minimum} ({minimum - retires} après -15 %)")
 
     # M3 : références croisées
     ids_reg = {r["id_regime"] for r in d["m3"]["regimes"]}
@@ -894,7 +1065,8 @@ def valider_donnees(cfg, d):
               for t in d["m7"]["transferts"]), "M7 : transfert incohérent")
     prof = {r["id_resident"]: r["profil_securitaire"] for r in res}
     hauts = sum(1 for t in d["m7"]["transferts"] if prof[t["id_resident"]] >= 4)
-    exige(hauts <= len(veh_dispo) - 1, "M7 : trop de profils >= 4 pour les véhicules")
+    exige(hauts <= len(veh_dispo) - 2,
+          "M7 : trop de profils >= 4 pour les véhicules (scénario 1 véhicule en panne)")
     capv = sum(v["capacite_personnes"] for v in veh_dispo)
     exige(capv >= len(d["m7"]["transferts"]), "M7 : capacité véhicules insuffisante")
     for t in d["m7"]["transferts"]:
@@ -921,6 +1093,21 @@ def valider_donnees(cfg, d):
         exige(couts <= b["budget_max"], f"M8 : coûts {b['id_departement']} > budget max")
     infos.append(f"M8 : budget total {bt:,.0f} EUR, somme des minimums {tot_min:,.0f} EUR"
                  .replace(",", " "))
+
+    # TAILLE DES MODÈLES : 2000 variables / 2000 contraintes (licence d'essai Gurobi)
+    seuil, limite = cfg["seuil_securite"], cfg["limite_gurobi"]
+    tailles = estimer_tailles(cfg, d)
+    pire = {}
+    for mod, scen, nv, nc, rq in tailles:
+        exige(nv <= seuil, f"{mod} [{scen}] : {nv} variables > seuil {seuil} (limite {limite})")
+        exige(nc <= seuil, f"{mod} [{scen}] : {nc} contraintes > seuil {seuil} (limite {limite})")
+        p = pire.get(mod, (0, 0))
+        pire[mod] = (max(p[0], nv), max(p[1], nc))
+    infos.append("TAILLE DES MODÈLES (pire scénario de chaque module ; "
+                 f"limite Gurobi = {limite}, seuil de sécurité = {seuil}) :")
+    for mod, (nv, nc) in pire.items():
+        infos.append(f"    {mod} : {nv:>5} variables ({nv / limite:>4.0%})   "
+                     f"{nc:>5} contraintes ({nc / limite:>4.0%})")
     return erreurs, infos
 
 
@@ -930,7 +1117,7 @@ def valider_donnees(cfg, d):
 def main():
     ap = argparse.ArgumentParser(description="Génère tous les CSV du projet RO (CDRS).")
     ap.add_argument("--residents", type=int, default=CONFIG["n_residents"],
-                    help="nombre de résidents (180 = base, 216 = scénario +20 %%)")
+                    help="nombre de résidents (100 = base, 120 = scénario +20 %%)")
     ap.add_argument("--seed", type=int, default=CONFIG["seed"])
     ap.add_argument("--out", default=os.path.dirname(os.path.abspath(__file__)),
                     help="dossier de sortie (défaut : dossier du script = data/input)")
