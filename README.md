@@ -1,1 +1,277 @@
-# Projet_RO_Centre_de_D-tention_et_de_R-insertion
+# Projet RO : Centre de Détention et Réinsertion Sociale (CDRS)
+
+Suite logicielle d'aide à la décision pour la gestion d'un centre de détention, développée dans le cadre du cours de Recherche Opérationnelle.
+
+**8 modules d'optimisation interconnectés** : Python + Gurobi (résolution) → API Flask (backend) → React + Plotly (interface).
+
+> **Date limite de rendu : 12 décembre 2026 à 23h59**
+> Groupe de 8 étudiants, 1 module par personne.
+
+---
+
+## 1. Les 8 modules
+
+| Module | Sujet | Type | Problème RO | Responsable |
+|--------|-------|------|-------------|-------------|
+| M1 | Affectation résidents → unités | PLNE | Assignment Problem | P1 : _à compléter_ |
+| M2 | Planning des agents de sécurité | PLM | Rostering avec coûts fixes | P2 : _à compléter_ |
+| M3 | Nutrition et restauration | PL | Problème de mélange | P3 : _à compléter_ |
+| M4 | Ateliers de réinsertion | PLNE | Sac à dos multidimensionnel | P4 : _à compléter_ |
+| M5 | Rondes de sécurité | PLNE | Plus court chemin / circuit | P5 : _à compléter_ |
+| M6 | Approvisionnement et stocks | PLM | Lot Sizing | P6 : _à compléter_ |
+| M7 | Transport et escortes | PLNE | VRP avec fenêtres de temps | P7 : _à compléter_ |
+| M8 | Allocation budgétaire | PL | Allocation de ressources | P8 : _à compléter_ |
+
+Chaque personne est responsable de **son module de bout en bout** : modèle Gurobi, API Flask, interface React, données, scénarios, section du rapport.
+
+---
+
+## 2. Règle d'or
+
+> Chaque module **lit** ses données dans `data/input/` et **écrit** ses résultats dans `data/outputs/module_X/`.
+> **Aucun module n'appelle directement le code d'un autre.** Les modules communiquent uniquement par fichiers.
+
+À ne pas faire : coder des données en dur, utiliser Tkinter ou une autre interface que React, appeler Gurobi depuis le frontend.
+
+---
+
+## 3. Structure du projet
+
+```
+projet-ro/
+├── data/
+│   ├── input/                  # CSV partagés (générés une seule fois)
+│   │   └── generate_data.py    # script unique de génération (seed fixe)
+│   └── outputs/
+│       ├── module_1/           # résultats de M1 (CSV + cout_total.json)
+│       └── ... module_8/
+├── backend/
+│   ├── app.py                  # point d'entrée Flask
+│   ├── requirements.txt
+│   ├── module_1/
+│   │   ├── __init__.py
+│   │   ├── solver.py           # modèle Gurobi
+│   │   └── api.py              # endpoint Flask
+│   └── module_2/ ... module_8/
+├── frontend/
+│   ├── package.json
+│   └── src/
+│       ├── App.jsx
+│       └── modules/
+│           └── Module1.jsx ... Module8.jsx
+└── README.md
+```
+
+---
+
+## 4. Prérequis
+
+- **Python 3.10+**
+- **Node.js 18+** et npm
+- **Git**
+- **Licence académique Gurobi** (gratuite, à demander sur gurobi.com avec l'adresse mail universitaire, puis activer avec `grbgetkey`)
+
+---
+
+## 5. Installation et lancement
+
+### Récupérer le projet
+```bash
+git clone https://github.com/<ORGANISATION_OU_PSEUDO>/projet-ro.git
+cd projet-ro
+```
+
+### Générer les données (une seule fois)
+```bash
+python data/input/generate_data.py
+```
+Le script utilise un **seed fixe** : tout le monde obtient exactement les mêmes CSV. Ne générez jamais vos propres données.
+
+### Backend (Flask)
+```bash
+cd backend
+python -m venv venv
+source venv/bin/activate        # Windows : venv\Scripts\activate
+pip install -r requirements.txt
+python app.py
+```
+L'API tourne sur **http://localhost:5000**.
+
+### Frontend (React)
+Dans un second terminal :
+```bash
+cd frontend
+npm install
+npm run dev
+```
+L'interface s'ouvre sur **http://localhost:5173**. Les appels `/api/...` sont redirigés vers Flask grâce au proxy défini dans `vite.config.js`.
+
+> Le projet doit fonctionner avec `python app.py` et `npm run dev` **sans aucune modification manuelle**.
+
+---
+
+## 6. Contrat d'interface entre modules
+
+C'est **le seul point de coordination** entre les 8 membres. Les noms de fichiers et de colonnes doivent être respectés **exactement**. Une erreur ici bloque les modules qui en dépendent.
+
+| Émetteur | Fichier produit | Colonnes exactes | Consommé par |
+|----------|-----------------|------------------|--------------|
+| M1 | `data/outputs/module_1/residents_affectes.csv` | `id_resident, id_unite, aile, profil_securitaire, id_regime` | M2, M3, M4, M5, M7 |
+| M3 | `data/outputs/module_3/demande_alimentaire.csv` | `id_produit, periode, quantite_demandee` | M6 |
+| M6 | `data/outputs/module_6/stocks.csv` | `id_produit, periode, stock_disponible` | M3 |
+| M2 à M7 | `data/outputs/module_X/cout_total.json` | `{"module": X, "departement": "...", "cout_total": 12345.67}` | M8 |
+| M8 | `data/outputs/module_8/budgets_alloues.csv` | `id_departement, budget_alloue` | M4 |
+
+**Flux de données simplifié**
+
+```
+            ┌──> M2 (agents) ──────────┐
+            ├──> M3 (nutrition) ──> M6 │──> M8 (budget) ──> M4
+   M1 ──────┼──> M4 (ateliers) ────────┤
+ (affectation)├──> M5 (rondes)         │
+            └──> M7 (transport) ───────┘
+```
+
+M1 est le module le plus en amont : **il doit être livré tôt et au bon format**.
+
+---
+
+## 7. Fichiers CSV partagés (`data/input/`)
+
+| Fichier | Utilisé par |
+|---------|-------------|
+| `residents.csv`, `unites.csv`, `compatibilite.csv` | M1 (et residents.csv : M3, M4, M7) |
+| `agents.csv`, `equipes.csv`, `ailes.csv`, `periodes.csv` | M2 (ailes : aussi M5, periodes : aussi M6) |
+| `aliments.csv`, `regimes.csv`, `residents_regime.csv` | M3 |
+| `ateliers.csv`, `aile_atelier.csv` | M4 |
+| `points_surveillance.csv`, `distances_internes.csv`, `ailes_priorite.csv` | M5 |
+| `fournisseurs.csv`, `produits.csv` | M6 |
+| `vehicules.csv`, `destinations.csv`, `distances_externes.csv`, `transferts.csv` | M7 |
+| `budget.csv`, `couts_modules.csv` | M8 |
+
+Volumes indicatifs : 150 à 200 résidents, 40 à 50 unités (3 ailes), 30 à 40 agents, 20 à 30 aliments, 8 à 12 ateliers, 20 à 30 points de surveillance, 5 à 8 véhicules, 10 à 15 destinations.
+
+---
+
+## 8. Stack technique
+
+| Composant | Technologie |
+|-----------|-------------|
+| Solveur | Python + `gurobipy` |
+| Backend | Flask (1 endpoint `GET /api/module_X/run` par module) |
+| Frontend | React (Vite) |
+| Graphiques | Plotly (minimum 1 par module) |
+| Cartes | Folium (M7 uniquement, en iframe) |
+| Données | CSV / JSON |
+| Versioning | Git, 1 branche par module |
+
+### Convention API
+Chaque module expose :
+```
+GET /api/module_X/run?facteur=1.0
+```
+et retourne un JSON de la forme :
+```json
+{ "status": "optimal", "obj": 123.4, "resultats": [ ... ] }
+```
+Statuts possibles : `optimal`, `infeasible`, `time_limit`.
+
+---
+
+## 9. Ce que doit contenir chaque module
+
+### Code
+- `solver.py` : modèle Gurobi complet (variables, objectif, toutes les contraintes)
+- `api.py` : endpoint Flask, blueprint enregistré dans `app.py`
+- `ModuleX.jsx` : composant React
+- Données lues depuis `data/input/`, **jamais en dur**
+- Résultats exportés dans `data/outputs/module_X/`
+- Les 3 statuts Gurobi gérés : OPTIMAL, INFEASIBLE, TIME_LIMIT
+- Un `README.md` par module (comment le lancer, quels CSV il attend)
+
+### Interface React (obligatoire)
+- Import de fichier CSV / JSON
+- Bouton « Lancer l'optimisation »
+- Tableau des résultats
+- Au moins 1 graphique Plotly
+- Sélecteur de scénario (minimum 2 options)
+- Export des résultats (CSV ou JSON)
+- Carte Folium en iframe (M7 uniquement)
+
+### Rapport (votre section du PDF commun)
+- Description du problème et justification du type (PL / PLNE / PLM)
+- Modèle mathématique complet : ensembles, paramètres, variables, objectif, contraintes
+- Capture d'écran de l'interface
+- 2 scénarios avec tableau comparatif et analyse
+- Limites et perspectives d'amélioration
+
+---
+
+## 10. Scénarios à tester (minimum 2 par module)
+
+| Module | Scénario 1 | Scénario 2 |
+|--------|-----------|-----------|
+| M1 | Surpopulation +20 % (180 → 216 résidents) | Niveau de sécurité réduit pour toute l'aile C |
+| M2 | Effectif réduit de 15 % (35 → 30 agents) | Alerte aile B : doubler l'effectif minimum |
+| M3 | Hausse des prix des aliments +30 % | Rupture de stock sur 3 aliments clés |
+| M4 | Budget ateliers -15 % | Capacité +50 % pour 2 ateliers |
+| M5 | Alerte aile B : NR_l = 5 au lieu de 2 | Durée de ronde réduite : 60 → 40 min |
+| M6 | Prix du fournisseur principal +20 % | Délai de livraison +2 jours |
+| M7 | 1 véhicule en panne | Fenêtres de temps réduites de 30 min |
+| M8 | Budget global -15 % | Priorité réinsertion multipliée par 2 |
+
+---
+
+## 11. Workflow Git
+
+1. Chaque membre travaille sur **sa branche** :
+   ```bash
+   git checkout -b module-X
+   ```
+2. On ne modifie que **ses propres dossiers** :
+   `backend/module_X/`, `frontend/src/modules/ModuleX.jsx`, `data/outputs/module_X/`
+3. Envoi du travail :
+   ```bash
+   git add .
+   git commit -m "MX: description courte"
+   git push -u origin module-X
+   ```
+4. Ouvrir une **Pull Request** vers `main`, relue par au moins un autre membre.
+5. Avant de travailler, récupérer les mises à jour :
+   ```bash
+   git checkout main && git pull
+   git checkout module-X && git merge main
+   ```
+
+**Fichiers partagés (à modifier avec précaution)** : `backend/app.py` (une ligne de blueprint par module), `data/input/generate_data.py`, `frontend/src/App.jsx`, `backend/requirements.txt`.
+
+**Ne jamais commiter** : `gurobi.lic`, `venv/`, `node_modules/`, `.env`.
+
+---
+
+## 12. Barème
+
+| Critère | Poids |
+|---------|-------|
+| Modélisation et complexité | 30 % |
+| Cohérence et interconnexion | 20 % |
+| Interface et expérience utilisateur | 25 % |
+| Scénarios et analyse | 25 % |
+
+---
+
+## 13. Checklist avant le rendu
+
+- [ ] `solver.py` complet, 3 statuts gérés
+- [ ] Données lues depuis `data/input/`, rien en dur
+- [ ] Sorties dans `data/outputs/module_X/` avec les noms et colonnes exacts du contrat
+- [ ] `cout_total.json` au bon format (M2 à M7)
+- [ ] Endpoint `/api/module_X/run` fonctionnel et blueprint enregistré dans `app.py`
+- [ ] Interface React complète (import, bouton, tableau, graphique Plotly, scénarios, export)
+- [ ] 2 scénarios analysés dans le rapport
+- [ ] README du module rédigé
+- [ ] `python app.py` et `npm run dev` fonctionnent sans modification
+
+---
+
+_Projet RO, Centre de Détention et Réinsertion Sociale · Décembre 2026_
