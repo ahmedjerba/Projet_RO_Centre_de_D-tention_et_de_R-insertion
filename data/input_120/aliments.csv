@@ -1,0 +1,26 @@
+id_aliment,nom,categorie,cout_par_kg,calories_par_kg,proteines_par_kg,glucides_par_kg,lipides_par_kg,fer_par_kg,vegetarien,portion_min_kg,portion_max_kg,id_produit
+AL01,Riz blanc,feculent,1.6,3600,70,790,6,8,1,0.0,0.2,PR01
+AL02,Pâtes alimentaires,feculent,1.4,3600,125,720,15,12,1,0.0,0.2,PR02
+AL03,Pommes de terre,feculent,0.9,770,20,170,1,8,1,0.0,0.4,PR03
+AL04,Pain,feculent,1.8,2650,85,520,10,14,1,0.05,0.25,PR04
+AL05,Semoule,feculent,1.3,3600,125,730,10,12,1,0.0,0.15,PR05
+AL06,Lentilles sèches,legumineuse,2.2,3500,240,600,15,70,1,0.0,0.12,PR06
+AL07,Pois chiches secs,legumineuse,2.4,3640,200,610,60,60,1,0.0,0.12,PR07
+AL08,Haricots blancs secs,legumineuse,2.3,3400,215,600,15,65,1,0.0,0.12,PR08
+AL09,Poulet,viande,5.5,1200,200,0,40,10,0,0.0,0.2,PR09
+AL10,Bœuf haché 5 %,viande,9.0,1250,210,0,50,24,0,0.0,0.12,PR10
+AL11,Colin (poisson blanc),poisson,7.5,800,180,0,8,4,0,0.0,0.15,PR11
+AL12,Thon en conserve,poisson,8.5,1100,250,0,40,10,0,0.0,0.1,PR12
+AL13,Œufs,oeuf,3.2,1450,125,7,100,20,1,0.0,0.12,PR13
+AL14,Lait demi-écrémé,laitier,0.95,460,33,48,16,0,1,0.0,0.4,PR14
+AL15,Yaourt nature,laitier,1.8,450,38,60,10,0,1,0.0,0.25,PR15
+AL16,Fromage (emmental),laitier,8.0,3800,280,5,290,2,1,0.0,0.04,PR16
+AL17,Carottes,legume_frais,1.2,360,8,70,2,3,1,0.0,0.25,PR17
+AL18,Haricots verts,legume_frais,2.1,310,18,40,2,10,1,0.0,0.25,PR18
+AL19,Épinards,legume_frais,2.2,230,27,36,4,27,1,0.0,0.2,PR19
+AL20,Tomates,legume_frais,2.0,180,9,35,2,3,1,0.0,0.25,PR20
+AL21,Pommes,fruit,1.8,520,3,140,2,1,1,0.0,0.25,PR21
+AL22,Bananes,fruit,1.6,890,10,200,3,3,1,0.0,0.2,PR22
+AL23,Huile de colza,epicerie,3.2,8800,0,0,1000,0,1,0.0,0.03,PR23
+AL24,Sucre,epicerie,1.1,4000,0,1000,0,0,1,0.0,0.03,PR24
+AL25,Tofu nature,proteine_vegetale,6.0,1200,120,20,70,25,1,0.0,0.15,PR25

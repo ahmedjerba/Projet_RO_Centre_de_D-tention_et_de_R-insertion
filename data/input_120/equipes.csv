@@ -1,0 +1,7 @@
+id_equipe,type_vacation,cout_fixe_lancement,effectif_min,effectif_max
+E01,matin,170,3,8
+E02,matin,160,3,8
+E03,soir,170,3,8
+E04,soir,150,3,8
+E05,nuit,220,3,6
+E06,nuit,260,3,6

@@ -1,0 +1,26 @@
+id_produit,nom,categorie,stock_initial,stock_min_securite,stock_max,cout_stockage,cout_stockage_par_unite
+PR01,Riz blanc,feculent,32.4,10.8,129.6,0.004,0.004
+PR02,Pâtes alimentaires,feculent,32.4,10.8,129.6,0.004,0.004
+PR03,Pommes de terre,feculent,64.8,21.6,259.2,0.004,0.004
+PR04,Pain,feculent,40.5,13.5,162.0,0.004,0.004
+PR05,Semoule,feculent,24.3,8.1,97.2,0.004,0.004
+PR06,Lentilles sèches,legumineuse,19.4,6.5,77.8,0.004,0.004
+PR07,Pois chiches secs,legumineuse,19.4,6.5,77.8,0.004,0.004
+PR08,Haricots blancs secs,legumineuse,19.4,6.5,77.8,0.004,0.004
+PR09,Poulet,viande,21.6,8.6,54.0,0.03,0.03
+PR10,Bœuf haché 5 %,viande,13.0,5.2,32.4,0.03,0.03
+PR11,Colin (poisson blanc),poisson,16.2,6.5,40.5,0.03,0.03
+PR12,Thon en conserve,poisson,10.8,4.3,27.0,0.03,0.03
+PR13,Œufs,oeuf,13.0,5.2,32.4,0.015,0.015
+PR14,Lait demi-écrémé,laitier,43.2,17.3,108.0,0.015,0.015
+PR15,Yaourt nature,laitier,27.0,10.8,67.5,0.015,0.015
+PR16,Fromage (emmental),laitier,4.3,1.7,10.8,0.015,0.015
+PR17,Carottes,legume_frais,27.0,10.8,67.5,0.02,0.02
+PR18,Haricots verts,legume_frais,27.0,10.8,67.5,0.02,0.02
+PR19,Épinards,legume_frais,21.6,8.6,54.0,0.02,0.02
+PR20,Tomates,legume_frais,27.0,10.8,67.5,0.02,0.02
+PR21,Pommes,fruit,27.0,10.8,67.5,0.015,0.015
+PR22,Bananes,fruit,21.6,8.6,54.0,0.015,0.015
+PR23,Huile de colza,epicerie,4.9,1.6,19.4,0.004,0.004
+PR24,Sucre,epicerie,4.9,1.6,19.4,0.004,0.004
+PR25,Tofu nature,proteine_vegetale,16.2,6.5,40.5,0.02,0.02
