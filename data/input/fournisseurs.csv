@@ -1,0 +1,51 @@
+id_fournisseur,id_produit,prix_unitaire,delai_livraison_jours,quantite_min,quantite_min_commande,nom_fournisseur,cout_fixe_commande
+F01,PR01,1.76,2,15,15,Grossiste Général du Sahel,60
+F01,PR02,1.54,2,15,15,Grossiste Général du Sahel,60
+F01,PR03,0.99,2,30,30,Grossiste Général du Sahel,60
+F01,PR04,1.98,2,20,20,Grossiste Général du Sahel,60
+F01,PR05,1.43,2,10,10,Grossiste Général du Sahel,60
+F01,PR06,2.42,2,10,10,Grossiste Général du Sahel,60
+F01,PR07,2.64,2,10,10,Grossiste Général du Sahel,60
+F01,PR08,2.53,2,10,10,Grossiste Général du Sahel,60
+F01,PR09,6.05,2,15,15,Grossiste Général du Sahel,60
+F01,PR10,9.9,2,10,10,Grossiste Général du Sahel,60
+F01,PR11,8.25,2,10,10,Grossiste Général du Sahel,60
+F01,PR12,9.35,2,10,10,Grossiste Général du Sahel,60
+F01,PR13,3.52,2,10,10,Grossiste Général du Sahel,60
+F01,PR14,1.04,2,30,30,Grossiste Général du Sahel,60
+F01,PR15,1.98,2,20,20,Grossiste Général du Sahel,60
+F01,PR16,8.8,2,5,5,Grossiste Général du Sahel,60
+F01,PR17,1.32,2,20,20,Grossiste Général du Sahel,60
+F01,PR18,2.31,2,20,20,Grossiste Général du Sahel,60
+F01,PR19,2.42,2,15,15,Grossiste Général du Sahel,60
+F01,PR20,2.2,2,20,20,Grossiste Général du Sahel,60
+F01,PR21,1.98,2,20,20,Grossiste Général du Sahel,60
+F01,PR22,1.76,2,15,15,Grossiste Général du Sahel,60
+F01,PR23,3.52,2,5,5,Grossiste Général du Sahel,60
+F01,PR24,1.21,2,5,5,Grossiste Général du Sahel,60
+F01,PR25,6.6,2,10,10,Grossiste Général du Sahel,60
+F02,PR01,1.46,3,40,40,Minoterie et Féculents Centre,45
+F02,PR02,1.31,3,40,40,Minoterie et Féculents Centre,45
+F02,PR03,0.8,3,80,80,Minoterie et Féculents Centre,45
+F02,PR04,1.74,3,50,50,Minoterie et Féculents Centre,45
+F02,PR05,1.21,3,30,30,Minoterie et Féculents Centre,45
+F03,PR17,1.12,1,50,50,Coopérative Maraîchère du Cap Bon,40
+F03,PR18,1.93,1,50,50,Coopérative Maraîchère du Cap Bon,40
+F03,PR19,1.98,1,40,40,Coopérative Maraîchère du Cap Bon,40
+F03,PR20,1.88,1,50,50,Coopérative Maraîchère du Cap Bon,40
+F03,PR21,1.61,1,50,50,Coopérative Maraîchère du Cap Bon,40
+F03,PR22,1.55,1,40,40,Coopérative Maraîchère du Cap Bon,40
+F04,PR09,5.11,2,40,40,Boucherie-Poissonnerie Collective,55
+F04,PR10,8.17,2,25,25,Boucherie-Poissonnerie Collective,55
+F04,PR11,6.87,2,30,30,Boucherie-Poissonnerie Collective,55
+F04,PR12,8.05,2,20,20,Boucherie-Poissonnerie Collective,55
+F05,PR13,3.01,2,25,25,Laiterie et Ovoproduits du Sahel,40
+F05,PR14,0.9,2,80,80,Laiterie et Ovoproduits du Sahel,40
+F05,PR15,1.65,2,50,50,Laiterie et Ovoproduits du Sahel,40
+F05,PR16,7.24,2,10,10,Laiterie et Ovoproduits du Sahel,40
+F06,PR06,2.03,4,25,25,Épicerie Sèche Distribution,50
+F06,PR07,2.23,4,25,25,Épicerie Sèche Distribution,50
+F06,PR08,2.1,4,25,25,Épicerie Sèche Distribution,50
+F06,PR23,2.94,4,5,5,Épicerie Sèche Distribution,50
+F06,PR24,1.02,4,5,5,Épicerie Sèche Distribution,50
+F06,PR25,5.79,4,30,30,Épicerie Sèche Distribution,50

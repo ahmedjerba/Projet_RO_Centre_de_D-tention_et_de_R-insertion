@@ -1,0 +1,5 @@
+id_regime,nom,calories_min,calories_max,proteines_min,proteines_max,glucides_min,glucides_max,lipides_min,lipides_max,fer_min
+STD,standard,2200,2800,70,130,250,400,55,95,11
+DIAB,diabetique,1800,2200,70,110,180,250,50,80,11
+VEGE,vegetarien,2200,2800,65,130,250,400,55,95,14
+HYPER,hyperproteine,2400,3000,100,150,250,420,60,100,14
