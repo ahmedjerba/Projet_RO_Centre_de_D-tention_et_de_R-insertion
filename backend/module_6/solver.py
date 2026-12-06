@@ -278,6 +278,32 @@ def solve(scenario=None):
     statut = "optimal" if m.Status == GRB.OPTIMAL else "time_limit"
     val = lambda x: x.X if hasattr(x, "X") else float(x)  # noqa: E731
 
+    # Structure du modèle résolu, par famille (affichée dans l'UI à côté de chaque
+    # variable et contrainte) : nombre, nombre non nulles / serrées, bornes atteintes.
+    structure = {"variables": {}, "contraintes": {},
+                 "q_potentielles": len(offres) * len(T)}
+    for v in m.getVars():
+        d = structure["variables"].setdefault(
+            v.VarName.split("[")[0], {"nombre": 0, "non_nulles": 0, "a_borne_sup": 0})
+        d["nombre"] += 1
+        d["non_nulles"] += abs(v.X) > 1e-6
+        if v.VType == GRB.CONTINUOUS and v.UB < GRB.INFINITY and v.UB > 0:
+            d["a_borne_sup"] += v.X >= v.UB - 1e-6
+    for c in m.getConstrs():
+        famille = "_".join(c.ConstrName.split("[")[0].split("_")[:2])
+        d = structure["contraintes"].setdefault(famille, {"nombre": 0, "serrees": 0})
+        d["nombre"] += 1
+        # serrée « utile » : on ignore les cas triviaux 0 >= 0 (aucune commande)
+        if abs(c.Slack) < 1e-6:
+            ligne = m.getRow(c)
+            d["serrees"] += abs(c.RHS) > 1e-6 or any(
+                abs(ligne.getVar(k).X) > 1e-6 for k in range(ligne.size()))
+    for groupe in structure.values():
+        if isinstance(groupe, dict):
+            for d in groupe.values():
+                for k in d:
+                    d[k] = int(d[k])
+
     # ── 9. Extraction des résultats
     commandes = []
     for (p, s, t) in Q:
@@ -344,6 +370,7 @@ def solve(scenario=None):
         "gap": float(m.MIPGap),
         "temps_s": round(m.Runtime, 2),
         "taille": taille,
+        "structure": structure,
         "source_demande": source_demande,
         "fournisseur_principal": principal,
         "objectif": {   # décomposition de la fonction objectif (affichée dans l'UI)

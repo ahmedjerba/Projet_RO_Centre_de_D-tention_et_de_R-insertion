@@ -38,11 +38,11 @@ const DEFAUTS = {
 
 // Termes de la fonction objectif : même couleur dans la formule et les graphiques
 const TERMES = [
-  { cle: 'achat', label: "Coût d'achat", color: '#2563eb' },
-  { cle: 'fixe', label: 'Coûts fixes de commande', color: '#f59e0b' },
-  { cle: 'stockage', label: 'Coût de stockage', color: '#10b981' },
-  { cle: 'penalite_rupture', label: 'Pénalité de rupture', color: '#dc2626' },
-  { cle: 'penalite_securite', label: 'Pénalité stock de sécurité', color: '#8b5cf6' },
+  { cle: 'achat', label: "Coût d'achat", color: '#2563eb', aide: 'prix × quantité commandée, pour chaque produit, fournisseur et jour' },
+  { cle: 'fixe', label: 'Coûts fixes de commande', color: '#f59e0b', aide: 'coût fixe payé à chaque commande passée à un fournisseur' },
+  { cle: 'stockage', label: 'Coût de stockage', color: '#10b981', aide: 'coût de garde du stock restant chaque soir' },
+  { cle: 'penalite_rupture', label: 'Pénalité de rupture', color: '#dc2626', aide: 'π_R par kg de demande non servie' },
+  { cle: 'penalite_securite', label: 'Pénalité stock de sécurité', color: '#8b5cf6', aide: 'π_S par kg manquant sous le stock cible' },
 ]
 const PALETTE = ['#2563eb', '#f59e0b', '#10b981', '#dc2626', '#8b5cf6', '#0891b2', '#db2777']
 
@@ -109,23 +109,23 @@ function FonctionObjectif({ res, params }) {
 
       <div className="m6-formule" aria-label="Fonction objectif">
         <span className="m6-min">min Z =</span>
-        <span className="m6-terme" style={{ '--c': TERMES[0].color }}>
+        <span className="m6-terme" style={{ '--c': TERMES[0].color }} title={TERMES[0].aide}>
           Σ<sub>p,s,t</sub> c<sub>ps</sub>·q<sub>pst</sub>
         </span>
         <span className="m6-op">+</span>
-        <span className="m6-terme" style={{ '--c': TERMES[1].color }}>
+        <span className="m6-terme" style={{ '--c': TERMES[1].color }} title={TERMES[1].aide}>
           Σ<sub>s,t</sub> CF<sub>s</sub>·y<sub>st</sub>
         </span>
         <span className="m6-op">+</span>
-        <span className="m6-terme" style={{ '--c': TERMES[2].color }}>
+        <span className="m6-terme" style={{ '--c': TERMES[2].color }} title={TERMES[2].aide}>
           Σ<sub>p,t</sub> h<sub>p</sub>·I<sub>pt</sub>
         </span>
         <span className="m6-op">+</span>
-        <span className={'m6-terme' + (strict ? ' m6-barre' : '')} style={{ '--c': TERMES[3].color }}>
+        <span className={'m6-terme' + (strict ? ' m6-barre' : '')} style={{ '--c': TERMES[3].color }} title={TERMES[3].aide}>
           π<sub>R</sub>·Σ<sub>p,t</sub> r<sub>pt</sub>
         </span>
         <span className="m6-op">+</span>
-        <span className={'m6-terme' + (strict ? ' m6-barre' : '')} style={{ '--c': TERMES[4].color }}>
+        <span className={'m6-terme' + (strict ? ' m6-barre' : '')} style={{ '--c': TERMES[4].color }} title={TERMES[4].aide}>
           π<sub>S</sub>·Σ<sub>p,t</sub> e<sub>pt</sub>
         </span>
       </div>
@@ -143,6 +143,7 @@ function FonctionObjectif({ res, params }) {
               <span className="m6-terme-label">{t.label}</span>
               <strong>{eur(v)}</strong>
               <span className="m6-part">{obj ? `${num(part)} %` : ''}</span>
+              <span className="m6-aide">{t.aide}</span>
             </div>
           )
         })}
@@ -168,67 +169,230 @@ function FonctionObjectif({ res, params }) {
         </p>
       )}
 
-      <details className="m6-modele">
-        <summary>Voir le modèle mathématique complet</summary>
-        <div className="m6-modele-grid">
-          <div>
-            <h4>Ensembles</h4>
-            <ul>
-              <li>P : produits alimentaires ; S : fournisseurs ; T = {'{1..7}'} jours</li>
-              <li>A ⊆ P×S : offres (couples produit-fournisseur de fournisseurs.csv)</li>
-            </ul>
-            <h4>Paramètres</h4>
-            <ul>
-              <li>D<sub>pt</sub> : demande (sortie de M3 ou demande prévue) × facteur</li>
-              <li>c<sub>ps</sub> : prix unitaire ; CF<sub>s</sub> : coût fixe par commande</li>
-              <li>L<sub>s</sub> : délai de livraison ; Qmin<sub>ps</sub> : quantité minimale</li>
-              <li>I0<sub>p</sub>, SS<sub>p</sub>, Smax<sub>p</sub> : stock initial, de sécurité, maximal</li>
-              <li>h<sub>p</sub> : coût de stockage (€/kg/jour) ; B : budget Restauration</li>
-            </ul>
-            <h4>Variables</h4>
-            <ul>
-              <li>q<sub>pst</sub> ≥ 0 : quantité commandée le jour t (continue)</li>
-              <li>w<sub>pst</sub> ∈ {'{0,1}'} : ligne de commande ouverte</li>
-              <li>y<sub>st</sub> ∈ {'{0,1}'} : commande passée au fournisseur s le jour t</li>
-              <li>I<sub>pt</sub> ≥ 0 : stock en fin de jour ; r<sub>pt</sub>, e<sub>pt</sub> ≥ 0 : rupture, manque</li>
-            </ul>
-          </div>
-          <div>
-            <h4>Contraintes</h4>
-            <ol className="m6-contraintes">
-              <li>
-                Bilan : I<sub>pt</sub> = I<sub>p,t−1</sub> + Σ<sub>s</sub> q<sub>p,s,t−L<sub>s</sub></sub> − D
-                <sub>pt</sub> + r<sub>pt</sub>
-              </li>
-              <li>
-                Sécurité : I<sub>pt</sub> + e<sub>pt</sub> ≥ SS<sub>p</sub> (t &lt; 7) ; I<sub>p7</sub> + e
-                <sub>p7</sub> ≥ max(SS<sub>p</sub>, I0<sub>p</sub>)
-              </li>
-              <li>
-                Lot minimal : q<sub>pst</sub> ≥ Qmin<sub>ps</sub>·w<sub>pst</sub>
-              </li>
-              <li>
-                Activation : q<sub>pst</sub> ≤ M<sub>pst</sub>·w<sub>pst</sub>, M = Smax<sub>p</sub> + D
-                <sub>p,t+L<sub>s</sub></sub>
-              </li>
-              <li>
-                Coût fixe : w<sub>pst</sub> ≤ y<sub>st</sub>
-              </li>
-              <li>Budget : achat + fixes + stockage ≤ B</li>
-              <li>
-                Capacité : 0 ≤ I<sub>pt</sub> ≤ Smax<sub>p</sub> ; 0 ≤ r<sub>pt</sub> ≤ D<sub>pt</sub>
-              </li>
-              <li>
-                Délais : q<sub>pst</sub> n'existe que si t + L<sub>s</sub> ≤ 7
-              </li>
-            </ol>
-            <p className="m6-note">
-              PLM : quantités et stocks continus, décisions de commande binaires (coûts fixes et lots
-              minimaux).
-            </p>
-          </div>
+    </section>
+  )
+}
+
+/* ───────────────────────── Modèle mathématique expliqué ───────────────────────── */
+const ENSEMBLES = [
+  [<>P</>, 'Produits alimentaires (riz, lait, poulet…)', 'produits.csv · id_produit'],
+  [<>S</>, 'Fournisseurs', 'fournisseurs.csv · id_fournisseur'],
+  [<>T = {'{1..7}'}</>, 'Jours de la semaine planifiée', 'demande · periode'],
+  [<>A ⊆ P×S</>, 'Offres : couples (produit, fournisseur) réellement proposés. On ne peut pas acheter un produit à un fournisseur qui ne le vend pas.', 'fournisseurs.csv (une ligne = une offre)'],
+]
+const PARAMETRES = [
+  [<>D<sub>pt</sub></>, 'Demande : kg du produit p consommés le jour t, multipliés par le facteur de demande du scénario', 'sortie M3 demande_alimentaire.csv, sinon demande_prevue.csv'],
+  [<>c<sub>ps</sub></>, "Prix d'achat d'un kg de p chez s (× hausse de prix du scénario)", 'fournisseurs.csv · prix_unitaire'],
+  [<>CF<sub>s</sub></>, "Coût fixe d'une commande chez s (livraison, administratif), payé une fois par commande, quel que soit le nombre de produits", 'fournisseurs.csv · cout_fixe_commande'],
+  [<>L<sub>s</sub></>, 'Délai de livraison : commandé le jour t, livré le jour t + L (+ délai du scénario)', 'fournisseurs.csv · delai_livraison_jours'],
+  [<>Qmin<sub>ps</sub></>, 'Quantité minimale acceptée par s pour le produit p', 'fournisseurs.csv · quantite_min_commande'],
+  [<>I0<sub>p</sub></>, 'Stock présent au début de la semaine', 'produits.csv · stock_initial'],
+  [<>SS<sub>p</sub></>, 'Stock de sécurité : seuil minimal souhaité chaque soir', 'produits.csv · stock_min_securite'],
+  [<>Smax<sub>p</sub></>, 'Capacité de stockage maximale du produit (chambre froide, réserve)', 'produits.csv · stock_max'],
+  [<>h<sub>p</sub></>, "Coût de stockage d'un kg pendant une nuit", 'produits.csv · cout_stockage'],
+  [<>B</>, 'Budget du département Restauration (× facteur budget)', 'budget.csv · RES · budget_alloue'],
+  [<>π<sub>R</sub>, π<sub>S</sub></>, "Pénalités (€/kg) d'une rupture et d'un manque sous le stock cible. Ce sont des choix de gestion, réglables dans « Paramètres avancés ».", "saisis dans l'interface"],
+]
+
+function ModeleMathematique({ res, strict }) {
+  const [onglet, setOnglet] = useState('variables')
+  const st = res?.structure
+  const V = (k) => st?.variables?.[k]
+  const C = (k) => st?.contraintes?.[k]
+  const nV = (k, txt) => (V(k) ? txt(V(k)) : null)
+  const nC = (k, txt) => (C(k) ? txt(C(k)) : null)
+  const absent = strict ? 'Supprimée en mode strict (r = e = 0).' : null
+
+  const variables = [
+    {
+      sym: <>q<sub>pst</sub></>,
+      type: 'Continue ≥ 0 (kg)',
+      sens: <>Quantité du produit p commandée au fournisseur s le jour t. Elle est livrée et utilisable le jour t + L<sub>s</sub>.</>,
+      sol: nV('q', (v) => `${v.non_nulles} quantités commandées sur ${v.nombre} possibles`),
+    },
+    {
+      sym: <>w<sub>pst</sub></>,
+      type: 'Binaire {0, 1}',
+      sens: <>Vaut 1 si le produit p est commandé chez s le jour t. Elle sert à imposer la quantité minimale : on commande 0, ou au moins Qmin<sub>ps</sub>.</>,
+      sol: nV('w', (v) => `${v.non_nulles} lignes produit ouvertes`),
+    },
+    {
+      sym: <>y<sub>st</sub></>,
+      type: 'Binaire {0, 1}',
+      sens: <>Vaut 1 si une commande est passée au fournisseur s le jour t. Elle déclenche le coût fixe CF<sub>s</sub>, partagé par tous les produits de cette commande.</>,
+      sol: nV('y', (v) => `${v.non_nulles} commandes passées sur ${v.nombre} (fournisseur, jour) possibles`),
+    },
+    {
+      sym: <>I<sub>pt</sub></>,
+      type: <>Continue, 0 ≤ I ≤ Smax<sub>p</sub> (kg)</>,
+      sens: 'Stock du produit p le soir du jour t, après les livraisons et la consommation du jour.',
+      sol: nV('I', (v) => `${v.non_nulles} stocks non vides sur ${v.nombre} · ${v.a_borne_sup} à capacité maximale`),
+    },
+    {
+      sym: <>r<sub>pt</sub></>,
+      type: <>Continue, 0 ≤ r ≤ D<sub>pt</sub> (kg)</>,
+      sens: <>Rupture : partie de la demande non servie, faute de stock. Chaque kg coûte π<sub>R</sub>.</>,
+      sol: absent || nV('r', (v) => `${v.non_nulles} couples (produit, jour) en rupture · ${v.a_borne_sup} sans aucune quantité servie`),
+    },
+    {
+      sym: <>e<sub>pt</sub></>,
+      type: 'Continue ≥ 0 (kg)',
+      sens: <>Manque : quantité qui manque pour atteindre le stock cible le soir du jour t (stock de sécurité, ou stock initial le dernier jour). Chaque kg coûte π<sub>S</sub>.</>,
+      sol: absent || nV('e', (v) => `${v.non_nulles} couples (produit, jour) sous la cible`),
+    },
+  ]
+
+  const contraintes = [
+    {
+      nom: 'C1 · Bilan de stock',
+      f: <>I<sub>pt</sub> = I<sub>p,t−1</sub> + Σ<sub>s</sub> q<sub>p,s,t−L<sub>s</sub></sub> − D<sub>pt</sub> + r<sub>pt</sub></>,
+      sens: <>Le stock du soir est égal au stock de la veille, plus ce qui est livré ce jour-là (commandé L<sub>s</sub> jours plus tôt), moins la consommation. La rupture r compte la demande non servie, qui n&apos;est donc pas retirée du stock. Au jour 1, I<sub>p0</sub> = I0<sub>p</sub>.</>,
+      sol: nC('C1_bilan', (c) => `${c.nombre} égalités (une par produit et par jour)`),
+    },
+    {
+      nom: 'C2 · Stock de sécurité',
+      f: <>I<sub>pt</sub> + e<sub>pt</sub> ≥ SS<sub>p</sub> (t &lt; 7) ; I<sub>p7</sub> + e<sub>p7</sub> ≥ max(SS<sub>p</sub>, I0<sub>p</sub>)</>,
+      sens: <>Chaque soir, le stock doit rester au-dessus du seuil de sécurité. Le dernier jour, on doit retrouver au moins le stock initial, pour ne pas vider la réserve aux dépens de la semaine suivante. Si c&apos;est impossible, l&apos;écart e est payé{strict ? ' (en mode strict, il est interdit)' : ''}.</>,
+      sol: nC('C2_securite', (c) => `${c.serrees} / ${c.nombre} exactement au niveau de la cible`),
+    },
+    {
+      nom: 'C3 · Quantité minimale',
+      f: <>q<sub>pst</sub> ≥ Qmin<sub>ps</sub> · w<sub>pst</sub></>,
+      sens: 'Si on commande un produit chez un fournisseur (w = 1), il faut en prendre au moins la quantité minimale imposée par ce fournisseur.',
+      sol: nC('C3_qmin', (c) => `${c.serrees} commandes exactement à la quantité minimale`),
+    },
+    {
+      nom: 'C4 · Activation (big-M)',
+      f: <>q<sub>pst</sub> ≤ M<sub>pst</sub> · w<sub>pst</sub>, M = Smax<sub>p</sub> + D<sub>p,t+L<sub>s</sub></sub></>,
+      sens: <>On ne peut commander que si la ligne est ouverte (w = 1). Si w = 0, alors q = 0. M est la plus grande quantité utile, celle qui tient dans le stock plus la consommation du jour de livraison. Une valeur de M serrée accélère la résolution.</>,
+      sol: nC('C4_activation', (c) => `${c.serrees} commandes au plafond M`),
+    },
+    {
+      nom: 'C5 · Coût fixe de commande',
+      f: <>w<sub>pst</sub> ≤ y<sub>st</sub></>,
+      sens: <>Un produit ne peut être commandé chez s le jour t que si une commande est passée à s ce jour-là. Le coût fixe CF<sub>s</sub> est donc payé une seule fois par commande, d&apos;où l&apos;intérêt de regrouper les produits d&apos;un même fournisseur.</>,
+      sol: V('y') && C('C5_commande') ? `${C('C5_commande').serrees} lignes regroupées dans ${V('y').non_nulles} commandes` : null,
+    },
+    {
+      nom: 'C6 · Budget',
+      f: <>Σ c<sub>ps</sub> q<sub>pst</sub> + Σ CF<sub>s</sub> y<sub>st</sub> + Σ h<sub>p</sub> I<sub>pt</sub> ≤ B</>,
+      sens: "Le coût réel de l'approvisionnement (sans les pénalités) ne peut pas dépasser le budget du département Restauration.",
+      sol: res?.kpi?.budget ? `${eur(res.kpi.cout_total)} / ${eur(res.kpi.budget)} (${C('C6_budget')?.serrees ? 'budget saturé' : 'marge disponible'})` : null,
+    },
+    {
+      nom: 'C7 · Capacités (bornes)',
+      f: <>0 ≤ I<sub>pt</sub> ≤ Smax<sub>p</sub> ; 0 ≤ r<sub>pt</sub> ≤ D<sub>pt</sub></>,
+      sens: "Le stock ne peut ni être négatif ni dépasser la capacité de stockage. On ne peut pas déclarer en rupture plus que la demande du jour. Ces contraintes sont écrites comme bornes des variables, sans ligne de contrainte en plus.",
+      sol: nV('I', (v) => `${v.a_borne_sup} stocks à capacité maximale`),
+    },
+    {
+      nom: 'C8 · Délais de livraison',
+      f: <>q<sub>pst</sub> existe seulement si (p, s) ∈ A et t + L<sub>s</sub> ≤ 7</>,
+      sens: "On ne crée une variable de commande que si l'offre existe et que la livraison arrive avant la fin de la semaine. Avec des délais plus longs, il y a moins de commandes possibles et donc plus de risque de rupture en début de semaine.",
+      sol: st && V('q') ? `${V('q').nombre} variables créées sur ${st.q_potentielles} (offres × jours)` : null,
+    },
+  ]
+
+  return (
+    <section className="m6-card m6-modele">
+      <div className="m6-card-head">
+        <h3>Modèle mathématique expliqué</h3>
+        <div className="m6-onglets">
+          {[
+            ['donnees', 'Ensembles et paramètres'],
+            ['variables', `Variables (${variables.length})`],
+            ['contraintes', `Contraintes (${contraintes.length})`],
+          ].map(([k, l]) => (
+            <button key={k} className={onglet === k ? 'actif' : ''} onClick={() => setOnglet(k)}>
+              {l}
+            </button>
+          ))}
         </div>
-      </details>
+      </div>
+      <p className="m6-note m6-intro-modele">
+        PLM : les quantités et les stocks sont continus, les décisions de commander sont binaires (coûts fixes et
+        quantités minimales). {res ? 'La dernière colonne décrit la solution affichée.' : 'Lancez une optimisation pour voir ce que donne chaque élément dans la solution.'}
+      </p>
+
+      <div className="m6-table-wrap m6-modele-table">
+        {onglet === 'donnees' && (
+          <table className="m6-table">
+            <thead>
+              <tr>
+                <th>Symbole</th>
+                <th>Signification</th>
+                <th>Source</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="m6-groupe">
+                <td colSpan={3}>Ensembles</td>
+              </tr>
+              {ENSEMBLES.map(([sym, sens, src], i) => (
+                <tr key={'e' + i}>
+                  <td className="m6-sym">{sym}</td>
+                  <td>{sens}</td>
+                  <td className="m6-src">{src}</td>
+                </tr>
+              ))}
+              <tr className="m6-groupe">
+                <td colSpan={3}>Paramètres (données)</td>
+              </tr>
+              {PARAMETRES.map(([sym, sens, src], i) => (
+                <tr key={'p' + i}>
+                  <td className="m6-sym">{sym}</td>
+                  <td>{sens}</td>
+                  <td className="m6-src">{src}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+        {onglet === 'variables' && (
+          <table className="m6-table">
+            <thead>
+              <tr>
+                <th>Variable</th>
+                <th>Type</th>
+                <th>Signification</th>
+                <th>Dans la solution</th>
+              </tr>
+            </thead>
+            <tbody>
+              {variables.map((v, i) => (
+                <tr key={i}>
+                  <td className="m6-sym">{v.sym}</td>
+                  <td className="m6-type">{v.type}</td>
+                  <td>{v.sens}</td>
+                  <td className="m6-sol">{v.sol ?? '—'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+        {onglet === 'contraintes' && (
+          <table className="m6-table">
+            <thead>
+              <tr>
+                <th>Contrainte</th>
+                <th>Formule</th>
+                <th>Signification</th>
+                <th>Dans la solution</th>
+              </tr>
+            </thead>
+            <tbody>
+              {contraintes.map((c, i) => (
+                <tr key={i}>
+                  <td className="m6-nom-c">{c.nom}</td>
+                  <td className="m6-sym m6-formule-c">{c.f}</td>
+                  <td>{c.sens}</td>
+                  <td className="m6-sol">{c.sol ?? '—'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+      </div>
     </section>
   )
 }
@@ -592,6 +756,7 @@ export default function Module6() {
         {/* ── Résultats ── */}
         <main className="m6-resultats">
           <FonctionObjectif res={ok ? res : null} params={params} />
+          <ModeleMathematique res={ok ? res : null} strict={ok ? res.parametres.strict : params.strict} />
 
           {erreur && <div className="m6-alerte erreur">Erreur : {erreur}</div>}
           {res && res.status === 'infeasible' && (

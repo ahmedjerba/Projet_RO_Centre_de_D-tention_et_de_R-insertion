@@ -78,11 +78,6 @@
 .m6-terme-val strong { font-size: 15px; color: var(--m6-title); }
 .m6-part { font-size: 11px; color: var(--m6-muted); min-height: 1em; }
 .m6-barre-obj { display: flex; height: 12px; border-radius: 6px; overflow: hidden; margin-top: 10px; }
-.m6-modele { margin-top: 10px; }
-.m6-modele-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; font-size: 13px; }
-@media (max-width: 900px) { .m6-modele-grid { grid-template-columns: 1fr; } }
-.m6-modele ul, .m6-modele ol { margin: 0; padding-left: 18px; }
-.m6-contraintes li { margin-bottom: 3px; }
 
 /* Statut, alertes, KPI */
 .m6-alerte { border-radius: 8px; padding: 10px 14px; font-size: 13px; }
@@ -120,3 +115,17 @@
 .m6-table tr.rupture td { background: #fef2f2; }
 .m6-table tr.sous-ss td { background: #faf5ff; }
 .m6-vide { border: 2px dashed var(--m6-border); border-radius: 10px; padding: 40px; text-align: center; color: var(--m6-muted); }
+
+/* Modèle mathématique expliqué */
+.m6-aide { font-size: 11px; color: var(--m6-muted); line-height: 1.3; margin-top: 2px; }
+.m6-intro-modele { margin: 0 0 10px; }
+.m6-modele-table { max-height: none; }
+.m6-modele-table td { vertical-align: top; padding: 8px 10px; line-height: 1.45; }
+.m6-modele-table .m6-sym { font-family: 'Cambria Math', 'STIX Two Math', Georgia, serif; font-size: 15px; color: var(--m6-title); white-space: nowrap; }
+.m6-modele-table .m6-formule-c { white-space: normal; min-width: 220px; }
+.m6-modele-table .m6-type { white-space: nowrap; color: var(--m6-muted); }
+.m6-modele-table .m6-nom-c { font-weight: 600; color: var(--m6-title); white-space: nowrap; }
+.m6-modele-table .m6-src { font-family: ui-monospace, monospace; font-size: 11.5px; color: var(--m6-muted); }
+.m6-modele-table .m6-sol { color: var(--m6-accent); font-weight: 500; min-width: 170px; }
+.m6-modele-table tr.m6-groupe td { background: #f1f5f9; font-weight: 600; color: var(--m6-title); font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
+.m6-formule .m6-terme { cursor: help; }
