@@ -1,0 +1,13 @@
+{
+  "num_vars": 1333,
+  "num_constrs": 847,
+  "contraintes_actives": [
+    "C1_unique",
+    "C2_capacite",
+    "C3_securite",
+    "C4_medical",
+    "C5_incompatibilite"
+  ],
+  "obj": 25.0,
+  "temps_s": 0.01
+}

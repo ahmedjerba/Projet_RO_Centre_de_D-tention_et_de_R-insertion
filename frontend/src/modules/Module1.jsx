@@ -429,6 +429,8 @@ function GraviteIcon({ gravite }) {
 export function Module1({ onNavigate }) {
   const capId = useId();
   const tlId = useId();
+  const tauxAileId = useId();
+  const maxP5Id = useId();
 
   const [bornes, setBornes] = useState(null);
   const [scenarios, setScenarios] = useState([]);
@@ -436,9 +438,13 @@ export function Module1({ onNavigate }) {
   const [deltas, setDeltas] = useState({});
   const [capacitePct, setCapacitePct] = useState(100);
   const [timeLimit, setTimeLimit] = useState(60);
+  const [tauxMaxAilePct, setTauxMaxAilePct] = useState(100);
+  const [maxProfil5, setMaxProfil5] = useState('');
   const [uploadId, setUploadId] = useState(null);
   const [onglet, setOnglet] = useState('donnees');
   const [uniteSelectionnee, setUniteSelectionnee] = useState(null);
+  const [explainData, setExplainData] = useState(null);
+  const [explainChargement, setExplainChargement] = useState(false);
 
   const [apercu, setApercu] = useState(null);
   const [apercuChargement, setApercuChargement] = useState(false);
@@ -479,6 +485,7 @@ export function Module1({ onNavigate }) {
 
   const defautCapPct = Math.round((bornes?.coef_capacite?.defaut ?? 1) * 100);
   const defautTimeLimit = bornes?.time_limit?.defaut ?? 60;
+  const defautTauxAilePct = Math.round((bornes?.taux_max_aile?.defaut ?? 1) * 100);
   const defautDelta = bornes?.delta_niveau?.defaut ?? 0;
 
   const construireParamsApi = (inclureScenario = true) => {
@@ -487,6 +494,8 @@ export function Module1({ onNavigate }) {
     if (uploadId) params.upload_id = uploadId;
     if (capacitePct !== defautCapPct) params.coef_capacite = capacitePct / 100;
     if (timeLimit !== defautTimeLimit) params.time_limit = timeLimit;
+    if (tauxMaxAilePct !== defautTauxAilePct) params.taux_max_aile = tauxMaxAilePct / 100;
+    if (maxProfil5 !== '') params.max_profil5_par_unite = Number(maxProfil5);
     if (inclureScenario && scenario === 'personnalise') {
       Object.entries(deltas).forEach(([aile, val]) => {
         if (val !== defautDelta && val !== undefined && val !== '') {
@@ -522,15 +531,31 @@ export function Module1({ onNavigate }) {
       annule = true;
       clearTimeout(timer);
     };
-  }, [scenario, uploadId, capacitePct, timeLimit, deltas]);
+  }, [scenario, uploadId, capacitePct, timeLimit, tauxMaxAilePct, maxProfil5, deltas]);
 
   const lancerOptimisation = async () => {
     setUniteSelectionnee(null);
+    setExplainData(null);
     const data = await lancer('/api/module_1/run', construireParamsApi(true));
     if (data) {
       runIdCounter.current += 1;
       setRunIdCourant(runIdCounter.current);
       setOnglet('resultats');
+    }
+  };
+
+  const chargerExplication = async (idResident) => {
+    setExplainChargement(true);
+    try {
+      const data = await getJson('/api/module_1/explain', {
+        ...construireParamsApi(true),
+        id_resident: idResident,
+      });
+      setExplainData(data);
+    } catch {
+      setExplainData(null);
+    } finally {
+      setExplainChargement(false);
     }
   };
 
@@ -550,6 +575,8 @@ export function Module1({ onNavigate }) {
   const reinitialiserParametres = () => {
     setCapacitePct(defautCapPct);
     setTimeLimit(defautTimeLimit);
+    setTauxMaxAilePct(defautTauxAilePct);
+    setMaxProfil5('');
     setDeltas({});
   };
 
@@ -696,6 +723,43 @@ export function Module1({ onNavigate }) {
             className="m1-range-input"
             value={timeLimit}
             onChange={(e) => setTimeLimit(Number(e.target.value))}
+          />
+        </div>
+
+        <div className="m1-param-champ">
+          <div className="m1-range-header">
+            <label htmlFor={tauxAileId} className="m1-param-label">
+              Taux max par aile (E1)
+            </label>
+            <output htmlFor={tauxAileId} className="m1-range-output tabular-nums">
+              {tauxMaxAilePct} %
+            </output>
+          </div>
+          <input
+            id={tauxAileId}
+            type="range"
+            min={Math.round((bornes?.taux_max_aile?.min ?? 0.5) * 100)}
+            max={100}
+            step={5}
+            className="m1-range-input"
+            value={tauxMaxAilePct}
+            onChange={(e) => setTauxMaxAilePct(Number(e.target.value))}
+          />
+        </div>
+
+        <div className="m1-param-champ">
+          <label htmlFor={maxP5Id} className="m1-param-label">
+            Max profil 5 par unité (E2)
+          </label>
+          <input
+            id={maxP5Id}
+            type="number"
+            min={bornes?.max_profil5_par_unite?.min ?? 1}
+            max={bornes?.max_profil5_par_unite?.max ?? 10}
+            placeholder="Désactivé"
+            className="m1-param-input tabular-nums"
+            value={maxProfil5}
+            onChange={(e) => setMaxProfil5(e.target.value)}
           />
         </div>
 
@@ -937,6 +1001,12 @@ export function Module1({ onNavigate }) {
                 texte={construireVerdict(resultat)}
               />
 
+              <div className="m1-transmission" role="status">
+                {resultat.contrat_ecrit
+                  ? `residents_affectes.csv écrit, M2, M3, M4, M5 et M7 peuvent être lancés (${resultat.heure_ecriture || ''}).`
+                  : "Scénario de simulation : les fichiers du contrat n'ont pas été modifiés."}
+              </div>
+
               {resultat.resultats ? (
                 <div className="m1-ref-actions">
                   {!reference ? (
@@ -1171,6 +1241,44 @@ export function Module1({ onNavigate }) {
                     <WingBars ailes={occupationAiles} />
                   </Section>
 
+                  {resultat.tensions ? (
+                    <Section titre="Points de tension">
+                      <div className="m1-tensions-grid">
+                        <div className="m1-tensions-bloc">
+                          <p className="m1-tensions-bloc__titre">Unités pleines (100 %)</p>
+                          <p className="m1-note">
+                            {resultat.tensions.unites_pleines.length > 0
+                              ? resultat.tensions.unites_pleines
+                                  .map((u) => `${u.id_unite} (${u.aile})`)
+                                  .join(', ')
+                              : 'Aucune unité pleine.'}
+                          </p>
+                        </div>
+                        <div className="m1-tensions-bloc">
+                          <p className="m1-tensions-bloc__titre">Ailes au-dessus de 90 %</p>
+                          <p className="m1-note">
+                            {resultat.tensions.ailes_saturees.length > 0
+                              ? resultat.tensions.ailes_saturees
+                                  .map((a) => `Aile ${a.aile} (${fmt(a.taux)} %)`)
+                                  .join(', ')
+                              : 'Aucune aile au-dessus de 90 %.'}
+                          </p>
+                        </div>
+                        <div className="m1-tensions-bloc">
+                          <p className="m1-tensions-bloc__titre">Résidents avec écart &gt; 0</p>
+                          <p className="m1-note">
+                            {fmt(resultat.tensions.nb_ecarts_non_nuls)} résident(s) :{' '}
+                            {resultat.tensions.residents_ecart
+                              .slice(0, 8)
+                              .map((r) => `${r.id_resident} (NP ${r.profil_securitaire} → NS ${r.niveau_securite_unite})`)
+                              .join(', ')}
+                            {resultat.tensions.residents_ecart.length > 8 ? '…' : ''}
+                          </p>
+                        </div>
+                      </div>
+                    </Section>
+                  ) : null}
+
                   {planUnites ? (
                     <Section titre="Plan des unités">
                       <div className="m1-plan-scroll">
@@ -1244,16 +1352,58 @@ export function Module1({ onNavigate }) {
                         { cle: 'id_regime', libelle: 'Régime' },
                       ]}
                       lignes={lignesFiltrees}
-                      onLigneClick={(ligne) =>
+                      onLigneClick={(ligne) => {
                         setUniteSelectionnee((prev) =>
                           String(prev) === String(ligne.id_unite) ? null : ligne.id_unite
-                        )
-                      }
+                        );
+                        chargerExplication(ligne.id_resident);
+                      }}
                       ligneActive={(ligne) =>
                         Boolean(uniteSelectionnee) &&
                         String(ligne.id_unite) === String(uniteSelectionnee)
                       }
                     />
+                    {explainChargement ? (
+                      <p className="m1-note">Chargement de l&apos;explication…</p>
+                    ) : null}
+                    {explainData ? (
+                      <div className="m1-explain">
+                        <div className="m1-explain__header">
+                          <p className="m1-explain__titre">
+                            Explication : {explainData.id_resident} (profil {explainData.profil_securitaire}, médical {explainData.besoins_medicaux ? 'oui' : 'non'}) → {explainData.unite_affectee || '—'} (NS {explainData.niveau_securite_unite ?? '—'}, écart {fmt(explainData.ecart)})
+                          </p>
+                          <button
+                            type="button"
+                            className="m1-filtre-puce__reset"
+                            onClick={() => setExplainData(null)}
+                          >
+                            Fermer
+                          </button>
+                        </div>
+                        <div className="m1-explain__grid">
+                          <div>
+                            <strong>Unités autorisées ({explainData.unites_autorisees.length})</strong>
+                            <ul className="m1-explain__liste">
+                              {explainData.unites_autorisees.slice(0, 8).map((u) => (
+                                <li key={u.id_unite}>
+                                  {u.id_unite} (aile {u.aile}, NS {u.niveau_securite}, écart {u.ecart})
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                          <div>
+                            <strong>Unités refusées ({explainData.unites_refusees.length})</strong>
+                            <ul className="m1-explain__liste">
+                              {explainData.unites_refusees.slice(0, 8).map((u) => (
+                                <li key={u.id_unite}>
+                                  {u.id_unite} : {u.raisons.join(', ')}
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        </div>
+                      </div>
+                    ) : null}
                   </Section>
 
                   <details className="m1-details">
@@ -1407,8 +1557,32 @@ export function Module1({ onNavigate }) {
                       },
                     },
                     {
+                      cle: 'ecart_max',
+                      libelle: 'Écart max',
+                      alignement: 'droite',
+                      format: (v) => fmt(v),
+                    },
+                    {
                       cle: 'nb_ecart_non_nul',
                       libelle: 'Résidents hors niveau',
+                      alignement: 'droite',
+                      format: (v) => fmt(v),
+                    },
+                    {
+                      cle: 'occupation_ailes',
+                      libelle: 'Occupation par aile',
+                      format: (v) =>
+                        v ? Object.entries(v).map(([a, val]) => `${a}:${val}`).join(' ') : '—',
+                    },
+                    {
+                      cle: 'num_vars',
+                      libelle: 'Variables',
+                      alignement: 'droite',
+                      format: (v) => fmt(v),
+                    },
+                    {
+                      cle: 'num_constrs',
+                      libelle: 'Contraintes',
                       alignement: 'droite',
                       format: (v) => fmt(v),
                     },

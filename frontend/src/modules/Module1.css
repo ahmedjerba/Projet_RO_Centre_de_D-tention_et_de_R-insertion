@@ -197,3 +197,65 @@
   color: var(--encre-secondaire);
   max-width: 70ch;
 }
+
+.m1-transmission {
+  margin-top: 16px;
+  padding: 12px 16px;
+  border-left: 3px solid var(--encre);
+  background-color: rgba(32, 38, 46, 0.04);
+  font-size: 13px;
+  color: var(--encre);
+}
+
+.m1-explain {
+  margin-top: 20px;
+  padding: 16px 20px;
+  border: 1px solid rgba(32, 38, 46, 0.22);
+  background-color: var(--papier);
+}
+
+.m1-explain__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.m1-explain__titre {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--encre);
+}
+
+.m1-explain__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.m1-explain__liste {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  font-size: 13px;
+}
+
+.m1-tensions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.m1-tensions-bloc {
+  padding-top: 8px;
+  border-top: 1px solid var(--encre-filet);
+}
+
+.m1-tensions-bloc__titre {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--encre);
+  margin-bottom: 6px;
+}

@@ -23,6 +23,7 @@ import math
 import re
 import shutil
 import uuid
+from datetime import datetime
 from pathlib import Path
 
 import pandas as pd
@@ -54,6 +55,7 @@ SCENARIOS = {
 }
 UPLOAD_ID_RE = re.compile(r"^[0-9a-f]{32}$")
 DELTA_KEY_RE = re.compile(r"^delta_([A-Z]+)$")
+_LAST_RUN = {}
 
 
 class ErreurRequete(Exception):
@@ -88,6 +90,30 @@ def preparer(cle, args):
             raise ErreurRequete("time_limit doit être un nombre.")
         if time_limit < 5 or time_limit > 300:
             raise ErreurRequete("time_limit doit être compris entre 5 et 300 secondes.")
+
+    # E1 : taux_max_aile
+    taux_raw = args.get("taux_max_aile")
+    if taux_raw is None or taux_raw == "":
+        taux_max_aile = 1.0
+    else:
+        try:
+            taux_max_aile = float(taux_raw)
+        except ValueError:
+            raise ErreurRequete("taux_max_aile doit être un nombre.")
+        if taux_max_aile < 0.5 or taux_max_aile > 1.0:
+            raise ErreurRequete("taux_max_aile doit être compris entre 0.5 et 1.0.")
+
+    # E2 : max_profil5_par_unite
+    p5_raw = args.get("max_profil5_par_unite")
+    if p5_raw is None or p5_raw == "":
+        max_profil5_par_unite = None
+    else:
+        try:
+            max_profil5_par_unite = int(p5_raw)
+        except ValueError:
+            raise ErreurRequete("max_profil5_par_unite doit être un entier.")
+        if max_profil5_par_unite < 1 or max_profil5_par_unite > 10:
+            raise ErreurRequete("max_profil5_par_unite doit être compris entre 1 et 10.")
 
     # deltas de niveau par aile
     deltas = {}
@@ -160,7 +186,12 @@ def preparer(cle, args):
     # Protection du contrat d'interface
     if upload_id:
         nom = f"{cle}_import"
-    elif coef_capacite != 1.0 or time_limit != float(DEFAUT_TIME_LIMIT):
+    elif (
+        coef_capacite != 1.0
+        or time_limit != float(DEFAUT_TIME_LIMIT)
+        or taux_max_aile != 1.0
+        or max_profil5_par_unite is not None
+    ):
         nom = f"{cle}_param"
     else:
         nom = cle
@@ -170,6 +201,8 @@ def preparer(cle, args):
         "deltas": deltas,
         "coef_capacite": coef_capacite,
         "time_limit": time_limit,
+        "taux_max_aile": taux_max_aile,
+        "max_profil5_par_unite": max_profil5_par_unite,
         "nom": nom,
         "source": source,
     }
@@ -181,6 +214,8 @@ def construire_scenario(cle, args):
         "nom": prep["nom"],
         "data_in": prep["data_in"],
         "time_limit": prep["time_limit"],
+        "taux_max_aile": prep["taux_max_aile"],
+        "max_profil5_par_unite": prep["max_profil5_par_unite"],
     }
     if prep["deltas"]:
         sc["delta_niveau_aile"] = prep["deltas"]
@@ -205,6 +240,45 @@ def ajouter_kpi(out):
     return out
 
 
+def construire_tensions(out):
+    res = out.get("resultats") or []
+    occ = out.get("occupation") or []
+    unites_pleines = [
+        {"id_unite": u["id_unite"], "aile": u["aile"], "occupation": u["occupation"], "capacite": u["capacite"]}
+        for u in occ
+        if u["capacite"] > 0 and u["occupation"] >= u["capacite"]
+    ]
+    ailes_map = {}
+    for u in occ:
+        a = u["aile"]
+        ailes_map.setdefault(a, [0, 0])
+        ailes_map[a][0] += u["occupation"]
+        ailes_map[a][1] += u["capacite"]
+    ailes_saturees = [
+        {"aile": a, "occupation": v[0], "capacite": v[1], "taux": round(100 * v[0] / v[1], 1)}
+        for a, v in sorted(ailes_map.items())
+        if v[1] > 0 and (100 * v[0] / v[1]) > 90.0
+    ]
+    residents_ecart = [
+        {
+            "id_resident": r["id_resident"],
+            "id_unite": r["id_unite"],
+            "aile": r["aile"],
+            "profil_securitaire": r["profil_securitaire"],
+            "niveau_securite_unite": r["niveau_securite_unite"],
+            "ecart": r["ecart"],
+        }
+        for r in res
+        if r["ecart"] > 0
+    ]
+    return {
+        "unites_pleines": unites_pleines,
+        "ailes_saturees": ailes_saturees,
+        "nb_ecarts_non_nuls": len(residents_ecart),
+        "residents_ecart": residents_ecart,
+    }
+
+
 def executer(cle, args):
     sc, prep = construire_scenario(cle, args)
     out = solve(scenario=sc)
@@ -215,9 +289,25 @@ def executer(cle, args):
         "deltas": prep["deltas"],
         "coef_capacite": prep["coef_capacite"],
         "time_limit": prep["time_limit"],
+        "taux_max_aile": prep["taux_max_aile"],
+        "max_profil5_par_unite": prep["max_profil5_par_unite"],
         "source": prep["source"],
     }
-    return ajouter_kpi(out)
+    out["contrat_ecrit"] = prep["nom"] == "base" and out.get("status") in ("optimal", "time_limit")
+    if out["contrat_ecrit"]:
+        out["heure_ecriture"] = datetime.now().strftime("%H:%M:%S")
+    if out.get("resultats"):
+        out["tensions"] = construire_tensions(out)
+    ajouter_kpi(out)
+    cache_key = (
+        cle,
+        str(prep["data_in"]),
+        tuple(sorted(prep["deltas"].items())),
+        prep["taux_max_aile"],
+        prep["max_profil5_par_unite"],
+    )
+    _LAST_RUN[cache_key] = out
+    return out
 
 
 # ── Endpoints ─────────────────────────────────────────────────────
@@ -234,6 +324,8 @@ def parametres():
         "coef_capacite": {"min": 0.5, "max": 1.5, "defaut": 1.0, "pas": 0.05},
         "time_limit": {"min": 5, "max": 300, "defaut": DEFAUT_TIME_LIMIT, "pas": 5},
         "delta_niveau": {"min": -4, "max": 4, "defaut": 0},
+        "taux_max_aile": {"min": 0.5, "max": 1.0, "defaut": 1.0, "pas": 0.05},
+        "max_profil5_par_unite": {"min": 1, "max": 10, "defaut": None},
         "ailes": ailes,
     })
 
@@ -411,12 +503,18 @@ def run():
 
 @bp.route("/api/module_1/compare", methods=["GET"])
 def compare():
-    """Lance base, surpopulation et aile_c, renvoie un résumé comparatif."""
+    """Lance base, surpopulation, aile_c, personnalise, renvoie un résumé comparatif."""
     lignes = []
-    for cle in ("base", "surpopulation", "aile_c"):
+    for cle in ("base", "surpopulation", "aile_c", "personnalise"):
         try:
             out = executer(cle, request.args)
             kpi = out.get("kpi", {})
+            occ_ailes = {}
+            for u in out.get("occupation") or []:
+                a = u["aile"]
+                occ_ailes.setdefault(a, [0, 0])
+                occ_ailes[a][0] += u["occupation"]
+                occ_ailes[a][1] += u["capacite"]
             lignes.append({
                 "scenario": cle,
                 "libelle": SCENARIOS[cle],
@@ -424,7 +522,13 @@ def compare():
                 "obj": out.get("obj"),
                 "nb_residents": out.get("nb_residents"),
                 "taux_occupation": kpi.get("taux_occupation"),
+                "ecart_max": kpi.get("ecart_max"),
                 "nb_ecart_non_nul": kpi.get("nb_ecart_non_nul"),
+                "occupation_ailes": {
+                    a: f"{v[0]}/{v[1]}" for a, v in sorted(occ_ailes.items())
+                },
+                "num_vars": out.get("num_vars"),
+                "num_constrs": out.get("num_constrs"),
                 "temps_s": out.get("temps_s"),
                 "message": out.get("message"),
             })
@@ -432,6 +536,97 @@ def compare():
             lignes.append({"scenario": cle, "libelle": SCENARIOS[cle],
                            "status": "error", "message": str(e)})
     return jsonify(lignes)
+
+
+@bp.route("/api/module_1/explain", methods=["GET"])
+def explain():
+    id_res = request.args.get("id_resident")
+    if not id_res:
+        return jsonify({"status": "error", "message": "Paramètre id_resident requis."}), 400
+    cle = request.args.get("scenario", "base")
+    try:
+        prep = preparer(cle, request.args)
+        cache_key = (
+            cle,
+            str(prep["data_in"]),
+            tuple(sorted(prep["deltas"].items())),
+            prep["taux_max_aile"],
+            prep["max_profil5_par_unite"],
+        )
+        out = _LAST_RUN.get(cache_key) or executer(cle, request.args)
+        data_in = prep["data_in"]
+        df_res = pd.read_csv(data_in / "residents.csv")
+        df_uni = pd.read_csv(data_in / "unites.csv")
+        df_comp = pd.read_csv(data_in / "compatibilite.csv")
+    except ErreurRequete as e:
+        return jsonify({"status": "error", "message": str(e)}), 400
+    except Exception as e:
+        return jsonify({"status": "error", "message": f"Erreur : {e}"}), 500
+
+    row_res = df_res[df_res["id_resident"].astype(str) == str(id_res)]
+    if row_res.empty:
+        return jsonify({"status": "error", "message": f"Résident {id_res} introuvable."}), 404
+    r_info = row_res.iloc[0]
+    np_val = int(r_info["profil_securitaire"])
+    med_val = int(r_info["besoins_medicaux"])
+
+    if prep["deltas"]:
+        df_uni["niveau_securite"] = df_uni.apply(
+            lambda u: min(5, max(1, int(u["niveau_securite"]) + prep["deltas"].get(str(u["aile"]).strip(), 0))),
+            axis=1,
+        )
+
+    affectation = next(
+        (x for x in (out.get("resultats") or []) if str(x["id_resident"]) == str(id_res)),
+        None,
+    )
+    occ_map = {u["id_unite"]: u for u in (out.get("occupation") or [])}
+    res_par_unite = {}
+    for x in (out.get("resultats") or []):
+        res_par_unite.setdefault(x["id_unite"], []).append(str(x["id_resident"]))
+
+    incomp_avec = set()
+    for _, c in df_comp[df_comp["compatible"] == 0].iterrows():
+        r1, r2 = str(c["id_resident1"]), str(c["id_resident2"])
+        if r1 == str(id_res):
+            incomp_avec.add(r2)
+        elif r2 == str(id_res):
+            incomp_avec.add(r1)
+
+    autorisees = []
+    refusees = []
+    for _, u in df_uni.iterrows():
+        uid = u["id_unite"]
+        ns = int(u["niveau_securite"])
+        em = int(u["equipement_medical"])
+        raisons = []
+        if np_val > ns:
+            raisons.append("profil trop élevé")
+        if med_val == 1 and em == 0:
+            raisons.append("équipement médical manquant")
+        u_occ = occ_map.get(uid)
+        if u_occ and u_occ["occupation"] >= u_occ["capacite"] and (not affectation or affectation["id_unite"] != uid):
+            raisons.append("unité pleine")
+        presents_incomp = [p for p in res_par_unite.get(uid, []) if p in incomp_avec]
+        if presents_incomp:
+            raisons.append(f"incompatibilité avec {', '.join(presents_incomp[:3])}")
+
+        if not raisons:
+            autorisees.append({"id_unite": uid, "aile": u["aile"], "niveau_securite": ns, "ecart": abs(np_val - ns)})
+        else:
+            refusees.append({"id_unite": uid, "aile": u["aile"], "niveau_securite": ns, "raisons": raisons})
+
+    return jsonify({
+        "status": "ok",
+        "id_resident": id_res,
+        "profil_securitaire": np_val,
+        "besoins_medicaux": med_val,
+        "unite_affectee": affectation["id_unite"] if affectation else None,
+        "niveau_securite_unite": affectation["niveau_securite_unite"] if affectation else None,
+        "ecart": affectation["ecart"] if affectation else None,
+        "unites_autorisees": autorisees,
+        "unites_refusees": refusees,
+    })
 
 
 def lire_table(fichier, cle):
