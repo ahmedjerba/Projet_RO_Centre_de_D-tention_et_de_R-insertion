@@ -1,0 +1,33 @@
+id_fournisseur,nom_fournisseur,id_produit,nom_produit,periode_commande,periode_livraison,quantite,prix_unitaire,cout_achat
+F01,Grossiste Général du Sahel,PR01,Riz blanc,1,5,17.5,1.76,30.8
+F01,Grossiste Général du Sahel,PR02,Pâtes alimentaires,1,5,18.1,1.54,27.87
+F01,Grossiste Général du Sahel,PR03,Pommes de terre,1,5,35.0,0.99,34.65
+F01,Grossiste Général du Sahel,PR04,Pain,1,5,22.2,1.98,43.96
+F01,Grossiste Général du Sahel,PR05,Semoule,1,5,13.0,1.43,18.59
+F01,Grossiste Général du Sahel,PR06,Lentilles sèches,1,5,32.4,2.42,78.41
+F01,Grossiste Général du Sahel,PR07,Pois chiches secs,1,5,32.1,2.64,84.74
+F01,Grossiste Général du Sahel,PR08,Haricots blancs secs,1,5,33.1,2.53,83.74
+F01,Grossiste Général du Sahel,PR19,Épinards,1,5,10.0,2.42,24.2
+F01,Grossiste Général du Sahel,PR21,Pommes,1,5,10.0,1.98,19.8
+F01,Grossiste Général du Sahel,PR23,Huile de colza,1,5,8.2,3.52,28.86
+F01,Grossiste Général du Sahel,PR24,Sucre,1,5,8.0,1.21,9.68
+F01,Grossiste Général du Sahel,PR25,Tofu nature,1,5,34.4,6.6,227.04
+F02,Minoterie et Féculents Centre,PR01,Riz blanc,1,6,37.4,1.46,54.6
+F02,Minoterie et Féculents Centre,PR02,Pâtes alimentaires,1,6,36.6,1.31,47.95
+F02,Minoterie et Féculents Centre,PR03,Pommes de terre,1,6,71.4,0.8,57.12
+F02,Minoterie et Féculents Centre,PR04,Pain,1,6,45.6,1.74,79.34
+F02,Minoterie et Féculents Centre,PR05,Semoule,1,6,27.0,1.21,32.67
+F03,Coopérative Maraîchère du Cap Bon,PR17,Carottes,1,4,66.6,1.12,74.59
+F03,Coopérative Maraîchère du Cap Bon,PR18,Haricots verts,1,4,66.8,1.93,128.92
+F03,Coopérative Maraîchère du Cap Bon,PR19,Épinards,1,4,44.9,1.98,88.9
+F03,Coopérative Maraîchère du Cap Bon,PR20,Tomates,1,4,66.8,1.88,125.58
+F03,Coopérative Maraîchère du Cap Bon,PR21,Pommes,1,4,59.8,1.61,96.28
+F03,Coopérative Maraîchère du Cap Bon,PR22,Bananes,1,4,52.9,1.55,82.0
+F04,Boucherie-Poissonnerie Collective,PR09,Poulet,1,5,45.5,5.11,232.51
+F04,Boucherie-Poissonnerie Collective,PR10,Bœuf haché 5 %,1,5,26.9,8.17,219.77
+F04,Boucherie-Poissonnerie Collective,PR11,Colin (poisson blanc),1,5,33.5,6.87,230.15
+F04,Boucherie-Poissonnerie Collective,PR12,Thon en conserve,1,5,22.3,8.05,179.52
+F05,Laiterie et Ovoproduits du Sahel,PR13,Œufs,1,5,26.6,3.01,80.07
+F05,Laiterie et Ovoproduits du Sahel,PR14,Lait demi-écrémé,1,5,88.2,0.9,79.38
+F05,Laiterie et Ovoproduits du Sahel,PR15,Yaourt nature,1,5,55.0,1.65,90.75
+F05,Laiterie et Ovoproduits du Sahel,PR16,Fromage (emmental),1,5,8.8,7.24,63.71
