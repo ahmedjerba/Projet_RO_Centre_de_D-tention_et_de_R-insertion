@@ -46,20 +46,41 @@ projet-ro/
 │       ├── module_1/           # résultats de M1 (CSV + cout_total.json)
 │       └── ... module_8/
 ├── backend/
-│   ├── app.py                  # point d'entrée Flask
+│   ├── app.py                  # point d'entrée Flask (découverte automatique, NE PAS modifier)
 │   ├── requirements.txt
 │   ├── module_1/
 │   │   ├── __init__.py
 │   │   ├── solver.py           # modèle Gurobi
-│   │   └── api.py              # endpoint Flask
+│   │   └── api.py              # endpoint Flask : variable `bp` (Blueprint)
 │   └── module_2/ ... module_8/
 ├── frontend/
 │   ├── package.json
 │   └── src/
-│       ├── App.jsx
+│       ├── App.jsx             # coquille commune (découverte automatique, NE PAS modifier)
 │       └── modules/
-│           └── Module1.jsx ... Module8.jsx
+│           ├── module_1/           # TOUT le frontend de M1, et rien d'autre
+│           │   ├── index.jsx       # export default du composant principal
+│           │   ├── module.json     # { "titre", "type", "description" } (onglet du menu)
+│           │   └── Module1.jsx, Module1.css, composants...
+│           └── module_2/ ... module_8/
 └── README.md
+```
+
+### Un dossier par module : personne ne modifie les fichiers des autres
+- **Frontend** : `App.jsx` trouve tout seul les dossiers `src/modules/module_X/` (`import.meta.glob`).
+  Pour ajouter son module, il suffit de créer son dossier avec `index.jsx` et `module.json`.
+  Chaque module est chargé à l'ouverture de son onglet, et une erreur dans un module
+  n'empêche pas les autres de s'afficher.
+- **Backend** : `app.py` enregistre tout seul la variable `bp` de chaque `backend/module_X/api.py`.
+  Un module vide ou en erreur est signalé dans la console (et dans `GET /api/health`)
+  sans bloquer le serveur.
+- **CSS** : préfixer ses classes par `mX-` (ex. `.m6-card`) pour ne pas modifier l'apparence des autres modules.
+- **Dépendances npm** : `react` et `plotly.js-dist-min` sont déjà installés. Éviter d'ajouter
+  des paquets (conflits dans `package-lock.json`) ; si c'est indispensable, le signaler au groupe.
+
+Exemple minimal (`frontend/src/modules/module_2/index.jsx`) :
+```jsx
+export { default } from './Module2.jsx'
 ```
 
 ---
@@ -182,8 +203,8 @@ Statuts possibles : `optimal`, `infeasible`, `time_limit`.
 
 ### Code
 - `solver.py` : modèle Gurobi complet (variables, objectif, toutes les contraintes)
-- `api.py` : endpoint Flask, blueprint enregistré dans `app.py`
-- `ModuleX.jsx` : composant React
+- `api.py` : endpoint Flask, `bp = Blueprint(...)` (enregistré automatiquement)
+- `frontend/src/modules/module_X/` : `index.jsx`, `module.json` et les composants React du module
 - Données lues depuis `data/input/`, **jamais en dur**
 - Résultats exportés dans `data/outputs/module_X/`
 - Les 3 statuts Gurobi gérés : OPTIMAL, INFEASIBLE, TIME_LIMIT
@@ -229,7 +250,7 @@ Statuts possibles : `optimal`, `infeasible`, `time_limit`.
    git checkout -b module-X
    ```
 2. On ne modifie que **ses propres dossiers** :
-   `backend/module_X/`, `frontend/src/modules/ModuleX.jsx`, `data/outputs/module_X/`
+   `backend/module_X/`, `frontend/src/modules/module_X/`, `data/outputs/module_X/`
 3. Envoi du travail :
    ```bash
    git add .
@@ -243,7 +264,7 @@ Statuts possibles : `optimal`, `infeasible`, `time_limit`.
    git checkout module-X && git merge main
    ```
 
-**Fichiers partagés (à modifier avec précaution)** : `backend/app.py` (une ligne de blueprint par module), `data/input/generate_data.py`, `frontend/src/App.jsx`, `backend/requirements.txt`.
+**Fichiers partagés (ne pas modifier sans accord du groupe)** : `backend/app.py`, `frontend/src/App.jsx`, `frontend/src/App.css`, `frontend/src/index.css`, `frontend/package.json`, `backend/requirements.txt`, `data/input/generate_data.py`. Grâce à la découverte automatique, aucun module n'a besoin de les modifier.
 
 **Ne jamais commiter** : `gurobi.lic`, `venv/`, `node_modules/`, `.env`.
 
@@ -266,7 +287,7 @@ Statuts possibles : `optimal`, `infeasible`, `time_limit`.
 - [ ] Données lues depuis `data/input/`, rien en dur
 - [ ] Sorties dans `data/outputs/module_X/` avec les noms et colonnes exacts du contrat
 - [ ] `cout_total.json` au bon format (M2 à M7)
-- [ ] Endpoint `/api/module_X/run` fonctionnel et blueprint enregistré dans `app.py`
+- [ ] Endpoint `/api/module_X/run` fonctionnel (`bp` dans `api.py`, visible « ok » dans `/api/health`)
 - [ ] Interface React complète (import, bouton, tableau, graphique Plotly, scénarios, export)
 - [ ] 2 scénarios analysés dans le rapport
 - [ ] README du module rédigé

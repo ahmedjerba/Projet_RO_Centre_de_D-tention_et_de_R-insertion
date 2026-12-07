@@ -1,23 +1,54 @@
-import { useState } from 'react'
-import Module6 from './modules/Module6.jsx'
+import { Component, Suspense, lazy, useState } from 'react'
 import './App.css'
 
-// Chaque module ajoute son import ci-dessus et renseigne `composant` ci-dessous.
-const MODULES = [
-  { id: 1, titre: 'Affectation', type: 'PLNE', composant: null },
-  { id: 2, titre: 'Agents de sécurité', type: 'PLM', composant: null },
-  { id: 3, titre: 'Nutrition', type: 'PL', composant: null },
-  { id: 4, titre: 'Ateliers', type: 'PLNE', composant: null },
-  { id: 5, titre: 'Rondes', type: 'PLNE', composant: null },
-  { id: 6, titre: 'Approvisionnement', type: 'PLM', composant: Module6 },
-  { id: 7, titre: 'Transport', type: 'PLNE', composant: null },
-  { id: 8, titre: 'Budget', type: 'PL', composant: null },
-]
+/*
+ * Découverte automatique des modules : NE PAS modifier ce fichier pour ajouter un module.
+ * Chaque membre crée seulement son dossier :
+ *   src/modules/module_X/index.jsx    -> export default du composant React
+ *   src/modules/module_X/module.json  -> { "titre": "...", "type": "PL|PLNE|PLM", "description": "..." }
+ * Tous les autres fichiers du module (composants, CSS, utilitaires) restent dans ce dossier.
+ */
+const chargeurs = import.meta.glob('./modules/module_*/index.jsx')
+const metas = import.meta.glob('./modules/module_*/module.json', { eager: true, import: 'default' })
+
+const NB_MODULES = 8
+const MODULES = Array.from({ length: NB_MODULES }, (_, i) => {
+  const id = i + 1
+  const dossier = `./modules/module_${id}`
+  const meta = metas[`${dossier}/module.json`] ?? {}
+  const chargeur = chargeurs[`${dossier}/index.jsx`]
+  return {
+    id,
+    titre: meta.titre ?? `Module ${id}`,
+    type: meta.type ?? '',
+    description: meta.description ?? '',
+    // lazy : le code d'un module n'est chargé qu'à l'ouverture de son onglet
+    Composant: chargeur ? lazy(chargeur) : null,
+  }
+})
+
+// Une erreur dans un module n'empêche pas les autres de fonctionner
+class IsolationModule extends Component {
+  state = { erreur: null }
+  static getDerivedStateFromError(erreur) {
+    return { erreur }
+  }
+  render() {
+    if (this.state.erreur)
+      return (
+        <div className="app-erreur">
+          <strong>Le module {this.props.id} a rencontré une erreur.</strong>
+          <pre>{String(this.state.erreur?.message ?? this.state.erreur)}</pre>
+        </div>
+      )
+    return this.props.children
+  }
+}
 
 function App() {
-  const [actif, setActif] = useState(6)
+  const [actif, setActif] = useState(() => (MODULES.find((m) => m.Composant) ?? MODULES[0]).id)
   const mod = MODULES.find((m) => m.id === actif)
-  const Composant = mod.composant
+  const { Composant } = mod
 
   return (
     <div className="app">
@@ -26,13 +57,28 @@ function App() {
           CDRS <span>Aide à la décision</span>
         </div>
         {MODULES.map((m) => (
-          <button key={m.id} className={m.id === actif ? 'actif' : ''} onClick={() => setActif(m.id)}>
-            <b>M{m.id}</b> {m.titre} <small>{m.type}</small>
+          <button
+            key={m.id}
+            className={(m.id === actif ? 'actif' : '') + (m.Composant ? '' : ' absent')}
+            onClick={() => setActif(m.id)}
+            title={m.description}
+          >
+            <b>M{m.id}</b> {m.titre} {m.type && <small>{m.type}</small>}
           </button>
         ))}
       </nav>
       <main className="app-contenu">
-        {Composant ? <Composant /> : <p className="app-vide">Module {mod.id} : en cours de développement.</p>}
+        {Composant ? (
+          <IsolationModule key={mod.id} id={mod.id}>
+            <Suspense fallback={<p className="app-vide">Chargement du module {mod.id}…</p>}>
+              <Composant />
+            </Suspense>
+          </IsolationModule>
+        ) : (
+          <p className="app-vide">
+            Module {mod.id} : en cours de développement (dossier <code>src/modules/module_{mod.id}/</code> absent).
+          </p>
+        )}
       </main>
     </div>
   )
