@@ -1,41 +1,47 @@
-from __future__ import annotations
+"""
+backend/app.py : point d'entrée Flask de la suite CDRS.
+Lancement : python app.py  ->  http://localhost:5000
 
+Découverte automatique : NE PAS modifier ce fichier pour ajouter un module.
+Chaque module expose dans backend/module_X/api.py une variable `bp` (Blueprint Flask) ;
+elle est enregistrée automatiquement au démarrage. Un module vide ou en erreur
+est signalé dans la console sans empêcher les autres de démarrer.
+"""
+import importlib
 import sys
+import traceback
 from pathlib import Path
 
-from flask import Flask, jsonify
+from flask import Blueprint, Flask, jsonify
 from flask_cors import CORS
 
-BACKEND_DIR = Path(__file__).resolve().parent
-if str(BACKEND_DIR) not in sys.path:
-    sys.path.insert(0, str(BACKEND_DIR))
+BACKEND = Path(__file__).resolve().parent
+sys.path.insert(0, str(BACKEND))   # fonctionne aussi avec « python backend/app.py »
 
-from module_1.api import bp as module_1_bp
-from module_4.api import bp as module_4_bp
+app = Flask(__name__)
+CORS(app)
 
-
-def create_app() -> Flask:
-    app = Flask(__name__)
-    app.json.sort_keys = False
-    CORS(app)
-
-    # Enregistrement des modules (1 ligne par module)
-    app.register_blueprint(module_1_bp)
-    app.register_blueprint(module_4_bp)
-
-    @app.get("/api/health")
-    def health():
-        return jsonify(
-            {
-                "status": "ok",
-                "modules": sorted(app.blueprints.keys()),
-            }
-        )
-
-    return app
+MODULES = {}   # nom du module -> "ok" ou message d'erreur
+for api in sorted(BACKEND.glob("module_*/api.py")):
+    nom = api.parent.name
+    try:
+        bp = getattr(importlib.import_module(f"{nom}.api"), "bp", None)
+    except Exception as e:  # le module d'un autre membre ne doit pas bloquer le serveur
+        MODULES[nom] = f"erreur à l'import : {e}"
+        print(f"[app] {nom} ignoré, erreur à l'import :\n{traceback.format_exc()}", file=sys.stderr)
+        continue
+    if isinstance(bp, Blueprint):
+        app.register_blueprint(bp)
+        MODULES[nom] = "ok"
+    else:
+        MODULES[nom] = "pas de blueprint `bp` dans api.py"
+print("[app] modules :", ", ".join(f"{k} ({v})" for k, v in MODULES.items()))
 
 
-app = create_app()
+@app.route("/api/health")
+def health():
+    return jsonify({"status": "ok", "modules": MODULES})
+
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000, debug=True)
