@@ -477,7 +477,7 @@ export function Module1({ onNavigate }) {
           setTimeLimit(prm.time_limit?.defaut ?? 60);
         }
       })
-      .catch(() => {});
+      .catch(() => { });
     return () => {
       actif = false;
     };
@@ -664,24 +664,24 @@ export function Module1({ onNavigate }) {
       <ScenarioSelect options={scenarios} value={scenario} onChange={setScenario}>
         {scenario === 'personnalise'
           ? ailesDisponibles.map((aileNom) => (
-              <div key={aileNom} className="m1-param-champ">
-                <label htmlFor={`m1-delta-${aileNom}`} className="m1-param-label">
-                  Variation du niveau de l&apos;aile {aileNom}
-                </label>
-                <input
-                  id={`m1-delta-${aileNom}`}
-                  type="number"
-                  min={dMin}
-                  max={dMax}
-                  step={1}
-                  className="m1-param-input tabular-nums"
-                  value={deltas[aileNom] ?? defautDelta}
-                  onChange={(e) =>
-                    setDeltas((prev) => ({ ...prev, [aileNom]: Number(e.target.value) }))
-                  }
-                />
-              </div>
-            ))
+            <div key={aileNom} className="m1-param-champ">
+              <label htmlFor={`m1-delta-${aileNom}`} className="m1-param-label">
+                Variation du niveau de l&apos;aile {aileNom}
+              </label>
+              <input
+                id={`m1-delta-${aileNom}`}
+                type="number"
+                min={dMin}
+                max={dMax}
+                step={1}
+                className="m1-param-input tabular-nums"
+                value={deltas[aileNom] ?? defautDelta}
+                onChange={(e) =>
+                  setDeltas((prev) => ({ ...prev, [aileNom]: Number(e.target.value) }))
+                }
+              />
+            </div>
+          ))
           : null}
 
         <div className="m1-param-champ">
@@ -1068,7 +1068,7 @@ export function Module1({ onNavigate }) {
                     Pour rendre le problème réalisable, réduisez la variation de niveau de sécurité demandée ou augmentez la capacité des unités compatibles.
                   </p>
                   {Array.isArray(resultat.residents_sans_unite) &&
-                  resultat.residents_sans_unite.length > 0 ? (
+                    resultat.residents_sans_unite.length > 0 ? (
                     <>
                       <p className="m1-infaisable__titre">Résidents sans unité compatible</p>
                       <ul className="m1-infaisable__liste tabular-nums">
@@ -1079,7 +1079,7 @@ export function Module1({ onNavigate }) {
                     </>
                   ) : null}
                   {Array.isArray(resultat.contraintes_en_conflit) &&
-                  resultat.contraintes_en_conflit.length > 0 ? (
+                    resultat.contraintes_en_conflit.length > 0 ? (
                     <>
                       <p className="m1-infaisable__titre">Premières contraintes en conflit</p>
                       <ul className="m1-infaisable__liste">
@@ -1166,7 +1166,7 @@ export function Module1({ onNavigate }) {
                                 Math.round(
                                   ((resultat.kpi?.taux_occupation ?? 0) -
                                     (reference.resultat.kpi?.taux_occupation ?? 0)) *
-                                    10
+                                  10
                                 ) / 10;
                               return `${d >= 0 ? '+' : '−'}${Math.abs(d).toLocaleString('fr-FR')} points`;
                             })(),
@@ -1249,8 +1249,8 @@ export function Module1({ onNavigate }) {
                           <p className="m1-note">
                             {resultat.tensions.unites_pleines.length > 0
                               ? resultat.tensions.unites_pleines
-                                  .map((u) => `${u.id_unite} (${u.aile})`)
-                                  .join(', ')
+                                .map((u) => `${u.id_unite} (${u.aile})`)
+                                .join(', ')
                               : 'Aucune unité pleine.'}
                           </p>
                         </div>
@@ -1259,8 +1259,8 @@ export function Module1({ onNavigate }) {
                           <p className="m1-note">
                             {resultat.tensions.ailes_saturees.length > 0
                               ? resultat.tensions.ailes_saturees
-                                  .map((a) => `Aile ${a.aile} (${fmt(a.taux)} %)`)
-                                  .join(', ')
+                                .map((a) => `Aile ${a.aile} (${fmt(a.taux)} %)`)
+                                .join(', ')
                               : 'Aucune aile au-dessus de 90 %.'}
                           </p>
                         </div>
