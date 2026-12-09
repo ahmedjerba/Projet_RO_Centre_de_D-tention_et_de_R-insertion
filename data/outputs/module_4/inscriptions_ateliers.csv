@@ -1,0 +1,173 @@
+id_resident,aile,profil_securitaire,niveau_etudes,duree_peine_restante_mois,interet_formation,id_atelier,nom_atelier,type_atelier,lieu,duree_heures,cout_par_session,benefice_reinsertion,score_pondere
+R001,A,3,2,23,1,AT04,Informatique et bureautique,formation,interne,2,112.0,8.0,9.6
+R001,A,3,2,23,1,AT06,Peinture et second œuvre (CAP),formation,interne,3,126.0,8.0,9.6
+R003,B,2,4,8,0,AT01,Menuiserie,travail,interne,3,119.0,7.0,7.0
+R003,B,2,4,8,0,AT08,Musculation encadrée,sport,interne,2,49.0,3.0,3.0
+R004,A,3,3,9,1,AT03,Alphabétisation et remise à niveau,formation,interne,2,63.0,6.0,7.2
+R004,A,3,3,9,1,AT09,Préparation à la sortie et insertion pro,formation,interne,2,77.0,9.0,10.8
+R005,B,4,2,67,1,AT04,Informatique et bureautique,formation,interne,2,112.0,8.0,9.6
+R005,B,4,2,67,1,AT09,Préparation à la sortie et insertion pro,formation,interne,2,77.0,9.0,10.8
+R006,A,1,2,9,1,AT03,Alphabétisation et remise à niveau,formation,interne,2,63.0,6.0,7.2
+R006,A,1,2,9,1,AT04,Informatique et bureautique,formation,interne,2,112.0,8.0,9.6
+R007,A,2,0,16,0,AT01,Menuiserie,travail,interne,3,119.0,7.0,7.0
+R007,A,2,0,16,0,AT07,Sport collectif,sport,interne,2,42.0,4.0,4.0
+R008,A,3,2,10,0,AT01,Menuiserie,travail,interne,3,119.0,7.0,7.0
+R008,A,3,2,10,0,AT11,Théâtre et expression,formation,interne,2,56.0,5.0,5.0
+R009,B,4,0,44,0,AT11,Théâtre et expression,formation,interne,2,56.0,5.0,5.0
+R010,C,3,2,32,0,AT08,Musculation encadrée,sport,interne,2,49.0,3.0,3.0
+R011,B,4,0,48,1,AT02,Cuisine collective (hôtellerie),formation,interne,3,98.0,8.0,9.6
+R011,B,4,0,48,1,AT06,Peinture et second œuvre (CAP),formation,interne,3,126.0,8.0,9.6
+R012,A,3,2,32,0,AT10,Chantier d'insertion (recyclage),travail,exterieur,4,168.0,10.0,10.0
+R013,A,2,3,14,1,AT02,Cuisine collective (hôtellerie),formation,interne,3,98.0,8.0,9.6
+R013,A,2,3,14,1,AT09,Préparation à la sortie et insertion pro,formation,interne,2,77.0,9.0,10.8
+R014,C,4,1,48,1,AT02,Cuisine collective (hôtellerie),formation,interne,3,98.0,8.0,9.6
+R014,C,4,1,48,1,AT04,Informatique et bureautique,formation,interne,2,112.0,8.0,9.6
+R016,C,4,3,20,1,AT04,Informatique et bureautique,formation,interne,2,112.0,8.0,9.6
+R016,C,4,3,20,1,AT09,Préparation à la sortie et insertion pro,formation,interne,2,77.0,9.0,10.8
+R017,A,2,3,5,1,AT03,Alphabétisation et remise à niveau,formation,interne,2,63.0,6.0,7.2
+R017,A,2,3,5,1,AT09,Préparation à la sortie et insertion pro,formation,interne,2,77.0,9.0,10.8
+R018,A,2,2,9,0,AT08,Musculation encadrée,sport,interne,2,49.0,3.0,3.0
+R019,A,3,3,20,1,AT03,Alphabétisation et remise à niveau,formation,interne,2,63.0,6.0,7.2
+R019,A,3,3,20,1,AT09,Préparation à la sortie et insertion pro,formation,interne,2,77.0,9.0,10.8
+R020,A,1,4,7,1,AT03,Alphabétisation et remise à niveau,formation,interne,2,63.0,6.0,7.2
+R020,A,1,4,7,1,AT09,Préparation à la sortie et insertion pro,formation,interne,2,77.0,9.0,10.8
+R021,B,4,2,26,0,AT01,Menuiserie,travail,interne,3,119.0,7.0,7.0
+R021,B,4,2,26,0,AT11,Théâtre et expression,formation,interne,2,56.0,5.0,5.0
+R022,A,3,1,20,0,AT10,Chantier d'insertion (recyclage),travail,exterieur,4,168.0,10.0,10.0
+R023,C,5,2,122,0,AT07,Sport collectif,sport,interne,2,42.0,4.0,4.0
+R023,C,5,2,122,0,AT08,Musculation encadrée,sport,interne,2,49.0,3.0,3.0
+R024,A,3,4,21,0,AT01,Menuiserie,travail,interne,3,119.0,7.0,7.0
+R024,A,3,4,21,0,AT10,Chantier d'insertion (recyclage),travail,exterieur,4,168.0,10.0,10.0
+R025,C,3,4,63,1,AT03,Alphabétisation et remise à niveau,formation,interne,2,63.0,6.0,7.2
+R025,C,3,4,63,1,AT09,Préparation à la sortie et insertion pro,formation,interne,2,77.0,9.0,10.8
+R026,C,3,2,15,1,AT03,Alphabétisation et remise à niveau,formation,interne,2,63.0,6.0,7.2
+R026,C,3,2,15,1,AT04,Informatique et bureautique,formation,interne,2,112.0,8.0,9.6
+R027,B,3,3,7,1,AT02,Cuisine collective (hôtellerie),formation,interne,3,98.0,8.0,9.6
+R027,B,3,3,7,1,AT03,Alphabétisation et remise à niveau,formation,interne,2,63.0,6.0,7.2
+R028,B,3,1,32,0,AT05,Espaces verts (chantier extérieur),travail,exterieur,4,154.0,9.0,9.0
+R028,B,3,1,32,0,AT07,Sport collectif,sport,interne,2,42.0,4.0,4.0
+R029,A,1,1,5,1,AT03,Alphabétisation et remise à niveau,formation,interne,2,63.0,6.0,7.2
+R029,A,1,1,5,1,AT11,Théâtre et expression,formation,interne,2,56.0,5.0,6.0
+R030,B,5,2,136,0,AT07,Sport collectif,sport,interne,2,42.0,4.0,4.0
+R030,B,5,2,136,0,AT11,Théâtre et expression,formation,interne,2,56.0,5.0,5.0
+R031,A,1,3,4,1,AT03,Alphabétisation et remise à niveau,formation,interne,2,63.0,6.0,7.2
+R031,A,1,3,4,1,AT11,Théâtre et expression,formation,interne,2,56.0,5.0,6.0
+R032,A,1,1,5,0,AT07,Sport collectif,sport,interne,2,42.0,4.0,4.0
+R032,A,1,1,5,0,AT08,Musculation encadrée,sport,interne,2,49.0,3.0,3.0
+R033,B,2,2,3,0,AT08,Musculation encadrée,sport,interne,2,49.0,3.0,3.0
+R034,A,3,2,24,1,AT02,Cuisine collective (hôtellerie),formation,interne,3,98.0,8.0,9.6
+R034,A,3,2,24,1,AT06,Peinture et second œuvre (CAP),formation,interne,3,126.0,8.0,9.6
+R035,C,3,2,40,1,AT02,Cuisine collective (hôtellerie),formation,interne,3,98.0,8.0,9.6
+R035,C,3,2,40,1,AT09,Préparation à la sortie et insertion pro,formation,interne,2,77.0,9.0,10.8
+R036,B,3,1,27,0,AT05,Espaces verts (chantier extérieur),travail,exterieur,4,154.0,9.0,9.0
+R036,B,3,1,27,0,AT07,Sport collectif,sport,interne,2,42.0,4.0,4.0
+R037,B,2,2,21,0,AT07,Sport collectif,sport,interne,2,42.0,4.0,4.0
+R038,B,5,0,80,0,AT08,Musculation encadrée,sport,interne,2,49.0,3.0,3.0
+R039,C,4,1,20,0,AT08,Musculation encadrée,sport,interne,2,49.0,3.0,3.0
+R040,B,4,1,48,0,AT07,Sport collectif,sport,interne,2,42.0,4.0,4.0
+R040,B,4,1,48,0,AT11,Théâtre et expression,formation,interne,2,56.0,5.0,5.0
+R041,A,2,4,16,1,AT02,Cuisine collective (hôtellerie),formation,interne,3,98.0,8.0,9.6
+R041,A,2,4,16,1,AT09,Préparation à la sortie et insertion pro,formation,interne,2,77.0,9.0,10.8
+R042,A,2,1,4,0,AT07,Sport collectif,sport,interne,2,42.0,4.0,4.0
+R042,A,2,1,4,0,AT11,Théâtre et expression,formation,interne,2,56.0,5.0,5.0
+R043,A,1,1,2,0,AT07,Sport collectif,sport,interne,2,42.0,4.0,4.0
+R043,A,1,1,2,0,AT08,Musculation encadrée,sport,interne,2,49.0,3.0,3.0
+R044,B,3,2,29,1,AT03,Alphabétisation et remise à niveau,formation,interne,2,63.0,6.0,7.2
+R044,B,3,2,29,1,AT04,Informatique et bureautique,formation,interne,2,112.0,8.0,9.6
+R045,B,3,2,11,0,AT07,Sport collectif,sport,interne,2,42.0,4.0,4.0
+R045,B,3,2,11,0,AT08,Musculation encadrée,sport,interne,2,49.0,3.0,3.0
+R046,A,2,2,5,0,AT07,Sport collectif,sport,interne,2,42.0,4.0,4.0
+R046,A,2,2,5,0,AT11,Théâtre et expression,formation,interne,2,56.0,5.0,5.0
+R047,A,1,2,9,1,AT04,Informatique et bureautique,formation,interne,2,112.0,8.0,9.6
+R047,A,1,2,9,1,AT06,Peinture et second œuvre (CAP),formation,interne,3,126.0,8.0,9.6
+R048,A,2,1,9,1,AT02,Cuisine collective (hôtellerie),formation,interne,3,98.0,8.0,9.6
+R048,A,2,1,9,1,AT06,Peinture et second œuvre (CAP),formation,interne,3,126.0,8.0,9.6
+R049,B,5,2,103,0,AT01,Menuiserie,travail,interne,3,119.0,7.0,7.0
+R049,B,5,2,103,0,AT07,Sport collectif,sport,interne,2,42.0,4.0,4.0
+R050,B,3,4,33,1,AT03,Alphabétisation et remise à niveau,formation,interne,2,63.0,6.0,7.2
+R050,B,3,4,33,1,AT06,Peinture et second œuvre (CAP),formation,interne,3,126.0,8.0,9.6
+R052,C,4,2,54,0,AT07,Sport collectif,sport,interne,2,42.0,4.0,4.0
+R052,C,4,2,54,0,AT11,Théâtre et expression,formation,interne,2,56.0,5.0,5.0
+R053,C,3,3,18,1,AT04,Informatique et bureautique,formation,interne,2,112.0,8.0,9.6
+R053,C,3,3,18,1,AT09,Préparation à la sortie et insertion pro,formation,interne,2,77.0,9.0,10.8
+R054,A,3,3,9,1,AT03,Alphabétisation et remise à niveau,formation,interne,2,63.0,6.0,7.2
+R054,A,3,3,9,1,AT04,Informatique et bureautique,formation,interne,2,112.0,8.0,9.6
+R056,C,4,3,29,1,AT02,Cuisine collective (hôtellerie),formation,interne,3,98.0,8.0,9.6
+R056,C,4,3,29,1,AT04,Informatique et bureautique,formation,interne,2,112.0,8.0,9.6
+R057,A,1,2,5,0,AT07,Sport collectif,sport,interne,2,42.0,4.0,4.0
+R057,A,1,2,5,0,AT11,Théâtre et expression,formation,interne,2,56.0,5.0,5.0
+R058,B,3,1,15,0,AT01,Menuiserie,travail,interne,3,119.0,7.0,7.0
+R059,A,2,2,8,0,AT07,Sport collectif,sport,interne,2,42.0,4.0,4.0
+R059,A,2,2,8,0,AT11,Théâtre et expression,formation,interne,2,56.0,5.0,5.0
+R060,A,2,2,16,1,AT03,Alphabétisation et remise à niveau,formation,interne,2,63.0,6.0,7.2
+R060,A,2,2,16,1,AT09,Préparation à la sortie et insertion pro,formation,interne,2,77.0,9.0,10.8
+R061,A,1,3,4,1,AT03,Alphabétisation et remise à niveau,formation,interne,2,63.0,6.0,7.2
+R061,A,1,3,4,1,AT09,Préparation à la sortie et insertion pro,formation,interne,2,77.0,9.0,10.8
+R062,B,5,2,100,0,AT07,Sport collectif,sport,interne,2,42.0,4.0,4.0
+R062,B,5,2,100,0,AT11,Théâtre et expression,formation,interne,2,56.0,5.0,5.0
+R063,B,4,2,44,1,AT02,Cuisine collective (hôtellerie),formation,interne,3,98.0,8.0,9.6
+R063,B,4,2,44,1,AT09,Préparation à la sortie et insertion pro,formation,interne,2,77.0,9.0,10.8
+R065,B,3,2,23,1,AT03,Alphabétisation et remise à niveau,formation,interne,2,63.0,6.0,7.2
+R065,B,3,2,23,1,AT06,Peinture et second œuvre (CAP),formation,interne,3,126.0,8.0,9.6
+R066,B,3,2,21,0,AT07,Sport collectif,sport,interne,2,42.0,4.0,4.0
+R067,A,3,0,16,0,AT01,Menuiserie,travail,interne,3,119.0,7.0,7.0
+R067,A,3,0,16,0,AT05,Espaces verts (chantier extérieur),travail,exterieur,4,154.0,9.0,9.0
+R068,B,2,2,16,0,AT07,Sport collectif,sport,interne,2,42.0,4.0,4.0
+R068,B,2,2,16,0,AT11,Théâtre et expression,formation,interne,2,56.0,5.0,5.0
+R069,A,2,4,8,0,AT11,Théâtre et expression,formation,interne,2,56.0,5.0,5.0
+R070,A,3,4,15,1,AT02,Cuisine collective (hôtellerie),formation,interne,3,98.0,8.0,9.6
+R070,A,3,4,15,1,AT09,Préparation à la sortie et insertion pro,formation,interne,2,77.0,9.0,10.8
+R071,B,4,4,55,1,AT02,Cuisine collective (hôtellerie),formation,interne,3,98.0,8.0,9.6
+R071,B,4,4,55,1,AT03,Alphabétisation et remise à niveau,formation,interne,2,63.0,6.0,7.2
+R072,B,5,2,104,0,AT01,Menuiserie,travail,interne,3,119.0,7.0,7.0
+R073,B,5,2,51,1,AT04,Informatique et bureautique,formation,interne,2,112.0,8.0,9.6
+R073,B,5,2,51,1,AT09,Préparation à la sortie et insertion pro,formation,interne,2,77.0,9.0,10.8
+R074,A,2,2,8,0,AT07,Sport collectif,sport,interne,2,42.0,4.0,4.0
+R074,A,2,2,8,0,AT08,Musculation encadrée,sport,interne,2,49.0,3.0,3.0
+R075,A,3,3,33,0,AT05,Espaces verts (chantier extérieur),travail,exterieur,4,154.0,9.0,9.0
+R075,A,3,3,33,0,AT10,Chantier d'insertion (recyclage),travail,exterieur,4,168.0,10.0,10.0
+R076,A,3,1,14,0,AT01,Menuiserie,travail,interne,3,119.0,7.0,7.0
+R076,A,3,1,14,0,AT07,Sport collectif,sport,interne,2,42.0,4.0,4.0
+R077,C,4,3,26,1,AT02,Cuisine collective (hôtellerie),formation,interne,3,98.0,8.0,9.6
+R077,C,4,3,26,1,AT04,Informatique et bureautique,formation,interne,2,112.0,8.0,9.6
+R078,A,3,3,35,1,AT04,Informatique et bureautique,formation,interne,2,112.0,8.0,9.6
+R078,A,3,3,35,1,AT09,Préparation à la sortie et insertion pro,formation,interne,2,77.0,9.0,10.8
+R079,A,2,1,11,0,AT07,Sport collectif,sport,interne,2,42.0,4.0,4.0
+R080,B,5,3,120,1,AT03,Alphabétisation et remise à niveau,formation,interne,2,63.0,6.0,7.2
+R080,B,5,3,120,1,AT09,Préparation à la sortie et insertion pro,formation,interne,2,77.0,9.0,10.8
+R081,B,3,0,42,1,AT03,Alphabétisation et remise à niveau,formation,interne,2,63.0,6.0,7.2
+R081,B,3,0,42,1,AT06,Peinture et second œuvre (CAP),formation,interne,3,126.0,8.0,9.6
+R082,A,3,4,8,0,AT07,Sport collectif,sport,interne,2,42.0,4.0,4.0
+R083,B,5,2,75,0,AT08,Musculation encadrée,sport,interne,2,49.0,3.0,3.0
+R084,B,4,2,13,0,AT08,Musculation encadrée,sport,interne,2,49.0,3.0,3.0
+R085,A,2,2,9,0,AT01,Menuiserie,travail,interne,3,119.0,7.0,7.0
+R085,A,2,2,9,0,AT08,Musculation encadrée,sport,interne,2,49.0,3.0,3.0
+R086,B,2,1,16,0,AT05,Espaces verts (chantier extérieur),travail,exterieur,4,154.0,9.0,9.0
+R086,B,2,1,16,0,AT07,Sport collectif,sport,interne,2,42.0,4.0,4.0
+R087,B,3,1,13,0,AT05,Espaces verts (chantier extérieur),travail,exterieur,4,154.0,9.0,9.0
+R087,B,3,1,13,0,AT07,Sport collectif,sport,interne,2,42.0,4.0,4.0
+R088,B,5,3,34,1,AT02,Cuisine collective (hôtellerie),formation,interne,3,98.0,8.0,9.6
+R088,B,5,3,34,1,AT03,Alphabétisation et remise à niveau,formation,interne,2,63.0,6.0,7.2
+R089,B,3,3,43,1,AT03,Alphabétisation et remise à niveau,formation,interne,2,63.0,6.0,7.2
+R089,B,3,3,43,1,AT04,Informatique et bureautique,formation,interne,2,112.0,8.0,9.6
+R090,C,3,0,24,1,AT02,Cuisine collective (hôtellerie),formation,interne,3,98.0,8.0,9.6
+R090,C,3,0,24,1,AT03,Alphabétisation et remise à niveau,formation,interne,2,63.0,6.0,7.2
+R091,A,3,0,9,1,AT02,Cuisine collective (hôtellerie),formation,interne,3,98.0,8.0,9.6
+R091,A,3,0,9,1,AT06,Peinture et second œuvre (CAP),formation,interne,3,126.0,8.0,9.6
+R092,B,4,3,53,1,AT06,Peinture et second œuvre (CAP),formation,interne,3,126.0,8.0,9.6
+R092,B,4,3,53,1,AT09,Préparation à la sortie et insertion pro,formation,interne,2,77.0,9.0,10.8
+R093,B,3,2,9,1,AT06,Peinture et second œuvre (CAP),formation,interne,3,126.0,8.0,9.6
+R093,B,3,2,9,1,AT09,Préparation à la sortie et insertion pro,formation,interne,2,77.0,9.0,10.8
+R094,A,1,0,2,0,AT07,Sport collectif,sport,interne,2,42.0,4.0,4.0
+R094,A,1,0,2,0,AT08,Musculation encadrée,sport,interne,2,49.0,3.0,3.0
+R095,C,4,1,23,0,AT07,Sport collectif,sport,interne,2,42.0,4.0,4.0
+R095,C,4,1,23,0,AT08,Musculation encadrée,sport,interne,2,49.0,3.0,3.0
+R096,A,2,2,12,0,AT01,Menuiserie,travail,interne,3,119.0,7.0,7.0
+R096,A,2,2,12,0,AT05,Espaces verts (chantier extérieur),travail,exterieur,4,154.0,9.0,9.0
+R097,A,1,3,2,1,AT07,Sport collectif,sport,interne,2,42.0,4.0,4.0
+R097,A,1,3,2,1,AT08,Musculation encadrée,sport,interne,2,49.0,3.0,3.0
+R098,B,4,0,51,1,AT03,Alphabétisation et remise à niveau,formation,interne,2,63.0,6.0,7.2
+R098,B,4,0,51,1,AT06,Peinture et second œuvre (CAP),formation,interne,3,126.0,8.0,9.6
+R099,A,2,3,7,1,AT03,Alphabétisation et remise à niveau,formation,interne,2,63.0,6.0,7.2
+R099,A,2,3,7,1,AT04,Informatique et bureautique,formation,interne,2,112.0,8.0,9.6
+R100,C,4,1,55,0,AT08,Musculation encadrée,sport,interne,2,49.0,3.0,3.0

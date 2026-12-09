@@ -1,17 +1,41 @@
-from flask import Flask
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+from flask import Flask, jsonify
 from flask_cors import CORS
 
-from module_1.api import bp as bp1
-# Les autres membres ajoutent leur ligne ici :
-# from module_2.api import bp as bp2
-# ...
+BACKEND_DIR = Path(__file__).resolve().parent
+if str(BACKEND_DIR) not in sys.path:
+    sys.path.insert(0, str(BACKEND_DIR))
 
-app = Flask(__name__)
-CORS(app)
+from module_1.api import bp as module_1_bp
+from module_4.api import bp as module_4_bp
 
-app.register_blueprint(bp1)
-# app.register_blueprint(bp2)
-# ...
+
+def create_app() -> Flask:
+    app = Flask(__name__)
+    app.json.sort_keys = False
+    CORS(app)
+
+    # Enregistrement des modules (1 ligne par module)
+    app.register_blueprint(module_1_bp)
+    app.register_blueprint(module_4_bp)
+
+    @app.get("/api/health")
+    def health():
+        return jsonify(
+            {
+                "status": "ok",
+                "modules": sorted(app.blueprints.keys()),
+            }
+        )
+
+    return app
+
+
+app = create_app()
 
 if __name__ == "__main__":
-    app.run(debug=True, port=5000)
+    app.run(host="0.0.0.0", port=5000, debug=True)
