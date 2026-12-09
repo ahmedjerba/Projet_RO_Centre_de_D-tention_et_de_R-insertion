@@ -157,6 +157,16 @@ def solve(scenario=None):
         budget *= facteur_budget
 
     # ── 3. Ensembles et paramètres ─────────────────────────────────
+    per_path = Path(scenario.get("data_in", DATA_IN)) / "periodes.csv"
+    per_map = {}
+    if per_path.exists():
+        _per = pd.read_csv(per_path)
+        per_map = dict(zip(_per["id_periode"].astype(str).str.strip(), _per["num_jour"].astype(int)))
+    demande = demande.copy()
+    demande["periode"] = demande["periode"].apply(
+        lambda v: per_map[str(v).strip()] if str(v).strip() in per_map else int(v)
+    )
+
     P = produits["id_produit"].tolist()
     T = sorted(int(t) for t in demande["periode"].unique())
     t0, tN = T[0], T[-1]

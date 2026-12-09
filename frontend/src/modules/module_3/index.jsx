@@ -1,0 +1,1 @@
+export { default } from './Module3.jsx'
