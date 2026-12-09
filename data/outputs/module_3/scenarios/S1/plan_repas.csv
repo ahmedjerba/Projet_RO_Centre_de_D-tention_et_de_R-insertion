@@ -1,0 +1,15 @@
+id_regime,id_aliment,nom,quantite_kg_par_repas,cout_par_repas
+STD,AL05,Semoule,0.128336,0.216888
+STD,AL06,Lentilles sèches,0.030380,0.086888
+STD,AL23,Huile de colza,0.016594,0.069032
+STD,AL24,Sucre,0.004740,0.006779
+DIAB,AL05,Semoule,0.059880,0.101198
+DIAB,AL06,Lentilles sèches,0.066035,0.188859
+DIAB,AL23,Huile de colza,0.017422,0.072474
+VEGE,AL05,Semoule,0.067575,0.114202
+VEGE,AL06,Lentilles sèches,0.055082,0.157535
+VEGE,AL23,Huile de colza,0.016831,0.070018
+VEGE,AL24,Sucre,0.037290,0.053324
+HYPER,AL05,Semoule,0.088872,0.150194
+HYPER,AL06,Lentilles sèches,0.092601,0.264840
+HYPER,AL23,Huile de colza,0.017722,0.073725
