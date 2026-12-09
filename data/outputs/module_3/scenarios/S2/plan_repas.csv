@@ -1,0 +1,11 @@
+id_regime,id_aliment,nom,quantite_kg_par_repas,cout_par_repas
+STD,AL07,Pois chiches secs,0.172789,0.414693
+STD,AL16,Fromage (emmental),0.027469,0.219752
+DIAB,AL07,Pois chiches secs,0.133720,0.320928
+DIAB,AL16,Fromage (emmental),0.029805,0.238440
+VEGE,AL07,Pois chiches secs,0.112386,0.269727
+VEGE,AL16,Fromage (emmental),0.039966,0.319729
+VEGE,AL24,Sucre,0.043094,0.047403
+HYPER,AL07,Pois chiches secs,0.098706,0.236893
+HYPER,AL16,Fromage (emmental),0.048544,0.388350
+HYPER,AL24,Sucre,0.064061,0.070468
