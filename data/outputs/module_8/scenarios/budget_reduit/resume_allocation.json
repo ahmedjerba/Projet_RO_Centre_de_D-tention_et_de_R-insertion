@@ -1,0 +1,243 @@
+{
+  "status": "optimal",
+  "obj": 288720.0,
+  "scenario": {
+    "nom": "budget_reduit",
+    "label": "Scénario 1 : Budget global réduit de 15 %",
+    "facteur": 0.85,
+    "mult_priorite_rei": 1.0,
+    "budget_base": 88000.0,
+    "budget_total": 74800.0,
+    "part_max_securite": 0.45,
+    "plafond_securite": 33660.0,
+    "nb_variables": 6,
+    "nb_contraintes": 20
+  },
+  "kpis": {
+    "score_allocation": 288720.0,
+    "budget_disponible": 74800.0,
+    "budget_alloue_total": 74800.0,
+    "budget_non_alloue": 0.0,
+    "taux_utilisation_pct": 100.0,
+    "somme_couts_modules": 47200.0,
+    "somme_planchers": 59500.0,
+    "marge_totale_disponible": 15300.0,
+    "part_securite_pct": 45.0,
+    "plafond_securite_pct": 45.0,
+    "temps_s": 0.0002
+  },
+  "resultats": [
+    {
+      "id_departement": "SEC",
+      "nom": "Sécurité",
+      "priorite": 5.0,
+      "budget_reference": 33000.0,
+      "budget_min_requis": 28000.0,
+      "cout_modules_reel": 26800.0,
+      "cout_modules_prevu": 25593.68,
+      "plancher_effectif": 28000.0,
+      "budget_max": 40000.0,
+      "plafond_effectif": 33660.0,
+      "budget_alloue": 33660.0,
+      "marge_sur_cout": 6860.0,
+      "marge_sur_plancher": 5660.0,
+      "ecart_vs_reference": 660.0,
+      "part_budget_pct": 45.0,
+      "modules_rattaches": [
+        2,
+        5
+      ],
+      "etat_bornes": [
+        "plafond_securite"
+      ]
+    },
+    {
+      "id_departement": "RES",
+      "nom": "Restauration",
+      "priorite": 4.0,
+      "budget_reference": 9000.0,
+      "budget_min_requis": 6500.0,
+      "cout_modules_reel": 6100.0,
+      "cout_modules_prevu": 6269.35,
+      "plancher_effectif": 6500.0,
+      "budget_max": 13000.0,
+      "plafond_effectif": 13000.0,
+      "budget_alloue": 13000.0,
+      "marge_sur_cout": 6900.0,
+      "marge_sur_plancher": 6500.0,
+      "ecart_vs_reference": 4000.0,
+      "part_budget_pct": 17.38,
+      "modules_rattaches": [
+        3,
+        6
+      ],
+      "etat_bornes": [
+        "plafond_max"
+      ]
+    },
+    {
+      "id_departement": "REI",
+      "nom": "Réinsertion",
+      "priorite": 3.0,
+      "budget_reference": 14000.0,
+      "budget_min_requis": 12800.0,
+      "cout_modules_reel": 13000.0,
+      "cout_modules_prevu": 12802.94,
+      "plancher_effectif": 13000.0,
+      "budget_max": 20000.0,
+      "plafond_effectif": 20000.0,
+      "budget_alloue": 13000.0,
+      "marge_sur_cout": 0.0,
+      "marge_sur_plancher": 0.0,
+      "ecart_vs_reference": -1000.0,
+      "part_budget_pct": 17.38,
+      "modules_rattaches": [
+        4
+      ],
+      "etat_bornes": [
+        "cout_modules"
+      ]
+    },
+    {
+      "id_departement": "TRA",
+      "nom": "Transport",
+      "priorite": 3.0,
+      "budget_reference": 3500.0,
+      "budget_min_requis": 2000.0,
+      "cout_modules_reel": 1300.0,
+      "cout_modules_prevu": 1322.44,
+      "plancher_effectif": 2000.0,
+      "budget_max": 6000.0,
+      "plafond_effectif": 6000.0,
+      "budget_alloue": 5140.0,
+      "marge_sur_cout": 3840.0,
+      "marge_sur_plancher": 3140.0,
+      "ecart_vs_reference": 1640.0,
+      "part_budget_pct": 6.87,
+      "modules_rattaches": [
+        7
+      ],
+      "etat_bornes": [
+        "interieur"
+      ]
+    },
+    {
+      "id_departement": "MAI",
+      "nom": "Maintenance",
+      "priorite": 2.0,
+      "budget_reference": 7000.0,
+      "budget_min_requis": 4000.0,
+      "cout_modules_reel": 0.0,
+      "cout_modules_prevu": 0.0,
+      "plancher_effectif": 4000.0,
+      "budget_max": 10000.0,
+      "plafond_effectif": 10000.0,
+      "budget_alloue": 4000.0,
+      "marge_sur_cout": 4000.0,
+      "marge_sur_plancher": 0.0,
+      "ecart_vs_reference": -3000.0,
+      "part_budget_pct": 5.35,
+      "modules_rattaches": [],
+      "etat_bornes": [
+        "min_requis"
+      ]
+    },
+    {
+      "id_departement": "ADM",
+      "nom": "Administration",
+      "priorite": 1.0,
+      "budget_reference": 9000.0,
+      "budget_min_requis": 6000.0,
+      "cout_modules_reel": 0.0,
+      "cout_modules_prevu": 0.0,
+      "plancher_effectif": 6000.0,
+      "budget_max": 13000.0,
+      "plafond_effectif": 13000.0,
+      "budget_alloue": 6000.0,
+      "marge_sur_cout": 6000.0,
+      "marge_sur_plancher": 0.0,
+      "ecart_vs_reference": -3000.0,
+      "part_budget_pct": 8.02,
+      "modules_rattaches": [],
+      "etat_bornes": [
+        "min_requis"
+      ]
+    }
+  ],
+  "couts_modules": [
+    {
+      "id_module": 2,
+      "id_departement": "SEC",
+      "cout_reel": 25500.0,
+      "cout_prevu": 24232.9,
+      "source": "couts_modules.csv"
+    },
+    {
+      "id_module": 3,
+      "id_departement": "RES",
+      "cout_reel": 2900.0,
+      "cout_prevu": 2896.01,
+      "source": "couts_modules.csv"
+    },
+    {
+      "id_module": 4,
+      "id_departement": "REI",
+      "cout_reel": 13000.0,
+      "cout_prevu": 12802.94,
+      "source": "couts_modules.csv"
+    },
+    {
+      "id_module": 5,
+      "id_departement": "SEC",
+      "cout_reel": 1300.0,
+      "cout_prevu": 1360.78,
+      "source": "couts_modules.csv"
+    },
+    {
+      "id_module": 6,
+      "id_departement": "RES",
+      "cout_reel": 3200.0,
+      "cout_prevu": 3373.34,
+      "source": "couts_modules.csv"
+    },
+    {
+      "id_module": 7,
+      "id_departement": "TRA",
+      "cout_reel": 1300.0,
+      "cout_prevu": 1322.44,
+      "source": "couts_modules.csv"
+    }
+  ],
+  "contraintes_actives": [
+    {
+      "contrainte": "C1_budget_total",
+      "slack": 0.0,
+      "prix_dual": 3.0
+    },
+    {
+      "contrainte": "C5_plafond_securite",
+      "slack": 0.0,
+      "prix_dual": 2.0
+    },
+    {
+      "contrainte": "C3_max_RES",
+      "slack": 0.0,
+      "prix_dual": 1.0
+    },
+    {
+      "contrainte": "C4_couts_REI",
+      "slack": 0.0,
+      "prix_dual": 0.0
+    },
+    {
+      "contrainte": "C2_min_MAI",
+      "slack": 0.0,
+      "prix_dual": -1.0
+    },
+    {
+      "contrainte": "C2_min_ADM",
+      "slack": 0.0,
+      "prix_dual": -2.0
+    }
+  ]
+}
