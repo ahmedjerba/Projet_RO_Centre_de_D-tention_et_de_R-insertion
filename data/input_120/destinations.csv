@@ -1,0 +1,10 @@
+id_destination,nom,type,latitude,longitude
+D00,CDRS (dépôt),depot,35.78,10.58
+D01,Tribunal de première instance de Sousse,tribunal,35.8256,10.6084
+D02,Tribunal de première instance de Monastir,tribunal,35.777,10.8262
+D03,Tribunal de première instance de Mahdia,tribunal,35.5047,11.0622
+D04,Hôpital universitaire de Sousse,hopital,35.8128,10.587
+D05,Hôpital régional de Monastir,hopital,35.7643,10.8113
+D06,Hôpital universitaire de Sfax,hopital,34.7406,10.7603
+D07,Établissement pénitentiaire de Nabeul,autre_centre,36.4513,10.7357
+D08,Établissement pénitentiaire de Sfax,autre_centre,34.7398,10.76

@@ -71,7 +71,7 @@ function App() {
         {Composant ? (
           <IsolationModule key={mod.id} id={mod.id}>
             <Suspense fallback={<p className="app-vide">Chargement du module {mod.id}…</p>}>
-              <Composant />
+              <Composant onNavigate={setActif} />
             </Suspense>
           </IsolationModule>
         ) : (
