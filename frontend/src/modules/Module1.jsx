@@ -817,6 +817,7 @@ export function Module1({ onNavigate }) {
             libelle: 'Comparer les scénarios',
             badge: compareData ? compareData.length : undefined,
           },
+          { cle: 'modele', libelle: 'Modèle mathématique' },
         ]}
         actif={onglet}
         onChange={setOnglet}
@@ -1617,6 +1618,57 @@ export function Module1({ onNavigate }) {
               </Section>
             </>
           ) : null}
+        </>
+      ) : null}
+
+      {onglet === 'modele' ? (
+        <>
+          <Section
+            titre="Formulation PLNE — Affectation des résidents"
+            sousTitre="Modèle linéaire en nombres entiers résolu par Gurobi (backend/module_1/solver.py)."
+          >
+            <div className="cdrs-card" style={{ padding: '1.25rem', display: 'grid', gap: '1.25rem' }}>
+              <div>
+                <h4 style={{ margin: '0 0 0.5rem' }}>Ensembles et paramètres</h4>
+                <ul style={{ margin: 0, paddingLeft: '1.25rem', lineHeight: 1.7 }}>
+                  <li><code>I</code> : ensemble des résidents ; <code>J</code> : ensemble des unités d’hébergement ; <code>A</code> : ensemble des ailes.</li>
+                  <li><code>NPᵢ ∈ {'{1..5}'}</code> : profil sécuritaire du résident <code>i</code> ; <code>Mᵢ ∈ {'{0,1}'}</code> : besoin médical.</li>
+                  <li><code>NSⱼ ∈ {'{1..5}'}</code> : niveau de sécurité de l’unité <code>j</code> ; <code>EMⱼ ∈ {'{0,1}'}</code> : équipement médical ; <code>CAPⱼ</code> : capacité maximale.</li>
+                  <li><code>Incompat</code> : paires de résidents <code>(a, b)</code> ne pouvant pas cohabiter.</li>
+                </ul>
+              </div>
+
+              <div>
+                <h4 style={{ margin: '0 0 0.5rem' }}>Variable de décision</h4>
+                <p style={{ margin: 0 }}>
+                  <code>xᵢ,ⱼ ∈ {'{0, 1}'}</code> vaut <code>1</code> si le résident <code>i ∈ I</code> est affecté à l’unité <code>j ∈ J</code> (créée uniquement si <code>NPᵢ ≤ NSⱼ</code> et <code>Mᵢ ≤ EMⱼ</code>).
+                </p>
+              </div>
+
+              <div>
+                <h4 style={{ margin: '0 0 0.5rem' }}>Fonction objectif</h4>
+                <p style={{ margin: 0 }}>
+                  Minimiser la somme des écarts entre le profil sécuritaire des résidents et le niveau de sécurité de leur unité :
+                </p>
+                <pre style={{ margin: '0.5rem 0 0', padding: '0.75rem', background: 'var(--bg-subtle, #f6f8fa)', borderRadius: '6px', overflowX: 'auto' }}>
+                  min  Σ_(i,j) |NPᵢ - NSⱼ| · xᵢ,ⱼ
+                </pre>
+              </div>
+
+              <div>
+                <h4 style={{ margin: '0 0 0.5rem' }}>Contraintes</h4>
+                <ul style={{ margin: 0, paddingLeft: '1.25rem', lineHeight: 1.7 }}>
+                  <li><strong>C1 (Affectation unique)</strong> : <code>Σⱼ xᵢ,ⱼ = 1</code> pour tout <code>i ∈ I</code>.</li>
+                  <li><strong>C2 (Capacité)</strong> : <code>Σᵢ xᵢ,ⱼ ≤ CAPⱼ</code> pour tout <code>j ∈ J</code>.</li>
+                  <li><strong>C3 (Sécurité)</strong> : <code>NPᵢ ≤ NSⱼ</code> pour toute affectation autorisée <code>xᵢ,ⱼ</code>.</li>
+                  <li><strong>C4 (Médical)</strong> : <code>Mᵢ ≤ EMⱼ</code> pour toute affectation autorisée <code>xᵢ,ⱼ</code>.</li>
+                  <li><strong>C5 (Incompatibilités)</strong> : <code>xₐ,ⱼ + x_b,ⱼ ≤ 1</code> pour toute paire <code>(a, b) ∈ Incompat</code> et toute unité <code>j ∈ J</code>.</li>
+                  <li><strong>E1 (Taux max par aile, optionnel)</strong> : <code>Σ_(i, j∈Jₐ) xᵢ,ⱼ ≤ τ_max · Σ_(j∈Jₐ) CAPⱼ</code> pour chaque aile <code>a ∈ A</code>.</li>
+                  <li><strong>E2 (Plafond profil 5, optionnel)</strong> : <code>Σ_(i: NPᵢ=5) xᵢ,ⱼ ≤ K₅</code> pour chaque unité <code>j ∈ J</code>.</li>
+                </ul>
+              </div>
+            </div>
+          </Section>
         </>
       ) : null}
     </ModulePage>
