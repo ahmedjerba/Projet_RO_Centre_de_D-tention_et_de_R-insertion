@@ -1,51 +1,11 @@
 id_fournisseur,nom_fournisseur,id_produit,nom_produit,periode_commande,periode_livraison,quantite,prix_unitaire,cout_achat
-F01,Grossiste Général du Sahel,PR01,Riz blanc,1,3,10.0,1.76,17.6
-F01,Grossiste Général du Sahel,PR02,Pâtes alimentaires,1,3,11.1,1.54,17.09
-F01,Grossiste Général du Sahel,PR03,Pommes de terre,1,3,20.0,0.99,19.8
-F01,Grossiste Général du Sahel,PR04,Pain,1,3,11.8,1.98,23.36
-F01,Grossiste Général du Sahel,PR05,Semoule,1,3,5.8,1.43,8.29
-F01,Grossiste Général du Sahel,PR06,Lentilles sèches,1,3,10.1,2.42,24.44
-F01,Grossiste Général du Sahel,PR07,Pois chiches secs,1,3,11.6,2.64,30.62
-F01,Grossiste Général du Sahel,PR08,Haricots blancs secs,1,3,10.5,2.53,26.56
-F01,Grossiste Général du Sahel,PR13,Œufs,1,3,9.6,3.52,33.79
-F01,Grossiste Général du Sahel,PR14,Lait demi-écrémé,1,3,32.2,1.04,33.49
-F01,Grossiste Général du Sahel,PR15,Yaourt nature,1,3,20.5,1.98,40.59
-F01,Grossiste Général du Sahel,PR16,Fromage (emmental),1,3,5.0,8.8,44.0
-F01,Grossiste Général du Sahel,PR23,Huile de colza,1,3,5.0,3.52,17.6
-F01,Grossiste Général du Sahel,PR24,Sucre,1,3,5.0,1.21,6.05
-F01,Grossiste Général du Sahel,PR25,Tofu nature,1,3,18.2,6.6,120.12
-F02,Minoterie et Féculents Centre,PR01,Riz blanc,1,4,53.1,1.46,77.53
-F02,Minoterie et Féculents Centre,PR02,Pâtes alimentaires,1,4,55.4,1.31,72.57
-F02,Minoterie et Féculents Centre,PR03,Pommes de terre,1,4,106.0,0.8,84.8
-F02,Minoterie et Féculents Centre,PR04,Pain,1,4,67.2,1.74,116.93
-F02,Minoterie et Féculents Centre,PR05,Semoule,1,4,39.6,1.21,47.92
-F03,Coopérative Maraîchère du Cap Bon,PR17,Carottes,1,2,43.0,1.12,48.16
-F03,Coopérative Maraîchère du Cap Bon,PR18,Haricots verts,1,2,45.8,1.93,88.39
-F03,Coopérative Maraîchère du Cap Bon,PR19,Épinards,1,2,34.6,1.98,68.51
-F03,Coopérative Maraîchère du Cap Bon,PR20,Tomates,1,2,41.0,1.88,77.08
-F03,Coopérative Maraîchère du Cap Bon,PR21,Pommes,1,2,44.4,1.61,71.48
-F03,Coopérative Maraîchère du Cap Bon,PR22,Bananes,1,2,35.0,1.55,54.25
-F04,Boucherie-Poissonnerie Collective,PR09,Poulet,1,3,33.1,5.11,169.14
-F04,Boucherie-Poissonnerie Collective,PR10,Bœuf haché 5 %,1,3,20.6,8.17,168.3
-F04,Boucherie-Poissonnerie Collective,PR11,Colin (poisson blanc),1,3,25.5,6.87,175.19
-F04,Boucherie-Poissonnerie Collective,PR12,Thon en conserve,1,3,17.4,8.05,140.07
-F06,Épicerie Sèche Distribution,PR06,Lentilles sèches,1,5,27.0,2.03,54.81
-F06,Épicerie Sèche Distribution,PR07,Pois chiches secs,1,5,26.7,2.23,59.54
-F06,Épicerie Sèche Distribution,PR08,Haricots blancs secs,1,5,27.7,2.1,58.17
-F06,Épicerie Sèche Distribution,PR23,Huile de colza,1,5,5.0,2.94,14.7
-F06,Épicerie Sèche Distribution,PR24,Sucre,1,5,5.0,1.02,5.1
-F06,Épicerie Sèche Distribution,PR25,Tofu nature,1,5,29.0,5.79,167.91
-F05,Laiterie et Ovoproduits du Sahel,PR13,Œufs,2,4,27.8,3.01,83.68
-F05,Laiterie et Ovoproduits du Sahel,PR14,Lait demi-écrémé,2,4,92.1,0.9,82.89
-F05,Laiterie et Ovoproduits du Sahel,PR15,Yaourt nature,2,4,58.1,1.65,95.86
-F05,Laiterie et Ovoproduits du Sahel,PR16,Fromage (emmental),2,4,7.1,7.24,51.4
-F04,Boucherie-Poissonnerie Collective,PR09,Poulet,4,6,29.2,5.11,149.21
-F04,Boucherie-Poissonnerie Collective,PR10,Bœuf haché 5 %,4,6,17.0,8.17,138.89
-F04,Boucherie-Poissonnerie Collective,PR11,Colin (poisson blanc),4,6,21.1,6.87,144.96
-F04,Boucherie-Poissonnerie Collective,PR12,Thon en conserve,4,6,14.4,8.05,115.92
-F03,Coopérative Maraîchère du Cap Bon,PR17,Carottes,5,6,34.9,1.12,39.09
-F03,Coopérative Maraîchère du Cap Bon,PR18,Haricots verts,5,6,34.5,1.93,66.58
-F03,Coopérative Maraîchère du Cap Bon,PR19,Épinards,5,6,29.1,1.98,57.62
-F03,Coopérative Maraîchère du Cap Bon,PR20,Tomates,5,6,34.5,1.88,64.86
-F03,Coopérative Maraîchère du Cap Bon,PR21,Pommes,5,6,36.7,1.61,59.09
-F03,Coopérative Maraîchère du Cap Bon,PR22,Bananes,5,6,28.3,1.55,43.87
+F01,Grossiste Général du Sahel,PR02,Pâtes alimentaires,1,3,30.45,1.54,46.9
+F01,Grossiste Général du Sahel,PR05,Semoule,1,3,47.6,1.43,68.07
+F01,Grossiste Général du Sahel,PR07,Pois chiches secs,1,3,36.55,2.64,96.49
+F01,Grossiste Général du Sahel,PR16,Fromage (emmental),1,3,5.71,8.8,50.23
+F01,Grossiste Général du Sahel,PR23,Huile de colza,1,3,9.1,3.52,32.03
+F01,Grossiste Général du Sahel,PR24,Sucre,1,3,7.07,1.21,8.55
+F06,Épicerie Sèche Distribution,PR07,Pois chiches secs,1,5,57.53,2.23,128.28
+F06,Épicerie Sèche Distribution,PR23,Huile de colza,1,5,14.4,2.94,42.34
+F02,Minoterie et Féculents Centre,PR02,Pâtes alimentaires,2,5,54.34,1.31,71.18
+F02,Minoterie et Féculents Centre,PR05,Semoule,2,5,74.6,1.21,90.27
