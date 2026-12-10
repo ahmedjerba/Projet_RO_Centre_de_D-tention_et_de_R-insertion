@@ -1,0 +1,5 @@
+{
+  "titre": "Transport et escortes",
+  "type": "PLNE",
+  "description": "Tournées des véhicules d'escorte (VRPTW) sous contraintes de capacité, fenêtres horaires et séparation sécuritaire."
+}
