@@ -4,7 +4,6 @@ import pandas as pd, json
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 DATA_IN = ROOT / "data" / "input"
-DATA_FROM_MOD_1 = ROOT / "data" / "outputs" / "module_1"
 DATA_OUT = ROOT / "data" / "outputs" / "module_5"
 
 def solve(scenario=None):
@@ -14,13 +13,11 @@ def solve(scenario=None):
     t_max = scenario.get("t_max", 30)
     time_limit = scenario.get("time_limit", 60)
     M = scenario.get("importance_priorite",1)
-    data_in = Path(DATA_IN)
+    data_in = Path(scenario.get("data_in", DATA_IN))
     ailes = pd.read_csv(data_in / "ailes.csv")
     pts_surv = pd.read_csv(data_in / "points_surveillance.csv")
     dist_int = pd.read_csv(data_in / "distances_internes.csv")
     ailes_pr = pd.read_csv(data_in / "ailes_priorite.csv")
-    data_in = Path(DATA_FROM_MOD_1)
-    res_aff = pd.read_csv(data_in / "residents_affectes.csv")
     P = pts_surv["id_point"].tolist()
     L = ailes["id_aile"].tolist()
     POINTS_BY_AILE = (pts_surv.groupby("aile")["id_point"].apply(list).to_dict())
