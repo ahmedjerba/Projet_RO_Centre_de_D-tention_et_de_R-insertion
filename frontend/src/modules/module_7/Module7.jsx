@@ -16,7 +16,7 @@ import {
   Verdict,
   getJson,
   useRun,
-} from '../components/ui';
+} from '../../components/ui';
 
 const SCENARIOS = [
   { cle: 'base', libelle: 'Base (flotte nominale, fenêtre 60 min)' },
@@ -99,7 +99,7 @@ export function Module7() {
           setVehiculesDispo(res.vehicules.filter((v) => Number(v.disponible) === 1));
         }
       })
-      .catch(() => {});
+      .catch(() => { });
     executerRun('/api/module_7/run', { scenario: 'base' });
   }, [executerRun]);
 
@@ -153,12 +153,12 @@ export function Module7() {
 
   const kpis = data
     ? [
-        { libelle: 'Coût total', valeur: data.cout_total != null ? `${data.cout_total} €` : '—' },
-        { libelle: 'Distance totale', valeur: data.distance_totale_km != null ? `${data.distance_totale_km} km` : '—' },
-        { libelle: 'Tournées', valeur: data.nb_tournees ?? '—' },
-        { libelle: 'Transferts', valeur: data.nb_transferts ?? '—' },
-        { libelle: 'Temps solveur', valeur: data.temps_s != null ? `${data.temps_s} s` : '—' },
-      ]
+      { libelle: 'Coût total', valeur: data.cout_total != null ? `${data.cout_total} €` : '—' },
+      { libelle: 'Distance totale', valeur: data.distance_totale_km != null ? `${data.distance_totale_km} km` : '—' },
+      { libelle: 'Tournées', valeur: data.nb_tournees ?? '—' },
+      { libelle: 'Transferts', valeur: data.nb_transferts ?? '—' },
+      { libelle: 'Temps solveur', valeur: data.temps_s != null ? `${data.temps_s} s` : '—' },
+    ]
     : [];
 
   return (
