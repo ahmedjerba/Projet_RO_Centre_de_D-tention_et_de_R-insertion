@@ -294,26 +294,33 @@ def solve(scenario: dict[str, Any] | None = None, **kwargs: Any) -> dict[str, An
     model.Params.DualReductions = 0
 
     b = model.addVars(D, lb=0.0, vtype=GRB.CONTINUOUS, name="b")
-    model.setObjective(gp.quicksum(alpha[d] * b[d] for d in D), GRB.MAXIMIZE)
+    model.setObjective(
+        gp.quicksum(
+            alpha[d] * (b[d] - b_min[d]) / (b_max[d] - b_min[d])
+            for d in D
+            if b_max[d] > b_min[d]
+        ),
+        GRB.MAXIMIZE,
+    )
 
     # C1 : budget total
     c_total = model.addConstr(b.sum() <= budget_total, name="C1_budget_total")
 
-    # C2/C3/C4 : minimum requis, maximum, couverture des coûts des modules
+    # C2/C3/C5 : minimum requis, maximum, couverture des coûts des modules
     c_bornes = {
         d: [
             (f"C2_min_{d}", model.addConstr(b[d] >= b_min[d], name=f"C2_min_{d}")),
             (f"C3_max_{d}", model.addConstr(b[d] <= b_max[d], name=f"C3_max_{d}")),
-            (f"C4_couts_{d}", model.addConstr(b[d] >= cout_dept[d], name=f"C4_couts_{d}")),
+            (f"C5_couts_{d}", model.addConstr(b[d] >= cout_dept[d], name=f"C5_couts_{d}")),
         ]
         for d in D
     }
 
-    # C5 : plafond réglementaire sur la sécurité
+    # C4 : plafond réglementaire sur la sécurité
     c_sec = None
     if "SEC" in b:
         c_sec = model.addConstr(
-            b["SEC"] <= part_max_sec * budget_total, name="C5_plafond_securite"
+            b["SEC"] <= part_max_sec * budget_total, name="C4_plafond_securite"
         )
 
     # ── 4. Résolution ────────────────────────────────────────────────

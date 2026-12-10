@@ -1,11 +1,11 @@
 {
   "status": "optimal",
-  "obj": 340200.0,
+  "obj": 17.58,
   "scenario": {
     "nom": "base",
     "label": "Scénario de base",
     "facteur": 1.0,
-    "mult_priorite_rei": 1.0,
+    "mult_priorite_rei": 2.0,
     "budget_base": 88000.0,
     "budget_total": 88000.0,
     "part_max_securite": 0.45,
@@ -14,17 +14,17 @@
     "nb_contraintes": 20
   },
   "kpis": {
-    "score_allocation": 340200.0,
+    "score_allocation": 17.58,
     "budget_disponible": 88000.0,
     "budget_alloue_total": 88000.0,
     "budget_non_alloue": 0.0,
     "taux_utilisation_pct": 100.0,
-    "somme_couts_modules": 47200.0,
-    "somme_planchers": 59500.0,
-    "marge_totale_disponible": 28500.0,
-    "part_securite_pct": 45.0,
+    "somme_couts_modules": 42126.07,
+    "somme_planchers": 60500.0,
+    "marge_totale_disponible": 27500.0,
+    "part_securite_pct": 44.32,
     "plafond_securite_pct": 45.0,
-    "temps_s": 0.0003
+    "temps_s": 0.0
   },
   "resultats": [
     {
@@ -33,22 +33,22 @@
       "priorite": 5.0,
       "budget_reference": 33000.0,
       "budget_min_requis": 28000.0,
-      "cout_modules_reel": 26800.0,
+      "cout_modules_reel": 25151.73,
       "cout_modules_prevu": 25593.68,
       "plancher_effectif": 28000.0,
       "budget_max": 40000.0,
       "plafond_effectif": 39600.0,
-      "budget_alloue": 39600.0,
-      "marge_sur_cout": 12800.0,
-      "marge_sur_plancher": 11600.0,
-      "ecart_vs_reference": 6600.0,
-      "part_budget_pct": 45.0,
+      "budget_alloue": 39000.0,
+      "marge_sur_cout": 13848.27,
+      "marge_sur_plancher": 11000.0,
+      "ecart_vs_reference": 6000.0,
+      "part_budget_pct": 44.32,
       "modules_rattaches": [
         2,
         5
       ],
       "etat_bornes": [
-        "plafond_securite"
+        "interieur"
       ]
     },
     {
@@ -57,13 +57,13 @@
       "priorite": 4.0,
       "budget_reference": 9000.0,
       "budget_min_requis": 6500.0,
-      "cout_modules_reel": 6100.0,
+      "cout_modules_reel": 1521.81,
       "cout_modules_prevu": 6269.35,
       "plancher_effectif": 6500.0,
       "budget_max": 13000.0,
       "plafond_effectif": 13000.0,
       "budget_alloue": 13000.0,
-      "marge_sur_cout": 6900.0,
+      "marge_sur_cout": 11478.19,
       "marge_sur_plancher": 6500.0,
       "ecart_vs_reference": 4000.0,
       "part_budget_pct": 14.77,
@@ -78,24 +78,24 @@
     {
       "id_departement": "REI",
       "nom": "Réinsertion",
-      "priorite": 3.0,
+      "priorite": 6.0,
       "budget_reference": 14000.0,
       "budget_min_requis": 12800.0,
-      "cout_modules_reel": 13000.0,
+      "cout_modules_reel": 14000.0,
       "cout_modules_prevu": 12802.94,
-      "plancher_effectif": 13000.0,
+      "plancher_effectif": 14000.0,
       "budget_max": 20000.0,
       "plafond_effectif": 20000.0,
-      "budget_alloue": 19400.0,
-      "marge_sur_cout": 6400.0,
-      "marge_sur_plancher": 6400.0,
-      "ecart_vs_reference": 5400.0,
-      "part_budget_pct": 22.05,
+      "budget_alloue": 20000.0,
+      "marge_sur_cout": 6000.0,
+      "marge_sur_plancher": 6000.0,
+      "ecart_vs_reference": 6000.0,
+      "part_budget_pct": 22.73,
       "modules_rattaches": [
         4
       ],
       "etat_bornes": [
-        "interieur"
+        "plafond_max"
       ]
     },
     {
@@ -104,13 +104,13 @@
       "priorite": 3.0,
       "budget_reference": 3500.0,
       "budget_min_requis": 2000.0,
-      "cout_modules_reel": 1300.0,
+      "cout_modules_reel": 1452.53,
       "cout_modules_prevu": 1322.44,
       "plancher_effectif": 2000.0,
       "budget_max": 6000.0,
       "plafond_effectif": 6000.0,
       "budget_alloue": 6000.0,
-      "marge_sur_cout": 4700.0,
+      "marge_sur_cout": 4547.47,
       "marge_sur_plancher": 4000.0,
       "ecart_vs_reference": 2500.0,
       "part_budget_pct": 6.82,
@@ -168,76 +168,81 @@
     {
       "id_module": 2,
       "id_departement": "SEC",
-      "cout_reel": 25500.0,
+      "cout_reel": 24865.12,
       "cout_prevu": 24232.9,
-      "source": "couts_modules.csv"
+      "source": "cout_total.json"
     },
     {
       "id_module": 3,
       "id_departement": "RES",
-      "cout_reel": 2900.0,
+      "cout_reel": 696.143501,
       "cout_prevu": 2896.01,
-      "source": "couts_modules.csv"
+      "source": "cout_total.json"
     },
     {
       "id_module": 4,
       "id_departement": "REI",
-      "cout_reel": 13000.0,
+      "cout_reel": 14000.0,
       "cout_prevu": 12802.94,
-      "source": "couts_modules.csv"
+      "source": "cout_total.json"
     },
     {
       "id_module": 5,
       "id_departement": "SEC",
-      "cout_reel": 1300.0,
+      "cout_reel": 286.61,
       "cout_prevu": 1360.78,
-      "source": "couts_modules.csv"
+      "source": "cout_total.json"
     },
     {
       "id_module": 6,
       "id_departement": "RES",
-      "cout_reel": 3200.0,
+      "cout_reel": 825.67,
       "cout_prevu": 3373.34,
-      "source": "couts_modules.csv"
+      "source": "cout_total.json"
     },
     {
       "id_module": 7,
       "id_departement": "TRA",
-      "cout_reel": 1300.0,
+      "cout_reel": 1452.53,
       "cout_prevu": 1322.44,
-      "source": "couts_modules.csv"
+      "source": "cout_total.json"
     }
   ],
   "contraintes_actives": [
     {
       "contrainte": "C1_budget_total",
       "slack": 0.0,
-      "prix_dual": 3.0
+      "prix_dual": 0.0004
     },
     {
       "contrainte": "C5_plafond_securite",
-      "slack": 0.0,
-      "prix_dual": 2.0
+      "slack": 600.0,
+      "prix_dual": 0.0
     },
     {
       "contrainte": "C3_max_RES",
       "slack": 0.0,
-      "prix_dual": 1.0
+      "prix_dual": 0.0002
+    },
+    {
+      "contrainte": "C3_max_REI",
+      "slack": 0.0,
+      "prix_dual": 0.0004
     },
     {
       "contrainte": "C3_max_TRA",
       "slack": 0.0,
-      "prix_dual": 0.0
+      "prix_dual": 0.0003
     },
     {
       "contrainte": "C2_min_MAI",
       "slack": 0.0,
-      "prix_dual": -1.0
+      "prix_dual": -0.0001
     },
     {
       "contrainte": "C2_min_ADM",
       "slack": 0.0,
-      "prix_dual": -2.0
+      "prix_dual": -0.0003
     }
   ]
 }

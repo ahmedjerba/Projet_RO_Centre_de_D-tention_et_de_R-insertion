@@ -1,16 +1,18 @@
 id_regime,id_aliment,nom,quantite_kg_par_repas,cout_par_repas
-STD,AL02,Pâtes alimentaires,0.043539,0.060955
-STD,AL05,Semoule,0.087179,0.113333
+STD,AL02,Pâtes alimentaires,0.050915,0.071281
+STD,AL05,Semoule,0.079804,0.103745
 STD,AL07,Pois chiches secs,0.034967,0.083922
-STD,AL23,Huile de colza,0.014710,0.047073
-STD,AL24,Sucre,0.001503,0.001653
-DIAB,AL07,Pois chiches secs,0.136441,0.327458
-DIAB,AL16,Fromage (emmental),0.020907,0.167258
-DIAB,AL23,Huile de colza,0.002717,0.008694
-VEGE,AL02,Pâtes alimentaires,0.071895,0.100654
-VEGE,AL07,Pois chiches secs,0.063399,0.152157
-VEGE,AL23,Huile de colza,0.013451,0.043043
-VEGE,AL24,Sucre,0.031342,0.034477
-HYPER,AL02,Pâtes alimentaires,0.069162,0.096826
-HYPER,AL07,Pois chiches secs,0.123441,0.296257
-HYPER,AL23,Huile de colza,0.011556,0.036980
+STD,AL23,Huile de colza,0.014674,0.046955
+STD,AL24,Sucre,0.001584,0.001743
+DIAB,AL06,Lentilles sèches,0.016762,0.036876
+DIAB,AL07,Pois chiches secs,0.120000,0.288000
+DIAB,AL16,Fromage (emmental),0.015274,0.122191
+DIAB,AL23,Huile de colza,0.005283,0.016907
+VEGE,AL05,Semoule,0.072659,0.094457
+VEGE,AL07,Pois chiches secs,0.063246,0.151790
+VEGE,AL23,Huile de colza,0.013812,0.044198
+VEGE,AL24,Sucre,0.030000,0.033000
+HYPER,AL02,Pâtes alimentaires,0.069775,0.097685
+HYPER,AL06,Lentilles sèches,0.002548,0.005605
+HYPER,AL07,Pois chiches secs,0.120000,0.288000
+HYPER,AL23,Huile de colza,0.011715,0.037489

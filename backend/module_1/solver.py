@@ -72,7 +72,7 @@ def solve(scenario=None):
     # variables x[i,j] autorisées : équivalent mathématique, modèle plus petit.
     allowed = [
         (i, j) for i in I for j in J
-        if NP[i] <= NS[j] and (MED[i] == 0 or EM[j] == 1)
+        if CAP[j] >= 1 and NP[i] <= NS[j] and (MED[i] == 0 or EM[j] == 1)
     ]
     options = {i: [] for i in I}      # unités possibles pour chaque résident
     occupants = {j: [] for j in J}    # résidents possibles pour chaque unité

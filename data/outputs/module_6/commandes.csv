@@ -1,11 +1,12 @@
 id_fournisseur,nom_fournisseur,id_produit,nom_produit,periode_commande,periode_livraison,quantite,prix_unitaire,cout_achat
-F01,Grossiste Général du Sahel,PR02,Pâtes alimentaires,1,3,30.45,1.54,46.9
-F01,Grossiste Général du Sahel,PR05,Semoule,1,3,47.6,1.43,68.07
-F01,Grossiste Général du Sahel,PR07,Pois chiches secs,1,3,36.55,2.64,96.49
-F01,Grossiste Général du Sahel,PR16,Fromage (emmental),1,3,5.71,8.8,50.23
-F01,Grossiste Général du Sahel,PR23,Huile de colza,1,3,9.1,3.52,32.03
-F01,Grossiste Général du Sahel,PR24,Sucre,1,3,7.07,1.21,8.55
-F06,Épicerie Sèche Distribution,PR07,Pois chiches secs,1,5,57.53,2.23,128.28
-F06,Épicerie Sèche Distribution,PR23,Huile de colza,1,5,14.4,2.94,42.34
-F02,Minoterie et Féculents Centre,PR02,Pâtes alimentaires,2,5,54.34,1.31,71.18
-F02,Minoterie et Féculents Centre,PR05,Semoule,2,5,74.6,1.21,90.27
+F01,Grossiste Général du Sahel,PR02,Pâtes alimentaires,1,3,19.0,1.54,29.26
+F01,Grossiste Général du Sahel,PR05,Semoule,1,3,27.0,1.43,38.61
+F01,Grossiste Général du Sahel,PR06,Lentilles sèches,1,3,5.0,2.42,12.1
+F01,Grossiste Général du Sahel,PR07,Pois chiches secs,1,3,35.22,2.64,92.98
+F01,Grossiste Général du Sahel,PR16,Fromage (emmental),1,3,5.0,8.8,44.0
+F01,Grossiste Général du Sahel,PR23,Huile de colza,1,3,9.3,3.52,32.74
+F01,Grossiste Général du Sahel,PR24,Sucre,1,3,7.0,1.21,8.48
+F02,Minoterie et Féculents Centre,PR02,Pâtes alimentaires,1,4,67.33,1.31,88.2
+F02,Minoterie et Féculents Centre,PR05,Semoule,1,4,94.2,1.21,113.98
+F06,Épicerie Sèche Distribution,PR07,Pois chiches secs,1,5,55.53,2.23,123.84
+F06,Épicerie Sèche Distribution,PR23,Huile de colza,1,5,14.7,2.94,43.22

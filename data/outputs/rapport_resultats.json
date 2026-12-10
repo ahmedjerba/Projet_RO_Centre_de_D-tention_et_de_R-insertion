@@ -1,0 +1,1172 @@
+[
+  {
+    "module": "M1",
+    "scenario": "base",
+    "statut": "optimal",
+    "objectif": 25.0,
+    "cout_total": 25.0,
+    "mip_gap": 0.0,
+    "temps_s": 0.02,
+    "NumVars": 1333,
+    "NumBinVars": null,
+    "NumIntVars": 0,
+    "NumConstrs": 847,
+    "nb_residents": 100,
+    "unites_utilisees": 17,
+    "residents_par_aile": {
+      "A": 45,
+      "B": 38,
+      "C": 17
+    },
+    "np4_par_aile": {
+      "B": 19,
+      "C": 9
+    },
+    "occupation_par_unite": [
+      {
+        "id_unite": "U01",
+        "effectif": 8,
+        "capacite": 8
+      },
+      {
+        "id_unite": "U02",
+        "effectif": 2,
+        "capacite": 8
+      },
+      {
+        "id_unite": "U03",
+        "effectif": 7,
+        "capacite": 7
+      },
+      {
+        "id_unite": "U04",
+        "effectif": 7,
+        "capacite": 7
+      },
+      {
+        "id_unite": "U05",
+        "effectif": 8,
+        "capacite": 8
+      },
+      {
+        "id_unite": "U06",
+        "effectif": 7,
+        "capacite": 7
+      },
+      {
+        "id_unite": "U07",
+        "effectif": 6,
+        "capacite": 6
+      },
+      {
+        "id_unite": "U08",
+        "effectif": 7,
+        "capacite": 7
+      },
+      {
+        "id_unite": "U09",
+        "effectif": 8,
+        "capacite": 8
+      },
+      {
+        "id_unite": "U10",
+        "effectif": 8,
+        "capacite": 8
+      },
+      {
+        "id_unite": "U11",
+        "effectif": 6,
+        "capacite": 6
+      },
+      {
+        "id_unite": "U12",
+        "effectif": 8,
+        "capacite": 8
+      },
+      {
+        "id_unite": "U13",
+        "effectif": 1,
+        "capacite": 7
+      },
+      {
+        "id_unite": "U14",
+        "effectif": 6,
+        "capacite": 6
+      },
+      {
+        "id_unite": "U15",
+        "effectif": 7,
+        "capacite": 7
+      },
+      {
+        "id_unite": "U16",
+        "effectif": 0,
+        "capacite": 6
+      },
+      {
+        "id_unite": "U17",
+        "effectif": 2,
+        "capacite": 7
+      },
+      {
+        "id_unite": "U18",
+        "effectif": 0,
+        "capacite": 5
+      },
+      {
+        "id_unite": "U19",
+        "effectif": 2,
+        "capacite": 6
+      }
+    ],
+    "ecart_moyen": 0.25
+  },
+  {
+    "module": "M1",
+    "scenario": "surpopulation",
+    "statut": "optimal",
+    "objectif": 56.0,
+    "cout_total": 56.0,
+    "mip_gap": 0.0,
+    "temps_s": 0.02,
+    "NumVars": 1582,
+    "NumBinVars": null,
+    "NumIntVars": 0,
+    "NumConstrs": 1307,
+    "nb_residents": 120,
+    "unites_utilisees": 19,
+    "residents_par_aile": {
+      "A": 46,
+      "B": 44,
+      "C": 30
+    },
+    "np4_par_aile": {
+      "B": 22,
+      "C": 14
+    },
+    "occupation_par_unite": [
+      {
+        "id_unite": "U01",
+        "effectif": 8,
+        "capacite": 8
+      },
+      {
+        "id_unite": "U02",
+        "effectif": 3,
+        "capacite": 8
+      },
+      {
+        "id_unite": "U03",
+        "effectif": 7,
+        "capacite": 7
+      },
+      {
+        "id_unite": "U04",
+        "effectif": 7,
+        "capacite": 7
+      },
+      {
+        "id_unite": "U05",
+        "effectif": 8,
+        "capacite": 8
+      },
+      {
+        "id_unite": "U06",
+        "effectif": 7,
+        "capacite": 7
+      },
+      {
+        "id_unite": "U07",
+        "effectif": 6,
+        "capacite": 6
+      },
+      {
+        "id_unite": "U08",
+        "effectif": 7,
+        "capacite": 7
+      },
+      {
+        "id_unite": "U09",
+        "effectif": 8,
+        "capacite": 8
+      },
+      {
+        "id_unite": "U10",
+        "effectif": 8,
+        "capacite": 8
+      },
+      {
+        "id_unite": "U11",
+        "effectif": 6,
+        "capacite": 6
+      },
+      {
+        "id_unite": "U12",
+        "effectif": 8,
+        "capacite": 8
+      },
+      {
+        "id_unite": "U13",
+        "effectif": 7,
+        "capacite": 7
+      },
+      {
+        "id_unite": "U14",
+        "effectif": 6,
+        "capacite": 6
+      },
+      {
+        "id_unite": "U15",
+        "effectif": 7,
+        "capacite": 7
+      },
+      {
+        "id_unite": "U16",
+        "effectif": 4,
+        "capacite": 6
+      },
+      {
+        "id_unite": "U17",
+        "effectif": 7,
+        "capacite": 7
+      },
+      {
+        "id_unite": "U18",
+        "effectif": 2,
+        "capacite": 5
+      },
+      {
+        "id_unite": "U19",
+        "effectif": 4,
+        "capacite": 6
+      }
+    ],
+    "ecart_moyen": 0.4667
+  },
+  {
+    "module": "M1",
+    "scenario": "aile_c",
+    "statut": "optimal",
+    "objectif": 10.0,
+    "cout_total": 10.0,
+    "mip_gap": 0.0,
+    "temps_s": 0.01,
+    "NumVars": 1263,
+    "NumBinVars": null,
+    "NumIntVars": 0,
+    "NumConstrs": 763,
+    "nb_residents": 100,
+    "unites_utilisees": 17,
+    "residents_par_aile": {
+      "A": 45,
+      "B": 33,
+      "C": 22
+    },
+    "np4_par_aile": {
+      "C": 9,
+      "B": 19
+    },
+    "occupation_par_unite": [
+      {
+        "id_unite": "U01",
+        "effectif": 8,
+        "capacite": 8
+      },
+      {
+        "id_unite": "U02",
+        "effectif": 2,
+        "capacite": 8
+      },
+      {
+        "id_unite": "U03",
+        "effectif": 7,
+        "capacite": 7
+      },
+      {
+        "id_unite": "U04",
+        "effectif": 7,
+        "capacite": 7
+      },
+      {
+        "id_unite": "U05",
+        "effectif": 8,
+        "capacite": 8
+      },
+      {
+        "id_unite": "U06",
+        "effectif": 7,
+        "capacite": 7
+      },
+      {
+        "id_unite": "U07",
+        "effectif": 6,
+        "capacite": 6
+      },
+      {
+        "id_unite": "U08",
+        "effectif": 7,
+        "capacite": 7
+      },
+      {
+        "id_unite": "U09",
+        "effectif": 7,
+        "capacite": 8
+      },
+      {
+        "id_unite": "U10",
+        "effectif": 8,
+        "capacite": 8
+      },
+      {
+        "id_unite": "U11",
+        "effectif": 1,
+        "capacite": 6
+      },
+      {
+        "id_unite": "U12",
+        "effectif": 3,
+        "capacite": 8
+      },
+      {
+        "id_unite": "U13",
+        "effectif": 7,
+        "capacite": 7
+      },
+      {
+        "id_unite": "U14",
+        "effectif": 6,
+        "capacite": 6
+      },
+      {
+        "id_unite": "U15",
+        "effectif": 7,
+        "capacite": 7
+      },
+      {
+        "id_unite": "U16",
+        "effectif": 2,
+        "capacite": 6
+      },
+      {
+        "id_unite": "U17",
+        "effectif": 7,
+        "capacite": 7
+      },
+      {
+        "id_unite": "U18",
+        "effectif": 0,
+        "capacite": 5
+      },
+      {
+        "id_unite": "U19",
+        "effectif": 0,
+        "capacite": 6
+      }
+    ],
+    "ecart_moyen": 0.1
+  },
+  {
+    "module": "M2",
+    "scenario": "base",
+    "statut": "optimal",
+    "objectif": 24865.12,
+    "cout_total": 24865.12,
+    "mip_gap": 0.0,
+    "temps_s": 0.07,
+    "NumVars": null,
+    "NumBinVars": null,
+    "NumIntVars": 0,
+    "NumConstrs": null,
+    "cout_fixe_total": 5530.0,
+    "cout_horaire_total": 19335.12,
+    "nb_equipes_activees": 28,
+    "besoin_par_periode": 7
+  },
+  {
+    "module": "M2",
+    "scenario": "effectif_reduit",
+    "statut": "optimal",
+    "objectif": 25725.2,
+    "cout_total": 25725.2,
+    "mip_gap": 0.0,
+    "temps_s": 0.163,
+    "NumVars": null,
+    "NumBinVars": null,
+    "NumIntVars": 0,
+    "NumConstrs": null,
+    "cout_fixe_total": 5530.0,
+    "cout_horaire_total": 20195.2,
+    "nb_equipes_activees": 28,
+    "besoin_par_periode": 7
+  },
+  {
+    "module": "M2",
+    "scenario": "alerte_aile_b",
+    "statut": "optimal",
+    "objectif": 33832.8,
+    "cout_total": 33832.8,
+    "mip_gap": 0.0,
+    "temps_s": 0.081,
+    "NumVars": null,
+    "NumBinVars": null,
+    "NumIntVars": 0,
+    "NumConstrs": null,
+    "cout_fixe_total": 7910.0,
+    "cout_horaire_total": 25922.8,
+    "nb_equipes_activees": 42,
+    "besoin_par_periode": 9
+  },
+  {
+    "module": "M3",
+    "scenario": "base",
+    "statut": "optimal",
+    "objectif": 33.149691,
+    "cout_total": 696.143501,
+    "mip_gap": 0.0,
+    "temps_s": null,
+    "NumVars": null,
+    "NumBinVars": null,
+    "NumIntVars": 0,
+    "NumConstrs": null,
+    "cout_journalier": 99.449072,
+    "cout_semaine": 696.143501,
+    "cout_par_regime": [
+      {
+        "id_regime": "STD",
+        "nom": "standard",
+        "pop": 78,
+        "cout": 23.996362
+      },
+      {
+        "id_regime": "DIAB",
+        "nom": "diabetique",
+        "pop": 13,
+        "cout": 6.031654
+      },
+      {
+        "id_regime": "VEGE",
+        "nom": "vegetarien",
+        "pop": 7,
+        "cout": 2.264118
+      },
+      {
+        "id_regime": "HYPER",
+        "nom": "hyperproteine",
+        "pop": 2,
+        "cout": 0.857557
+      }
+    ]
+  },
+  {
+    "module": "M3",
+    "scenario": "S1_prix_plus_30",
+    "statut": "optimal",
+    "objectif": 43.094598,
+    "cout_total": 904.986551,
+    "mip_gap": 0.0,
+    "temps_s": null,
+    "NumVars": null,
+    "NumBinVars": null,
+    "NumIntVars": 0,
+    "NumConstrs": null,
+    "cout_journalier": 129.283793,
+    "cout_semaine": 904.986551,
+    "cout_par_regime": [
+      {
+        "id_regime": "STD",
+        "nom": "standard",
+        "pop": 78,
+        "cout": 31.19527
+      },
+      {
+        "id_regime": "DIAB",
+        "nom": "diabetique",
+        "pop": 13,
+        "cout": 7.84115
+      },
+      {
+        "id_regime": "VEGE",
+        "nom": "vegetarien",
+        "pop": 7,
+        "cout": 2.943353
+      },
+      {
+        "id_regime": "HYPER",
+        "nom": "hyperproteine",
+        "pop": 2,
+        "cout": 1.114824
+      }
+    ]
+  },
+  {
+    "module": "M3",
+    "scenario": "S2_rupture_auto3",
+    "statut": "optimal",
+    "objectif": 41.707088,
+    "cout_total": 875.848857,
+    "mip_gap": 0.0,
+    "temps_s": null,
+    "NumVars": null,
+    "NumBinVars": null,
+    "NumIntVars": 0,
+    "NumConstrs": null,
+    "cout_journalier": 125.121265,
+    "cout_semaine": 875.848857,
+    "cout_par_regime": [
+      {
+        "id_regime": "STD",
+        "nom": "standard",
+        "pop": 78,
+        "cout": 30.81084
+      },
+      {
+        "id_regime": "DIAB",
+        "nom": "diabetique",
+        "pop": 13,
+        "cout": 7.086367
+      },
+      {
+        "id_regime": "VEGE",
+        "nom": "vegetarien",
+        "pop": 7,
+        "cout": 2.523376
+      },
+      {
+        "id_regime": "HYPER",
+        "nom": "hyperproteine",
+        "pop": 2,
+        "cout": 1.286505
+      }
+    ]
+  },
+  {
+    "module": "M4",
+    "scenario": "base",
+    "statut": "optimal",
+    "objectif": 1241.2,
+    "cout_total": null,
+    "mip_gap": 0.0,
+    "temps_s": null,
+    "NumVars": null,
+    "NumBinVars": null,
+    "NumIntVars": 0,
+    "NumConstrs": null,
+    "nb_inscriptions": 172,
+    "nb_residents_inscrits": 95,
+    "budget_disponible": 14000.0,
+    "budget_utilise": null,
+    "budget_sature": null,
+    "ateliers_boostes": []
+  },
+  {
+    "module": "M4",
+    "scenario": "budget_moins_15",
+    "statut": "optimal",
+    "objectif": 1117.2,
+    "cout_total": null,
+    "mip_gap": 0.0,
+    "temps_s": null,
+    "NumVars": null,
+    "NumBinVars": null,
+    "NumIntVars": 0,
+    "NumConstrs": null,
+    "nb_inscriptions": 154,
+    "nb_residents_inscrits": 90,
+    "budget_disponible": 11900.0,
+    "budget_utilise": null,
+    "budget_sature": null,
+    "ateliers_boostes": []
+  },
+  {
+    "module": "M4",
+    "scenario": "boost_capacite_50",
+    "statut": "optimal",
+    "objectif": 1262.6,
+    "cout_total": null,
+    "mip_gap": 0.0,
+    "temps_s": null,
+    "NumVars": null,
+    "NumBinVars": null,
+    "NumIntVars": 0,
+    "NumConstrs": null,
+    "nb_inscriptions": 174,
+    "nb_residents_inscrits": 94,
+    "budget_disponible": 14000.0,
+    "budget_utilise": null,
+    "budget_sature": null,
+    "ateliers_boostes": [
+      "AT01",
+      "AT02"
+    ]
+  },
+  {
+    "module": "M5",
+    "scenario": "base",
+    "statut": "optimal",
+    "objectif": -0.67,
+    "cout_total": 286.61,
+    "mip_gap": 0.0,
+    "temps_s": 0.005,
+    "NumVars": 232,
+    "NumBinVars": 232,
+    "NumIntVars": 232,
+    "NumConstrs": 242,
+    "duree_min": 42.33,
+    "nb_circuits": 9,
+    "nb_visites": 20,
+    "non_visites_par_aile": {
+      "A": [
+        "P08",
+        "P09"
+      ],
+      "B": [
+        "P15",
+        "P17"
+      ],
+      "C": [
+        "P22",
+        "P23"
+      ]
+    }
+  },
+  {
+    "module": "M5",
+    "scenario": "alerte_aile_b",
+    "statut": "optimal",
+    "objectif": -0.67,
+    "cout_total": 286.61,
+    "mip_gap": 0.0,
+    "temps_s": 0.003,
+    "NumVars": 232,
+    "NumBinVars": 232,
+    "NumIntVars": 232,
+    "NumConstrs": 242,
+    "duree_min": 42.33,
+    "nb_circuits": 9,
+    "nb_visites": 20,
+    "non_visites_par_aile": {
+      "A": [
+        "P08",
+        "P09"
+      ],
+      "B": [
+        "P15",
+        "P17"
+      ],
+      "C": [
+        "P22",
+        "P23"
+      ]
+    }
+  },
+  {
+    "module": "M5",
+    "scenario": "alerte_aile_b_8",
+    "statut": "optimal",
+    "objectif": -0.18,
+    "cout_total": 303.47,
+    "mip_gap": 0.0,
+    "temps_s": 0.005,
+    "NumVars": 232,
+    "NumBinVars": 232,
+    "NumIntVars": 232,
+    "NumConstrs": 242,
+    "duree_min": 44.82,
+    "nb_circuits": 10,
+    "nb_visites": 21,
+    "non_visites_par_aile": {
+      "A": [
+        "P08",
+        "P09"
+      ],
+      "B": [
+        "P17"
+      ],
+      "C": [
+        "P22",
+        "P23"
+      ]
+    }
+  },
+  {
+    "module": "M5",
+    "scenario": "alerte_aile_b_9",
+    "statut": "optimal",
+    "objectif": 0.6,
+    "cout_total": 322.3,
+    "mip_gap": 0.0,
+    "temps_s": 0.003,
+    "NumVars": 232,
+    "NumBinVars": 232,
+    "NumIntVars": 232,
+    "NumConstrs": 242,
+    "duree_min": 47.6,
+    "nb_circuits": 10,
+    "nb_visites": 22,
+    "non_visites_par_aile": {
+      "A": [
+        "P08",
+        "P09"
+      ],
+      "B": [],
+      "C": [
+        "P22",
+        "P23"
+      ]
+    }
+  },
+  {
+    "module": "M5",
+    "scenario": "ronde_rapide",
+    "statut": "optimal",
+    "objectif": -0.41,
+    "cout_total": 268.06,
+    "mip_gap": 0.0,
+    "temps_s": 0.025,
+    "NumVars": 232,
+    "NumBinVars": 232,
+    "NumIntVars": 232,
+    "NumConstrs": 242,
+    "duree_min": 39.59,
+    "nb_circuits": 9,
+    "nb_visites": 19,
+    "non_visites_par_aile": {
+      "A": [
+        "P05",
+        "P08",
+        "P09"
+      ],
+      "B": [
+        "P15",
+        "P17"
+      ],
+      "C": [
+        "P22",
+        "P23"
+      ]
+    }
+  },
+  {
+    "module": "M5",
+    "scenario": "haute_priorite",
+    "statut": "optimal",
+    "objectif": -79.76,
+    "cout_total": 390.95,
+    "mip_gap": 0.0,
+    "temps_s": 0.005,
+    "NumVars": 232,
+    "NumBinVars": 232,
+    "NumIntVars": 232,
+    "NumConstrs": 242,
+    "duree_min": 57.74,
+    "nb_circuits": 12,
+    "nb_visites": 26,
+    "non_visites_par_aile": {
+      "A": [],
+      "B": [],
+      "C": []
+    }
+  },
+  {
+    "module": "M6",
+    "scenario": "base",
+    "statut": "optimal",
+    "objectif": 5011.09,
+    "cout_total": 825.67,
+    "mip_gap": 0.0,
+    "temps_s": 0.03,
+    "NumVars": 1031,
+    "NumBinVars": 267,
+    "NumIntVars": 0,
+    "NumConstrs": 1068,
+    "taux_service": 89.94,
+    "rupture_totale": 37.82,
+    "nb_commandes": 3
+  },
+  {
+    "module": "M6",
+    "scenario": "prix_plus_20",
+    "statut": "optimal",
+    "objectif": 5062.72,
+    "cout_total": 877.31,
+    "mip_gap": 2.6214954473953084e-05,
+    "temps_s": 0.04,
+    "NumVars": 1031,
+    "NumBinVars": 267,
+    "NumIntVars": 0,
+    "NumConstrs": 1068,
+    "taux_service": 89.94,
+    "rupture_totale": 37.82,
+    "nb_commandes": 3
+  },
+  {
+    "module": "M6",
+    "scenario": "delai_plus_2",
+    "statut": "optimal",
+    "objectif": 14921.5,
+    "cout_total": 598.28,
+    "mip_gap": 0.0,
+    "temps_s": 0.01,
+    "NumVars": 819,
+    "NumBinVars": 155,
+    "NumIntVars": 0,
+    "NumConstrs": 768,
+    "taux_service": 63.19,
+    "rupture_totale": 138.38,
+    "nb_commandes": 1
+  },
+  {
+    "module": "M7",
+    "scenario": "base",
+    "statut": "optimal",
+    "objectif": 1452.53,
+    "cout_total": 1452.53,
+    "mip_gap": 0.0,
+    "temps_s": 0.203,
+    "NumVars": 1224,
+    "NumBinVars": null,
+    "NumIntVars": 0,
+    "NumConstrs": 1964,
+    "distance_totale_km": 1331.1,
+    "nb_tournees": 10,
+    "nb_transferts": 20
+  },
+  {
+    "module": "M7",
+    "scenario": "panne_vehicule",
+    "statut": "optimal",
+    "objectif": 1543.5,
+    "cout_total": 1543.5,
+    "mip_gap": 0.0,
+    "temps_s": 0.152,
+    "NumVars": 1020,
+    "NumBinVars": null,
+    "NumIntVars": 0,
+    "NumConstrs": 1640,
+    "distance_totale_km": 1331.1,
+    "nb_tournees": 10,
+    "nb_transferts": 20
+  },
+  {
+    "module": "M7",
+    "scenario": "fenetres_reduites",
+    "statut": "optimal",
+    "objectif": 1481.02,
+    "cout_total": 1481.02,
+    "mip_gap": 0.0,
+    "temps_s": 0.089,
+    "NumVars": 1224,
+    "NumBinVars": null,
+    "NumIntVars": 0,
+    "NumConstrs": 1964,
+    "distance_totale_km": 1356.1,
+    "nb_tournees": 11,
+    "nb_transferts": 20
+  },
+  {
+    "module": "M8",
+    "scenario": "base",
+    "statut": "optimal",
+    "objectif": 14.58,
+    "cout_total": null,
+    "mip_gap": 0.0,
+    "temps_s": 0.0,
+    "NumVars": null,
+    "NumBinVars": null,
+    "NumIntVars": 0,
+    "NumConstrs": null,
+    "allocations": {
+      "SEC": 39000.0,
+      "RES": 13000.0,
+      "REI": 20000.0,
+      "TRA": 6000.0,
+      "MAI": 4000.0,
+      "ADM": 6000.0
+    },
+    "contraintes_actives": [
+      {
+        "contrainte": "C1_budget_total",
+        "slack": 0.0,
+        "prix_dual": 0.0004
+      },
+      {
+        "contrainte": "C5_plafond_securite",
+        "slack": 600.0,
+        "prix_dual": 0.0
+      },
+      {
+        "contrainte": "C3_max_RES",
+        "slack": 0.0,
+        "prix_dual": 0.0002
+      },
+      {
+        "contrainte": "C3_max_REI",
+        "slack": 0.0,
+        "prix_dual": 0.0
+      },
+      {
+        "contrainte": "C3_max_TRA",
+        "slack": 0.0,
+        "prix_dual": 0.0003
+      },
+      {
+        "contrainte": "C2_min_MAI",
+        "slack": 0.0,
+        "prix_dual": -0.0001
+      },
+      {
+        "contrainte": "C2_min_ADM",
+        "slack": 0.0,
+        "prix_dual": -0.0003
+      }
+    ],
+    "couts_modules": [
+      {
+        "id_module": 2,
+        "id_departement": "SEC",
+        "cout_reel": 24865.12,
+        "cout_prevu": 24232.9,
+        "source": "cout_total.json"
+      },
+      {
+        "id_module": 3,
+        "id_departement": "RES",
+        "cout_reel": 696.143501,
+        "cout_prevu": 2896.01,
+        "source": "cout_total.json"
+      },
+      {
+        "id_module": 4,
+        "id_departement": "REI",
+        "cout_reel": 14000.0,
+        "cout_prevu": 12802.94,
+        "source": "cout_total.json"
+      },
+      {
+        "id_module": 5,
+        "id_departement": "SEC",
+        "cout_reel": 286.61,
+        "cout_prevu": 1360.78,
+        "source": "cout_total.json"
+      },
+      {
+        "id_module": 6,
+        "id_departement": "RES",
+        "cout_reel": 825.67,
+        "cout_prevu": 3373.34,
+        "source": "cout_total.json"
+      },
+      {
+        "id_module": 7,
+        "id_departement": "TRA",
+        "cout_reel": 1452.53,
+        "cout_prevu": 1322.44,
+        "source": "cout_total.json"
+      }
+    ]
+  },
+  {
+    "module": "M8",
+    "scenario": "budget_reduit",
+    "statut": "optimal",
+    "objectif": 9.08,
+    "cout_total": null,
+    "mip_gap": 0.0,
+    "temps_s": 0.0,
+    "NumVars": null,
+    "NumBinVars": null,
+    "NumIntVars": 0,
+    "NumConstrs": null,
+    "allocations": {
+      "SEC": 31800.0,
+      "RES": 13000.0,
+      "REI": 14000.0,
+      "TRA": 6000.0,
+      "MAI": 4000.0,
+      "ADM": 6000.0
+    },
+    "contraintes_actives": [
+      {
+        "contrainte": "C1_budget_total",
+        "slack": 0.0,
+        "prix_dual": 0.0004
+      },
+      {
+        "contrainte": "C5_plafond_securite",
+        "slack": 1860.0,
+        "prix_dual": 0.0
+      },
+      {
+        "contrainte": "C3_max_RES",
+        "slack": 0.0,
+        "prix_dual": 0.0002
+      },
+      {
+        "contrainte": "C5_couts_REI",
+        "slack": 0.0,
+        "prix_dual": 0.0
+      },
+      {
+        "contrainte": "C3_max_TRA",
+        "slack": 0.0,
+        "prix_dual": 0.0003
+      },
+      {
+        "contrainte": "C2_min_MAI",
+        "slack": 0.0,
+        "prix_dual": -0.0001
+      },
+      {
+        "contrainte": "C2_min_ADM",
+        "slack": 0.0,
+        "prix_dual": -0.0003
+      }
+    ],
+    "couts_modules": [
+      {
+        "id_module": 2,
+        "id_departement": "SEC",
+        "cout_reel": 24865.12,
+        "cout_prevu": 24232.9,
+        "source": "cout_total.json"
+      },
+      {
+        "id_module": 3,
+        "id_departement": "RES",
+        "cout_reel": 696.143501,
+        "cout_prevu": 2896.01,
+        "source": "cout_total.json"
+      },
+      {
+        "id_module": 4,
+        "id_departement": "REI",
+        "cout_reel": 14000.0,
+        "cout_prevu": 12802.94,
+        "source": "cout_total.json"
+      },
+      {
+        "id_module": 5,
+        "id_departement": "SEC",
+        "cout_reel": 286.61,
+        "cout_prevu": 1360.78,
+        "source": "cout_total.json"
+      },
+      {
+        "id_module": 6,
+        "id_departement": "RES",
+        "cout_reel": 825.67,
+        "cout_prevu": 3373.34,
+        "source": "cout_total.json"
+      },
+      {
+        "id_module": 7,
+        "id_departement": "TRA",
+        "cout_reel": 1452.53,
+        "cout_prevu": 1322.44,
+        "source": "cout_total.json"
+      }
+    ]
+  },
+  {
+    "module": "M8",
+    "scenario": "priorite_reinsertion",
+    "statut": "optimal",
+    "objectif": 17.58,
+    "cout_total": null,
+    "mip_gap": 0.0,
+    "temps_s": 0.0,
+    "NumVars": null,
+    "NumBinVars": null,
+    "NumIntVars": 0,
+    "NumConstrs": null,
+    "allocations": {
+      "SEC": 39000.0,
+      "RES": 13000.0,
+      "REI": 20000.0,
+      "TRA": 6000.0,
+      "MAI": 4000.0,
+      "ADM": 6000.0
+    },
+    "contraintes_actives": [
+      {
+        "contrainte": "C1_budget_total",
+        "slack": 0.0,
+        "prix_dual": 0.0004
+      },
+      {
+        "contrainte": "C5_plafond_securite",
+        "slack": 600.0,
+        "prix_dual": 0.0
+      },
+      {
+        "contrainte": "C3_max_RES",
+        "slack": 0.0,
+        "prix_dual": 0.0002
+      },
+      {
+        "contrainte": "C3_max_REI",
+        "slack": 0.0,
+        "prix_dual": 0.0004
+      },
+      {
+        "contrainte": "C3_max_TRA",
+        "slack": 0.0,
+        "prix_dual": 0.0003
+      },
+      {
+        "contrainte": "C2_min_MAI",
+        "slack": 0.0,
+        "prix_dual": -0.0001
+      },
+      {
+        "contrainte": "C2_min_ADM",
+        "slack": 0.0,
+        "prix_dual": -0.0003
+      }
+    ],
+    "couts_modules": [
+      {
+        "id_module": 2,
+        "id_departement": "SEC",
+        "cout_reel": 24865.12,
+        "cout_prevu": 24232.9,
+        "source": "cout_total.json"
+      },
+      {
+        "id_module": 3,
+        "id_departement": "RES",
+        "cout_reel": 696.143501,
+        "cout_prevu": 2896.01,
+        "source": "cout_total.json"
+      },
+      {
+        "id_module": 4,
+        "id_departement": "REI",
+        "cout_reel": 14000.0,
+        "cout_prevu": 12802.94,
+        "source": "cout_total.json"
+      },
+      {
+        "id_module": 5,
+        "id_departement": "SEC",
+        "cout_reel": 286.61,
+        "cout_prevu": 1360.78,
+        "source": "cout_total.json"
+      },
+      {
+        "id_module": 6,
+        "id_departement": "RES",
+        "cout_reel": 825.67,
+        "cout_prevu": 3373.34,
+        "source": "cout_total.json"
+      },
+      {
+        "id_module": 7,
+        "id_departement": "TRA",
+        "cout_reel": 1452.53,
+        "cout_prevu": 1322.44,
+        "source": "cout_total.json"
+      }
+    ]
+  }
+]

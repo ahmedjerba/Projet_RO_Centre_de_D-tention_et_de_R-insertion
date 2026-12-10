@@ -1,6 +1,6 @@
 """
 backend/module_2/solver.py
-M2 : Planning des agents de sécurité (PLM)
+M2 : Planning des agents de sécurité (PLNE)
 
 Lit    : data/input/agents.csv, equipes.csv, ailes.csv, periodes.csv
          data/outputs/module_1/residents_affectes.csv (optionnel, contexte ailes)
@@ -296,7 +296,7 @@ def solve(scenario=None):
         json.dump(
             {
                 "module": 2,
-                "departement": "Securite",
+                "departement": "SEC",
                 "cout_total": round(float(m.ObjVal), 2),
             },
             f,

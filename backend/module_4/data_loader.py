@@ -58,8 +58,10 @@ def _require_columns(df: pd.DataFrame, required: set[str], source_name: str) -> 
         raise ValueError(f"Colonnes manquantes dans {source_name}: {cols}")
 
 
-def _resolve_budget(input_dir: Path, m8_budgets_path: Path) -> tuple[float, str]:
-    if m8_budgets_path.exists() and m8_budgets_path.stat().st_size > 0:
+def _resolve_budget(
+    input_dir: Path, m8_budgets_path: Path, periode: str = "courante"
+) -> tuple[float, str]:
+    if str(periode).strip().lower() == "suivante" and m8_budgets_path.exists() and m8_budgets_path.stat().st_size > 0:
         df_m8 = pd.read_csv(m8_budgets_path)
         if {"id_departement", "budget_alloue"}.issubset(df_m8.columns):
             dept = df_m8["id_departement"].astype(str).str.strip().str.upper()
@@ -108,6 +110,7 @@ def load_module_data(
     aile_atelier_df: pd.DataFrame | None = None,
     affectations_df: pd.DataFrame | None = None,
     budget_override: float | None = None,
+    periode: str = "courante",
 ) -> ModuleData:
     in_dir = Path(input_dir) if input_dir is not None else DEFAULT_INPUT_DIR
     m1_path = (
@@ -263,7 +266,7 @@ def load_module_data(
     if budget_override is not None:
         budget_base, budget_source = float(budget_override), "override"
     else:
-        budget_base, budget_source = _resolve_budget(in_dir, m8_path)
+        budget_base, budget_source = _resolve_budget(in_dir, m8_path, periode=periode)
 
     return ModuleData(
         residents=residents,

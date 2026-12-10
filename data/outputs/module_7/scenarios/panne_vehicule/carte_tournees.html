@@ -16,7 +16,7 @@
             <meta name="viewport" content="width=device-width,
                 initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
             <style>
-                #map_27c9c4338d26d9417b8faca3d9a68d48 {
+                #map_6adf669e4ff5659c325794ca628187f2 {
                     position: relative;
                     width: 100.0vw;
                     height: 100.0vh;
@@ -284,20 +284,21 @@
 </head>
 <body>
     
+    <div style='position:fixed;bottom:16px;left:16px;z-index:9999;background:rgba(255,255,255,0.94);padding:10px 12px;border-radius:6px;border:1px solid #ccc;font-size:12px;line-height:1.4;'><b>Véhicules (10 tournées)</b><div><span style='display:inline-block;width:12px;height:4px;background:#1f77b4;margin-right:6px;vertical-align:middle;'></span>V02</div><div><span style='display:inline-block;width:12px;height:4px;background:#d62728;margin-right:6px;vertical-align:middle;'></span>V03</div><div><span style='display:inline-block;width:12px;height:4px;background:#9467bd;margin-right:6px;vertical-align:middle;'></span>V04</div><div><span style='display:inline-block;width:12px;height:4px;background:#2ca02c;margin-right:6px;vertical-align:middle;'></span>V05</div></div>
     
-            <div class="folium-map" id="map_27c9c4338d26d9417b8faca3d9a68d48" ></div>
+            <div class="folium-map" id="map_6adf669e4ff5659c325794ca628187f2" ></div>
         
 </body>
 <script>
     
     
-            var map_27c9c4338d26d9417b8faca3d9a68d48 = L.map(
-                "map_27c9c4338d26d9417b8faca3d9a68d48",
+            var map_6adf669e4ff5659c325794ca628187f2 = L.map(
+                "map_6adf669e4ff5659c325794ca628187f2",
                 {
                     center: [35.78, 10.58],
                     crs: L.CRS.EPSG3857,
                     ...{
-  "zoom": 9,
+  "zoom": 8,
   "zoomControl": true,
   "preferCanvas": false,
 }
@@ -309,7 +310,7 @@
 
         
     
-            var tile_layer_956aefe04817bdde4509ce1db5ff364d = L.tileLayer(
+            var tile_layer_d40a21c881e71d8ccf7ba190be3e2c5d = L.tileLayer(
                 "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
                 {
   "minZoom": 0,
@@ -326,17 +327,17 @@
             );
         
     
-            tile_layer_956aefe04817bdde4509ce1db5ff364d.addTo(map_27c9c4338d26d9417b8faca3d9a68d48);
+            tile_layer_d40a21c881e71d8ccf7ba190be3e2c5d.addTo(map_6adf669e4ff5659c325794ca628187f2);
         
     
-            var marker_acad088ddbba99f8e1a54345be72eb84 = L.marker(
+            var marker_317b7ad01822ec01c21d5b8f98f6a8ad = L.marker(
                 [35.78, 10.58],
                 {
 }
-            ).addTo(map_27c9c4338d26d9417b8faca3d9a68d48);
+            ).addTo(map_6adf669e4ff5659c325794ca628187f2);
         
     
-            var icon_61e705d7adde3c1781d6b3071592e62f = L.AwesomeMarkers.icon(
+            var icon_dbd97e4a5911de542ee00fc9fc6a49ff = L.AwesomeMarkers.icon(
                 {
   "markerColor": "black",
   "iconColor": "white",
@@ -347,26 +348,26 @@
             );
         
     
-        var popup_b6d8d704c398c705a432db6786e072d2 = L.popup({
-  "maxWidth": "100%",
+        var popup_c10c5a4eb090b24e7e0419d8ad291414 = L.popup({
+  "maxWidth": 300,
 });
 
         
             
-                var html_96d520218cb07e8fd8776b11081d5fcb = $(`<div id="html_96d520218cb07e8fd8776b11081d5fcb" style="width: 100.0%; height: 100.0%;"><b>D00</b> — CDRS (dépôt) (depot)</div>`)[0];
-                popup_b6d8d704c398c705a432db6786e072d2.setContent(html_96d520218cb07e8fd8776b11081d5fcb);
+                var html_9d486564f14e3f2bdd1b064d77e20ce8 = $(`<div id="html_9d486564f14e3f2bdd1b064d77e20ce8" style="width: 100.0%; height: 100.0%;"><b>D00 — CDRS (dépôt)</b><br><i>Type : depot</i><hr style='margin:4px 0'>Dépôt central / aucun arrêt</div>`)[0];
+                popup_c10c5a4eb090b24e7e0419d8ad291414.setContent(html_9d486564f14e3f2bdd1b064d77e20ce8);
             
         
 
-        marker_acad088ddbba99f8e1a54345be72eb84.bindPopup(popup_b6d8d704c398c705a432db6786e072d2)
+        marker_317b7ad01822ec01c21d5b8f98f6a8ad.bindPopup(popup_c10c5a4eb090b24e7e0419d8ad291414)
         ;
 
         
     
     
-            marker_acad088ddbba99f8e1a54345be72eb84.bindTooltip(
+            marker_317b7ad01822ec01c21d5b8f98f6a8ad.bindTooltip(
                 `<div>
-                     D00 : CDRS (dépôt)
+                     D00 : CDRS (dépôt) (0 arrêt(s))
                  </div>`,
                 {
   "sticky": true,
@@ -375,7 +376,7 @@
         
     
                 {
-                    const element = marker_acad088ddbba99f8e1a54345be72eb84.getElement();
+                    const element = marker_317b7ad01822ec01c21d5b8f98f6a8ad.getElement();
                     if (element) {
                         element.style.width = "";
                         element.style.height = "";
@@ -383,47 +384,47 @@
                         element.style.marginTop = "";
                     }
                 }
-                marker_acad088ddbba99f8e1a54345be72eb84.setIcon(icon_61e705d7adde3c1781d6b3071592e62f);
+                marker_317b7ad01822ec01c21d5b8f98f6a8ad.setIcon(icon_dbd97e4a5911de542ee00fc9fc6a49ff);
             
     
-            var marker_add3eedbda6642463b70cada46abf1d4 = L.marker(
+            var marker_d614f34e1095ac6a0c06ac39bc979d8f = L.marker(
                 [35.8256, 10.6084],
                 {
 }
-            ).addTo(map_27c9c4338d26d9417b8faca3d9a68d48);
+            ).addTo(map_6adf669e4ff5659c325794ca628187f2);
         
     
-            var icon_049e4a7bb6809660979352e0cb7b2cc1 = L.AwesomeMarkers.icon(
+            var icon_9fdab3703354b4da3df3020f66063a92 = L.AwesomeMarkers.icon(
                 {
   "markerColor": "blue",
   "iconColor": "white",
-  "icon": "balance-scale",
+  "icon": "briefcase",
   "prefix": "glyphicon",
   "extraClasses": "fa-rotate-0",
 }
             );
         
     
-        var popup_2e81b2b312126e51cd794f37dc7eafcc = L.popup({
-  "maxWidth": "100%",
+        var popup_c5a9138af628192a10734b5c7f3559c5 = L.popup({
+  "maxWidth": 300,
 });
 
         
             
-                var html_e6c97a9b2bbcf504743763dd6e19082d = $(`<div id="html_e6c97a9b2bbcf504743763dd6e19082d" style="width: 100.0%; height: 100.0%;"><b>D01</b> — Tribunal de première instance de Sousse (tribunal)</div>`)[0];
-                popup_2e81b2b312126e51cd794f37dc7eafcc.setContent(html_e6c97a9b2bbcf504743763dd6e19082d);
+                var html_cd1699dd3ac182d2cd6daa0ffcf49501 = $(`<div id="html_cd1699dd3ac182d2cd6daa0ffcf49501" style="width: 100.0%; height: 100.0%;"><b>D01 — Tribunal de première instance de Sousse</b><br><i>Type : tribunal</i><hr style='margin:4px 0'>2026-12-07 · V02 · TR001 (R058, 08:45)<br>2026-12-09 · V03 · TR006 (R035, 10:02)<br>2026-12-11 · V03 · TR015 (R003, 10:45)<br>2026-12-11 · V03 · TR014 (R018, 10:45)<br>2026-12-11 · V03 · TR013 (R040, 10:45)</div>`)[0];
+                popup_c5a9138af628192a10734b5c7f3559c5.setContent(html_cd1699dd3ac182d2cd6daa0ffcf49501);
             
         
 
-        marker_add3eedbda6642463b70cada46abf1d4.bindPopup(popup_2e81b2b312126e51cd794f37dc7eafcc)
+        marker_d614f34e1095ac6a0c06ac39bc979d8f.bindPopup(popup_c5a9138af628192a10734b5c7f3559c5)
         ;
 
         
     
     
-            marker_add3eedbda6642463b70cada46abf1d4.bindTooltip(
+            marker_d614f34e1095ac6a0c06ac39bc979d8f.bindTooltip(
                 `<div>
-                     D01 : Tribunal de première instance de Sousse
+                     D01 : Tribunal de première instance de Sousse (5 arrêt(s))
                  </div>`,
                 {
   "sticky": true,
@@ -432,7 +433,7 @@
         
     
                 {
-                    const element = marker_add3eedbda6642463b70cada46abf1d4.getElement();
+                    const element = marker_d614f34e1095ac6a0c06ac39bc979d8f.getElement();
                     if (element) {
                         element.style.width = "";
                         element.style.height = "";
@@ -440,47 +441,47 @@
                         element.style.marginTop = "";
                     }
                 }
-                marker_add3eedbda6642463b70cada46abf1d4.setIcon(icon_049e4a7bb6809660979352e0cb7b2cc1);
+                marker_d614f34e1095ac6a0c06ac39bc979d8f.setIcon(icon_9fdab3703354b4da3df3020f66063a92);
             
     
-            var marker_a8c213cbfb4ca2854784e334b7ea09fc = L.marker(
+            var marker_b5fe80c0e52478fd82e7ccbc58437c37 = L.marker(
                 [35.777, 10.8262],
                 {
 }
-            ).addTo(map_27c9c4338d26d9417b8faca3d9a68d48);
+            ).addTo(map_6adf669e4ff5659c325794ca628187f2);
         
     
-            var icon_51dd528ed8db5ad93b759febf0948cb2 = L.AwesomeMarkers.icon(
+            var icon_afa96949629ac566dec19843d76d9d81 = L.AwesomeMarkers.icon(
                 {
   "markerColor": "blue",
   "iconColor": "white",
-  "icon": "balance-scale",
+  "icon": "briefcase",
   "prefix": "glyphicon",
   "extraClasses": "fa-rotate-0",
 }
             );
         
     
-        var popup_ffc1662317c3d412a49dcabb3e7c74a7 = L.popup({
-  "maxWidth": "100%",
+        var popup_b59c8aa9c57900de7bf9e5138b450be7 = L.popup({
+  "maxWidth": 300,
 });
 
         
             
-                var html_1dc094b8434e1fd902cac6439690a6b2 = $(`<div id="html_1dc094b8434e1fd902cac6439690a6b2" style="width: 100.0%; height: 100.0%;"><b>D02</b> — Tribunal de première instance de Monastir (tribunal)</div>`)[0];
-                popup_ffc1662317c3d412a49dcabb3e7c74a7.setContent(html_1dc094b8434e1fd902cac6439690a6b2);
+                var html_9a0382c392eb282d8bc3641caf3a0af1 = $(`<div id="html_9a0382c392eb282d8bc3641caf3a0af1" style="width: 100.0%; height: 100.0%;"><b>D02 — Tribunal de première instance de Monastir</b><br><i>Type : tribunal</i><hr style='margin:4px 0'>2026-12-07 · V02 · TR002 (R019, 11:45)<br>2026-12-10 · V02 · TR011 (R001, 11:45)</div>`)[0];
+                popup_b59c8aa9c57900de7bf9e5138b450be7.setContent(html_9a0382c392eb282d8bc3641caf3a0af1);
             
         
 
-        marker_a8c213cbfb4ca2854784e334b7ea09fc.bindPopup(popup_ffc1662317c3d412a49dcabb3e7c74a7)
+        marker_b5fe80c0e52478fd82e7ccbc58437c37.bindPopup(popup_b59c8aa9c57900de7bf9e5138b450be7)
         ;
 
         
     
     
-            marker_a8c213cbfb4ca2854784e334b7ea09fc.bindTooltip(
+            marker_b5fe80c0e52478fd82e7ccbc58437c37.bindTooltip(
                 `<div>
-                     D02 : Tribunal de première instance de Monastir
+                     D02 : Tribunal de première instance de Monastir (2 arrêt(s))
                  </div>`,
                 {
   "sticky": true,
@@ -489,7 +490,7 @@
         
     
                 {
-                    const element = marker_a8c213cbfb4ca2854784e334b7ea09fc.getElement();
+                    const element = marker_b5fe80c0e52478fd82e7ccbc58437c37.getElement();
                     if (element) {
                         element.style.width = "";
                         element.style.height = "";
@@ -497,47 +498,47 @@
                         element.style.marginTop = "";
                     }
                 }
-                marker_a8c213cbfb4ca2854784e334b7ea09fc.setIcon(icon_51dd528ed8db5ad93b759febf0948cb2);
+                marker_b5fe80c0e52478fd82e7ccbc58437c37.setIcon(icon_afa96949629ac566dec19843d76d9d81);
             
     
-            var marker_3218423bc9bd69380748e77b8b14c0cb = L.marker(
+            var marker_69c724f8d31237e9dfcbf8b318c60cdf = L.marker(
                 [35.5047, 11.0622],
                 {
 }
-            ).addTo(map_27c9c4338d26d9417b8faca3d9a68d48);
+            ).addTo(map_6adf669e4ff5659c325794ca628187f2);
         
     
-            var icon_5892af7ede04c0b602af1ded1d9883bd = L.AwesomeMarkers.icon(
+            var icon_74054e98c1e35db02841c18fb8640c2e = L.AwesomeMarkers.icon(
                 {
   "markerColor": "blue",
   "iconColor": "white",
-  "icon": "balance-scale",
+  "icon": "briefcase",
   "prefix": "glyphicon",
   "extraClasses": "fa-rotate-0",
 }
             );
         
     
-        var popup_07b187e5d4dc8199fde89ec5ecc7caa8 = L.popup({
-  "maxWidth": "100%",
+        var popup_d3130614db88592475e461a0a96a12ec = L.popup({
+  "maxWidth": 300,
 });
 
         
             
-                var html_d4f785c55b5fe5d000142696125a49c2 = $(`<div id="html_d4f785c55b5fe5d000142696125a49c2" style="width: 100.0%; height: 100.0%;"><b>D03</b> — Tribunal de première instance de Mahdia (tribunal)</div>`)[0];
-                popup_07b187e5d4dc8199fde89ec5ecc7caa8.setContent(html_d4f785c55b5fe5d000142696125a49c2);
+                var html_e2047e9fe762db1181641649d8ec68af = $(`<div id="html_e2047e9fe762db1181641649d8ec68af" style="width: 100.0%; height: 100.0%;"><b>D03 — Tribunal de première instance de Mahdia</b><br><i>Type : tribunal</i><hr style='margin:4px 0'>2026-12-11 · V05 · TR020 (R067, 12:45)</div>`)[0];
+                popup_d3130614db88592475e461a0a96a12ec.setContent(html_e2047e9fe762db1181641649d8ec68af);
             
         
 
-        marker_3218423bc9bd69380748e77b8b14c0cb.bindPopup(popup_07b187e5d4dc8199fde89ec5ecc7caa8)
+        marker_69c724f8d31237e9dfcbf8b318c60cdf.bindPopup(popup_d3130614db88592475e461a0a96a12ec)
         ;
 
         
     
     
-            marker_3218423bc9bd69380748e77b8b14c0cb.bindTooltip(
+            marker_69c724f8d31237e9dfcbf8b318c60cdf.bindTooltip(
                 `<div>
-                     D03 : Tribunal de première instance de Mahdia
+                     D03 : Tribunal de première instance de Mahdia (1 arrêt(s))
                  </div>`,
                 {
   "sticky": true,
@@ -546,7 +547,7 @@
         
     
                 {
-                    const element = marker_3218423bc9bd69380748e77b8b14c0cb.getElement();
+                    const element = marker_69c724f8d31237e9dfcbf8b318c60cdf.getElement();
                     if (element) {
                         element.style.width = "";
                         element.style.height = "";
@@ -554,17 +555,17 @@
                         element.style.marginTop = "";
                     }
                 }
-                marker_3218423bc9bd69380748e77b8b14c0cb.setIcon(icon_5892af7ede04c0b602af1ded1d9883bd);
+                marker_69c724f8d31237e9dfcbf8b318c60cdf.setIcon(icon_74054e98c1e35db02841c18fb8640c2e);
             
     
-            var marker_231f0b8bad36ed2c217f34fc84ad9fb1 = L.marker(
+            var marker_7e543ba5f1bf291f75f9a248a8873f0e = L.marker(
                 [35.8128, 10.587],
                 {
 }
-            ).addTo(map_27c9c4338d26d9417b8faca3d9a68d48);
+            ).addTo(map_6adf669e4ff5659c325794ca628187f2);
         
     
-            var icon_c594b74ebf1070902111d7ec591b27b8 = L.AwesomeMarkers.icon(
+            var icon_e1605a4d90bbbf50cc4c1b1ef7c0e929 = L.AwesomeMarkers.icon(
                 {
   "markerColor": "red",
   "iconColor": "white",
@@ -575,26 +576,26 @@
             );
         
     
-        var popup_a002d71795d82a8f4b2df1cded703ce6 = L.popup({
-  "maxWidth": "100%",
+        var popup_f83495278e833945e0d169c945e43824 = L.popup({
+  "maxWidth": 300,
 });
 
         
             
-                var html_a7c3eee3688a05246f7d004e3122c91d = $(`<div id="html_a7c3eee3688a05246f7d004e3122c91d" style="width: 100.0%; height: 100.0%;"><b>D04</b> — Hôpital universitaire de Sousse (hopital)</div>`)[0];
-                popup_a002d71795d82a8f4b2df1cded703ce6.setContent(html_a7c3eee3688a05246f7d004e3122c91d);
+                var html_cf8da9986edbd14a7ece69ab33aa6b43 = $(`<div id="html_cf8da9986edbd14a7ece69ab33aa6b43" style="width: 100.0%; height: 100.0%;"><b>D04 — Hôpital universitaire de Sousse</b><br><i>Type : hopital</i><hr style='margin:4px 0'>2026-12-07 · V02 · TR004 (R066, 15:02)<br>2026-12-08 · V02 · TR005 (R043, 12:30)<br>2026-12-11 · V04 · TR018 (R030, 12:15)</div>`)[0];
+                popup_f83495278e833945e0d169c945e43824.setContent(html_cf8da9986edbd14a7ece69ab33aa6b43);
             
         
 
-        marker_231f0b8bad36ed2c217f34fc84ad9fb1.bindPopup(popup_a002d71795d82a8f4b2df1cded703ce6)
+        marker_7e543ba5f1bf291f75f9a248a8873f0e.bindPopup(popup_f83495278e833945e0d169c945e43824)
         ;
 
         
     
     
-            marker_231f0b8bad36ed2c217f34fc84ad9fb1.bindTooltip(
+            marker_7e543ba5f1bf291f75f9a248a8873f0e.bindTooltip(
                 `<div>
-                     D04 : Hôpital universitaire de Sousse
+                     D04 : Hôpital universitaire de Sousse (3 arrêt(s))
                  </div>`,
                 {
   "sticky": true,
@@ -603,7 +604,7 @@
         
     
                 {
-                    const element = marker_231f0b8bad36ed2c217f34fc84ad9fb1.getElement();
+                    const element = marker_7e543ba5f1bf291f75f9a248a8873f0e.getElement();
                     if (element) {
                         element.style.width = "";
                         element.style.height = "";
@@ -611,17 +612,17 @@
                         element.style.marginTop = "";
                     }
                 }
-                marker_231f0b8bad36ed2c217f34fc84ad9fb1.setIcon(icon_c594b74ebf1070902111d7ec591b27b8);
+                marker_7e543ba5f1bf291f75f9a248a8873f0e.setIcon(icon_e1605a4d90bbbf50cc4c1b1ef7c0e929);
             
     
-            var marker_f0eba082cd3248f3e941d53685911ce2 = L.marker(
+            var marker_17bba70414356e1c11c7397f1a4a701e = L.marker(
                 [35.7643, 10.8113],
                 {
 }
-            ).addTo(map_27c9c4338d26d9417b8faca3d9a68d48);
+            ).addTo(map_6adf669e4ff5659c325794ca628187f2);
         
     
-            var icon_d566dd342d3f1659b2c08ed29fecbf13 = L.AwesomeMarkers.icon(
+            var icon_18e41cc4f52aa6222dff6d9ddf2d39b8 = L.AwesomeMarkers.icon(
                 {
   "markerColor": "red",
   "iconColor": "white",
@@ -632,26 +633,26 @@
             );
         
     
-        var popup_8dcca7de4e5d589cb1477794009873a1 = L.popup({
-  "maxWidth": "100%",
+        var popup_24d44e4772e415827866e2f1f1259be3 = L.popup({
+  "maxWidth": 300,
 });
 
         
             
-                var html_ff0138b5bbe4c0139365fad7bacd07ff = $(`<div id="html_ff0138b5bbe4c0139365fad7bacd07ff" style="width: 100.0%; height: 100.0%;"><b>D05</b> — Hôpital régional de Monastir (hopital)</div>`)[0];
-                popup_8dcca7de4e5d589cb1477794009873a1.setContent(html_ff0138b5bbe4c0139365fad7bacd07ff);
+                var html_70ea09e8bf7102106d329a42813b5779 = $(`<div id="html_70ea09e8bf7102106d329a42813b5779" style="width: 100.0%; height: 100.0%;"><b>D05 — Hôpital régional de Monastir</b><br><i>Type : hopital</i><hr style='margin:4px 0'>2026-12-09 · V03 · TR007 (R012, 10:54)<br>2026-12-11 · V05 · TR012 (R098, 08:45)<br>2026-12-11 · V05 · TR017 (R096, 11:00)</div>`)[0];
+                popup_24d44e4772e415827866e2f1f1259be3.setContent(html_70ea09e8bf7102106d329a42813b5779);
             
         
 
-        marker_f0eba082cd3248f3e941d53685911ce2.bindPopup(popup_8dcca7de4e5d589cb1477794009873a1)
+        marker_17bba70414356e1c11c7397f1a4a701e.bindPopup(popup_24d44e4772e415827866e2f1f1259be3)
         ;
 
         
     
     
-            marker_f0eba082cd3248f3e941d53685911ce2.bindTooltip(
+            marker_17bba70414356e1c11c7397f1a4a701e.bindTooltip(
                 `<div>
-                     D05 : Hôpital régional de Monastir
+                     D05 : Hôpital régional de Monastir (3 arrêt(s))
                  </div>`,
                 {
   "sticky": true,
@@ -660,7 +661,7 @@
         
     
                 {
-                    const element = marker_f0eba082cd3248f3e941d53685911ce2.getElement();
+                    const element = marker_17bba70414356e1c11c7397f1a4a701e.getElement();
                     if (element) {
                         element.style.width = "";
                         element.style.height = "";
@@ -668,17 +669,17 @@
                         element.style.marginTop = "";
                     }
                 }
-                marker_f0eba082cd3248f3e941d53685911ce2.setIcon(icon_d566dd342d3f1659b2c08ed29fecbf13);
+                marker_17bba70414356e1c11c7397f1a4a701e.setIcon(icon_18e41cc4f52aa6222dff6d9ddf2d39b8);
             
     
-            var marker_f3ee5dcd332751dec58f990811969a86 = L.marker(
+            var marker_6e227030c954fde3fbd3675cf5fb066d = L.marker(
                 [34.7406, 10.7603],
                 {
 }
-            ).addTo(map_27c9c4338d26d9417b8faca3d9a68d48);
+            ).addTo(map_6adf669e4ff5659c325794ca628187f2);
         
     
-            var icon_787e0aedc74a90c00f30fdcefc107eda = L.AwesomeMarkers.icon(
+            var icon_57ef09a6e9959837984335a0c617cb8b = L.AwesomeMarkers.icon(
                 {
   "markerColor": "red",
   "iconColor": "white",
@@ -689,26 +690,26 @@
             );
         
     
-        var popup_c8c9f3fc5b1dd20ac34d2c4d581b9be9 = L.popup({
-  "maxWidth": "100%",
+        var popup_db71b684aab887a36b6b73c1d6cbfee3 = L.popup({
+  "maxWidth": 300,
 });
 
         
             
-                var html_f6a9edc5fe0d1d907e029a9554e1e254 = $(`<div id="html_f6a9edc5fe0d1d907e029a9554e1e254" style="width: 100.0%; height: 100.0%;"><b>D06</b> — Hôpital universitaire de Sfax (hopital)</div>`)[0];
-                popup_c8c9f3fc5b1dd20ac34d2c4d581b9be9.setContent(html_f6a9edc5fe0d1d907e029a9554e1e254);
+                var html_90d896e3f1ed1feb349dfca855fcfe0c = $(`<div id="html_90d896e3f1ed1feb349dfca855fcfe0c" style="width: 100.0%; height: 100.0%;"><b>D06 — Hôpital universitaire de Sfax</b><br><i>Type : hopital</i><hr style='margin:4px 0'>2026-12-09 · V02 · TR010 (R100, 12:00)<br>2026-12-11 · V02 · TR016 (R076, 10:45)</div>`)[0];
+                popup_db71b684aab887a36b6b73c1d6cbfee3.setContent(html_90d896e3f1ed1feb349dfca855fcfe0c);
             
         
 
-        marker_f3ee5dcd332751dec58f990811969a86.bindPopup(popup_c8c9f3fc5b1dd20ac34d2c4d581b9be9)
+        marker_6e227030c954fde3fbd3675cf5fb066d.bindPopup(popup_db71b684aab887a36b6b73c1d6cbfee3)
         ;
 
         
     
     
-            marker_f3ee5dcd332751dec58f990811969a86.bindTooltip(
+            marker_6e227030c954fde3fbd3675cf5fb066d.bindTooltip(
                 `<div>
-                     D06 : Hôpital universitaire de Sfax
+                     D06 : Hôpital universitaire de Sfax (2 arrêt(s))
                  </div>`,
                 {
   "sticky": true,
@@ -717,7 +718,7 @@
         
     
                 {
-                    const element = marker_f3ee5dcd332751dec58f990811969a86.getElement();
+                    const element = marker_6e227030c954fde3fbd3675cf5fb066d.getElement();
                     if (element) {
                         element.style.width = "";
                         element.style.height = "";
@@ -725,17 +726,17 @@
                         element.style.marginTop = "";
                     }
                 }
-                marker_f3ee5dcd332751dec58f990811969a86.setIcon(icon_787e0aedc74a90c00f30fdcefc107eda);
+                marker_6e227030c954fde3fbd3675cf5fb066d.setIcon(icon_57ef09a6e9959837984335a0c617cb8b);
             
     
-            var marker_392285b24a0ad2f88c70f37380d06059 = L.marker(
+            var marker_e3ece4e473109e4b74083d9f03c41df8 = L.marker(
                 [36.4513, 10.7357],
                 {
 }
-            ).addTo(map_27c9c4338d26d9417b8faca3d9a68d48);
+            ).addTo(map_6adf669e4ff5659c325794ca628187f2);
         
     
-            var icon_61732b227820770e384f583ab531d73c = L.AwesomeMarkers.icon(
+            var icon_80f744ef9773f87cee7bfe04adc66347 = L.AwesomeMarkers.icon(
                 {
   "markerColor": "purple",
   "iconColor": "white",
@@ -746,26 +747,26 @@
             );
         
     
-        var popup_2869ceee54ab7013994d4e4633f38d0d = L.popup({
-  "maxWidth": "100%",
+        var popup_bbb89ac00937ee8a9740f116ece42c17 = L.popup({
+  "maxWidth": 300,
 });
 
         
             
-                var html_2c8cf2308a9e21c9153a1801289b78aa = $(`<div id="html_2c8cf2308a9e21c9153a1801289b78aa" style="width: 100.0%; height: 100.0%;"><b>D07</b> — Établissement pénitentiaire de Nabeul (autre_centre)</div>`)[0];
-                popup_2869ceee54ab7013994d4e4633f38d0d.setContent(html_2c8cf2308a9e21c9153a1801289b78aa);
+                var html_50616145f35092e3c18d0a2773f73024 = $(`<div id="html_50616145f35092e3c18d0a2773f73024" style="width: 100.0%; height: 100.0%;"><b>D07 — Établissement pénitentiaire de Nabeul</b><br><i>Type : autre_centre</i><hr style='margin:4px 0'>2026-12-07 · V02 · TR003 (R059, 13:25)<br>2026-12-09 · V05 · TR008 (R053, 10:15)</div>`)[0];
+                popup_bbb89ac00937ee8a9740f116ece42c17.setContent(html_50616145f35092e3c18d0a2773f73024);
             
         
 
-        marker_392285b24a0ad2f88c70f37380d06059.bindPopup(popup_2869ceee54ab7013994d4e4633f38d0d)
+        marker_e3ece4e473109e4b74083d9f03c41df8.bindPopup(popup_bbb89ac00937ee8a9740f116ece42c17)
         ;
 
         
     
     
-            marker_392285b24a0ad2f88c70f37380d06059.bindTooltip(
+            marker_e3ece4e473109e4b74083d9f03c41df8.bindTooltip(
                 `<div>
-                     D07 : Établissement pénitentiaire de Nabeul
+                     D07 : Établissement pénitentiaire de Nabeul (2 arrêt(s))
                  </div>`,
                 {
   "sticky": true,
@@ -774,7 +775,7 @@
         
     
                 {
-                    const element = marker_392285b24a0ad2f88c70f37380d06059.getElement();
+                    const element = marker_e3ece4e473109e4b74083d9f03c41df8.getElement();
                     if (element) {
                         element.style.width = "";
                         element.style.height = "";
@@ -782,17 +783,17 @@
                         element.style.marginTop = "";
                     }
                 }
-                marker_392285b24a0ad2f88c70f37380d06059.setIcon(icon_61732b227820770e384f583ab531d73c);
+                marker_e3ece4e473109e4b74083d9f03c41df8.setIcon(icon_80f744ef9773f87cee7bfe04adc66347);
             
     
-            var marker_76c4ea4e923966d922cbc62a758f0bbd = L.marker(
-                [34.7398, 10.76],
+            var marker_648647d6624b8ea2cf2b001008d9f1b9 = L.marker(
+                [34.704800000000006, 10.725],
                 {
 }
-            ).addTo(map_27c9c4338d26d9417b8faca3d9a68d48);
+            ).addTo(map_6adf669e4ff5659c325794ca628187f2);
         
     
-            var icon_bd2b3300393083254bbacd01f275f754 = L.AwesomeMarkers.icon(
+            var icon_86ce0aeaa6ee199445e8f4c5551af57f = L.AwesomeMarkers.icon(
                 {
   "markerColor": "purple",
   "iconColor": "white",
@@ -803,26 +804,26 @@
             );
         
     
-        var popup_3b930002ec427ac46bb59700ca5e64f8 = L.popup({
-  "maxWidth": "100%",
+        var popup_be5e380225c9d75c72897aea7db9598b = L.popup({
+  "maxWidth": 300,
 });
 
         
             
-                var html_b17df80c78b8415f816b74eb6ea78d64 = $(`<div id="html_b17df80c78b8415f816b74eb6ea78d64" style="width: 100.0%; height: 100.0%;"><b>D08</b> — Établissement pénitentiaire de Sfax (autre_centre)</div>`)[0];
-                popup_3b930002ec427ac46bb59700ca5e64f8.setContent(html_b17df80c78b8415f816b74eb6ea78d64);
+                var html_07fe20c263a1972d310bd9938c75c303 = $(`<div id="html_07fe20c263a1972d310bd9938c75c303" style="width: 100.0%; height: 100.0%;"><b>D08 — Établissement pénitentiaire de Sfax</b><br><i>Type : autre_centre</i><hr style='margin:4px 0'>2026-12-09 · V02 · TR009 (R094, 10:30)<br>2026-12-11 · V02 · TR019 (R061, 12:15)</div>`)[0];
+                popup_be5e380225c9d75c72897aea7db9598b.setContent(html_07fe20c263a1972d310bd9938c75c303);
             
         
 
-        marker_76c4ea4e923966d922cbc62a758f0bbd.bindPopup(popup_3b930002ec427ac46bb59700ca5e64f8)
+        marker_648647d6624b8ea2cf2b001008d9f1b9.bindPopup(popup_be5e380225c9d75c72897aea7db9598b)
         ;
 
         
     
     
-            marker_76c4ea4e923966d922cbc62a758f0bbd.bindTooltip(
+            marker_648647d6624b8ea2cf2b001008d9f1b9.bindTooltip(
                 `<div>
-                     D08 : Établissement pénitentiaire de Sfax
+                     D08 : Établissement pénitentiaire de Sfax (2 arrêt(s))
                  </div>`,
                 {
   "sticky": true,
@@ -831,7 +832,7 @@
         
     
                 {
-                    const element = marker_76c4ea4e923966d922cbc62a758f0bbd.getElement();
+                    const element = marker_648647d6624b8ea2cf2b001008d9f1b9.getElement();
                     if (element) {
                         element.style.width = "";
                         element.style.height = "";
@@ -839,18 +840,41 @@
                         element.style.marginTop = "";
                     }
                 }
-                marker_76c4ea4e923966d922cbc62a758f0bbd.setIcon(icon_bd2b3300393083254bbacd01f275f754);
+                marker_648647d6624b8ea2cf2b001008d9f1b9.setIcon(icon_86ce0aeaa6ee199445e8f4c5551af57f);
             
     
-            var poly_line_ac3b4fbed5a41f43f12cd6bf78aa90fa = L.polyline(
-                [[35.78, 10.58], [35.8256, 10.6084], [35.777, 10.8262], [36.4513, 10.7357], [35.8128, 10.587], [35.78, 10.58]],
-                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#1f77b4", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 4}
-            ).addTo(map_27c9c4338d26d9417b8faca3d9a68d48);
+            var feature_group_3e90827fb1d4644c93eec88bce5eb04e = L.featureGroup(
+                {
+}
+            );
         
     
-            poly_line_ac3b4fbed5a41f43f12cd6bf78aa90fa.bindTooltip(
+            var poly_line_0ef5a89dfe707960a152c0dcb5062c94 = L.polyline(
+                [[35.78, 10.58], [35.8176, 10.6004], [35.769, 10.818200000000001], [36.4433, 10.7277], [35.8048, 10.579], [35.78, 10.58]],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#1f77b4", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 4}
+            ).addTo(feature_group_3e90827fb1d4644c93eec88bce5eb04e);
+        
+    
+        var popup_6c3c49d30c528c2aa11e76878bcb23e2 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_9b5d7b942f07b8df56fe61a9a32e9802 = $(`<div id="html_9b5d7b942f07b8df56fe61a9a32e9802" style="width: 100.0%; height: 100.0%;"><b>2026-12-07 — V02 (minibus)</b><br>Trajet : D00 → D01 → D02 → D07 → D04 → D00<br>Arrêts : D01 (R058 @ 08:45) → D02 (R019 @ 11:45) → D07 (R059 @ 13:25) → D04 (R066 @ 15:02)<br>Distance : 230.6 km · Durée : 244.0 min · Coût : <b>253.66 €</b></div>`)[0];
+                popup_6c3c49d30c528c2aa11e76878bcb23e2.setContent(html_9b5d7b942f07b8df56fe61a9a32e9802);
+            
+        
+
+        poly_line_0ef5a89dfe707960a152c0dcb5062c94.bindPopup(popup_6c3c49d30c528c2aa11e76878bcb23e2)
+        ;
+
+        
+    
+    
+            poly_line_0ef5a89dfe707960a152c0dcb5062c94.bindTooltip(
                 `<div>
-                     2026-12-07 | V02 (230.6 km, 253.66 €)
+                     2026-12-07 | V02 : D00 → D01 → D02 → D07 → D04 → D00 (230.6 km, 253.66 €)
                  </div>`,
                 {
   "sticky": true,
@@ -858,15 +882,41 @@
             );
         
     
-            var poly_line_9d1a7352c0dc9f1727208849074aa779 = L.polyline(
-                [[35.78, 10.58], [35.8128, 10.587], [35.78, 10.58]],
-                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#1f77b4", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 4}
-            ).addTo(map_27c9c4338d26d9417b8faca3d9a68d48);
+            feature_group_3e90827fb1d4644c93eec88bce5eb04e.addTo(map_6adf669e4ff5659c325794ca628187f2);
         
     
-            poly_line_9d1a7352c0dc9f1727208849074aa779.bindTooltip(
+            var feature_group_2631a101a7561fc258184910ea03fa66 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var poly_line_01fe1f1791ad8afe9b2040e26a107c88 = L.polyline(
+                [[35.78, 10.58], [35.808800000000005, 10.583], [35.78, 10.58]],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#1f77b4", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 4}
+            ).addTo(feature_group_2631a101a7561fc258184910ea03fa66);
+        
+    
+        var popup_38e76831eb397875031c119ba85facb0 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_8ef8f17fd39cd0b308a210f7bcb60272 = $(`<div id="html_8ef8f17fd39cd0b308a210f7bcb60272" style="width: 100.0%; height: 100.0%;"><b>2026-12-08 — V02 (minibus)</b><br>Trajet : D00 → D04 → D00<br>Arrêts : D04 (R043 @ 12:30)<br>Distance : 9.6 km · Durée : 24.0 min · Coût : <b>10.56 €</b></div>`)[0];
+                popup_38e76831eb397875031c119ba85facb0.setContent(html_8ef8f17fd39cd0b308a210f7bcb60272);
+            
+        
+
+        poly_line_01fe1f1791ad8afe9b2040e26a107c88.bindPopup(popup_38e76831eb397875031c119ba85facb0)
+        ;
+
+        
+    
+    
+            poly_line_01fe1f1791ad8afe9b2040e26a107c88.bindTooltip(
                 `<div>
-                     2026-12-08 | V02 (9.6 km, 10.56 €)
+                     2026-12-08 | V02 : D00 → D04 → D00 (9.6 km, 10.56 €)
                  </div>`,
                 {
   "sticky": true,
@@ -874,15 +924,41 @@
             );
         
     
-            var poly_line_29b083b670277e0ee85cc342af48ba0d = L.polyline(
-                [[35.78, 10.58], [34.7406, 10.7603], [34.7398, 10.76], [34.7406, 10.7603], [35.78, 10.58]],
-                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#1f77b4", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 4}
-            ).addTo(map_27c9c4338d26d9417b8faca3d9a68d48);
+            feature_group_2631a101a7561fc258184910ea03fa66.addTo(map_6adf669e4ff5659c325794ca628187f2);
         
     
-            poly_line_29b083b670277e0ee85cc342af48ba0d.bindTooltip(
+            var feature_group_e963bc69daa10a7631a6c990b3b06ab6 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var poly_line_720111fd3a05deb1f6cdbd46be636135 = L.polyline(
+                [[35.78, 10.58], [34.7406, 10.7603], [34.704800000000006, 10.725], [34.7406, 10.7603], [35.78, 10.58]],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#1f77b4", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 4}
+            ).addTo(feature_group_e963bc69daa10a7631a6c990b3b06ab6);
+        
+    
+        var popup_2937c9b918b0c9b20b1a93a8b0eab474 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_2894ec47141aa39ea0da503e593c260e = $(`<div id="html_2894ec47141aa39ea0da503e593c260e" style="width: 100.0%; height: 100.0%;"><b>2026-12-09 — V02 (minibus)</b><br>Trajet : D00 → D08 → D06 → D00<br>Arrêts : D08 (R094 @ 10:30) → D06 (R100 @ 12:00)<br>Distance : 303.6 km · Durée : 300.0 min · Coût : <b>333.96 €</b></div>`)[0];
+                popup_2937c9b918b0c9b20b1a93a8b0eab474.setContent(html_2894ec47141aa39ea0da503e593c260e);
+            
+        
+
+        poly_line_720111fd3a05deb1f6cdbd46be636135.bindPopup(popup_2937c9b918b0c9b20b1a93a8b0eab474)
+        ;
+
+        
+    
+    
+            poly_line_720111fd3a05deb1f6cdbd46be636135.bindTooltip(
                 `<div>
-                     2026-12-09 | V02 (303.6 km, 333.96 €)
+                     2026-12-09 | V02 : D00 → D08 → D06 → D00 (303.6 km, 333.96 €)
                  </div>`,
                 {
   "sticky": true,
@@ -890,15 +966,32 @@
             );
         
     
-            var poly_line_6351b1458aaea7b4a94b857f54e74e81 = L.polyline(
-                [[35.78, 10.58], [35.8256, 10.6084], [35.7643, 10.8113], [35.78, 10.58]],
+            var poly_line_650754b93cf99e2cde6792c3b0c41edf = L.polyline(
+                [[35.78, 10.58], [35.8296, 10.6124], [35.768299999999996, 10.815299999999999], [35.78, 10.58]],
                 {"bubblingMouseEvents": true, "color": "#d62728", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#d62728", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 4}
-            ).addTo(map_27c9c4338d26d9417b8faca3d9a68d48);
+            ).addTo(feature_group_e963bc69daa10a7631a6c990b3b06ab6);
         
     
-            poly_line_6351b1458aaea7b4a94b857f54e74e81.bindTooltip(
+        var popup_efdd36e84236c70028b0c9af53e6d4a3 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_e3f6cb645ee88c07a4964f8328498ecb = $(`<div id="html_e3f6cb645ee88c07a4964f8328498ecb" style="width: 100.0%; height: 100.0%;"><b>2026-12-09 — V03 (fourgon)</b><br>Trajet : D00 → D01 → D05 → D00<br>Arrêts : D01 (R035 @ 10:02) → D05 (R012 @ 10:54)<br>Distance : 60.0 km · Durée : 74.0 min · Coût : <b>78.6 €</b></div>`)[0];
+                popup_efdd36e84236c70028b0c9af53e6d4a3.setContent(html_e3f6cb645ee88c07a4964f8328498ecb);
+            
+        
+
+        poly_line_650754b93cf99e2cde6792c3b0c41edf.bindPopup(popup_efdd36e84236c70028b0c9af53e6d4a3)
+        ;
+
+        
+    
+    
+            poly_line_650754b93cf99e2cde6792c3b0c41edf.bindTooltip(
                 `<div>
-                     2026-12-09 | V03 (60.0 km, 78.6 €)
+                     2026-12-09 | V03 : D00 → D01 → D05 → D00 (60.0 km, 78.6 €)
                  </div>`,
                 {
   "sticky": true,
@@ -906,15 +999,32 @@
             );
         
     
-            var poly_line_33ec2157a54e16c9ab137ca43c230d9e = L.polyline(
-                [[35.78, 10.58], [36.4513, 10.7357], [35.78, 10.58]],
+            var poly_line_665ab59a173b914b5370549ee0f00862 = L.polyline(
+                [[35.78, 10.58], [36.459300000000006, 10.743699999999999], [35.78, 10.58]],
                 {"bubblingMouseEvents": true, "color": "#2ca02c", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#2ca02c", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 4}
-            ).addTo(map_27c9c4338d26d9417b8faca3d9a68d48);
+            ).addTo(feature_group_e963bc69daa10a7631a6c990b3b06ab6);
         
     
-            poly_line_33ec2157a54e16c9ab137ca43c230d9e.bindTooltip(
+        var popup_3c8c099fa146bd5fa5626d7efe421738 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_59612da3f555d25a37fdfa5bc7455975 = $(`<div id="html_59612da3f555d25a37fdfa5bc7455975" style="width: 100.0%; height: 100.0%;"><b>2026-12-09 — V05 (fourgon)</b><br>Trajet : D00 → D07 → D00<br>Arrêts : D07 (R053 @ 10:15)<br>Distance : 197.4 km · Durée : 192.0 min · Coût : <b>252.67 €</b></div>`)[0];
+                popup_3c8c099fa146bd5fa5626d7efe421738.setContent(html_59612da3f555d25a37fdfa5bc7455975);
+            
+        
+
+        poly_line_665ab59a173b914b5370549ee0f00862.bindPopup(popup_3c8c099fa146bd5fa5626d7efe421738)
+        ;
+
+        
+    
+    
+            poly_line_665ab59a173b914b5370549ee0f00862.bindTooltip(
                 `<div>
-                     2026-12-09 | V05 (197.4 km, 252.67 €)
+                     2026-12-09 | V05 : D00 → D07 → D00 (197.4 km, 252.67 €)
                  </div>`,
                 {
   "sticky": true,
@@ -922,15 +1032,41 @@
             );
         
     
-            var poly_line_42998e8263784a93e88aa0b35816ac54 = L.polyline(
-                [[35.78, 10.58], [35.777, 10.8262], [35.78, 10.58]],
+            feature_group_e963bc69daa10a7631a6c990b3b06ab6.addTo(map_6adf669e4ff5659c325794ca628187f2);
+        
+    
+            var feature_group_7fd7e24a70169854b8eb5ccd7fe37569 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var poly_line_ce4725d0d8dd67dba483a767c3d89bc1 = L.polyline(
+                [[35.78, 10.58], [35.769, 10.818200000000001], [35.78, 10.58]],
                 {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#1f77b4", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 4}
-            ).addTo(map_27c9c4338d26d9417b8faca3d9a68d48);
+            ).addTo(feature_group_7fd7e24a70169854b8eb5ccd7fe37569);
         
     
-            poly_line_42998e8263784a93e88aa0b35816ac54.bindTooltip(
+        var popup_6da3f5db789620ac76ca809513c2a5e0 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_d307524d278520e41707b4ff5234808c = $(`<div id="html_d307524d278520e41707b4ff5234808c" style="width: 100.0%; height: 100.0%;"><b>2026-12-10 — V02 (minibus)</b><br>Trajet : D00 → D02 → D00<br>Arrêts : D02 (R001 @ 11:45)<br>Distance : 57.8 km · Durée : 64.0 min · Coût : <b>63.58 €</b></div>`)[0];
+                popup_6da3f5db789620ac76ca809513c2a5e0.setContent(html_d307524d278520e41707b4ff5234808c);
+            
+        
+
+        poly_line_ce4725d0d8dd67dba483a767c3d89bc1.bindPopup(popup_6da3f5db789620ac76ca809513c2a5e0)
+        ;
+
+        
+    
+    
+            poly_line_ce4725d0d8dd67dba483a767c3d89bc1.bindTooltip(
                 `<div>
-                     2026-12-10 | V02 (57.8 km, 63.58 €)
+                     2026-12-10 | V02 : D00 → D02 → D00 (57.8 km, 63.58 €)
                  </div>`,
                 {
   "sticky": true,
@@ -938,15 +1074,41 @@
             );
         
     
-            var poly_line_e4ef6d978723e6cc6517c44b88eb7626 = L.polyline(
-                [[35.78, 10.58], [34.7406, 10.7603], [34.7398, 10.76], [34.7406, 10.7603], [35.78, 10.58]],
+            feature_group_7fd7e24a70169854b8eb5ccd7fe37569.addTo(map_6adf669e4ff5659c325794ca628187f2);
+        
+    
+            var feature_group_d62254b9bd775add1b4df5e93e26b05c = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var poly_line_badefd0e4fd7e3cfcb44996cb7f818db = L.polyline(
+                [[35.78, 10.58], [34.7366, 10.756300000000001], [34.70080000000001, 10.721], [34.7366, 10.756300000000001], [35.78, 10.58]],
                 {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#1f77b4", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 4}
-            ).addTo(map_27c9c4338d26d9417b8faca3d9a68d48);
+            ).addTo(feature_group_d62254b9bd775add1b4df5e93e26b05c);
         
     
-            poly_line_e4ef6d978723e6cc6517c44b88eb7626.bindTooltip(
+        var popup_cafadd6a99ae00d66d7fe18a546f6756 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_441f2bc3e276c9f8b96b04930c7c5799 = $(`<div id="html_441f2bc3e276c9f8b96b04930c7c5799" style="width: 100.0%; height: 100.0%;"><b>2026-12-11 — V02 (minibus)</b><br>Trajet : D00 → D06 → D08 → D00<br>Arrêts : D06 (R076 @ 10:45) → D08 (R061 @ 12:15)<br>Distance : 303.6 km · Durée : 300.0 min · Coût : <b>333.96 €</b></div>`)[0];
+                popup_cafadd6a99ae00d66d7fe18a546f6756.setContent(html_441f2bc3e276c9f8b96b04930c7c5799);
+            
+        
+
+        poly_line_badefd0e4fd7e3cfcb44996cb7f818db.bindPopup(popup_cafadd6a99ae00d66d7fe18a546f6756)
+        ;
+
+        
+    
+    
+            poly_line_badefd0e4fd7e3cfcb44996cb7f818db.bindTooltip(
                 `<div>
-                     2026-12-11 | V02 (303.6 km, 333.96 €)
+                     2026-12-11 | V02 : D00 → D06 → D08 → D00 (303.6 km, 333.96 €)
                  </div>`,
                 {
   "sticky": true,
@@ -954,15 +1116,32 @@
             );
         
     
-            var poly_line_7fb4a67b75368750a879ddd5f7981851 = L.polyline(
+            var poly_line_e0d9b7dbcf8627ff550814c78ea44a37 = L.polyline(
                 [[35.78, 10.58], [35.8256, 10.6084], [35.78, 10.58]],
                 {"bubblingMouseEvents": true, "color": "#d62728", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#d62728", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 4}
-            ).addTo(map_27c9c4338d26d9417b8faca3d9a68d48);
+            ).addTo(feature_group_d62254b9bd775add1b4df5e93e26b05c);
         
     
-            poly_line_7fb4a67b75368750a879ddd5f7981851.bindTooltip(
+        var popup_9b366e1b837eec14141907aee3b3a5c9 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_2dd2811b392f23e7771f4df1e23530b0 = $(`<div id="html_2dd2811b392f23e7771f4df1e23530b0" style="width: 100.0%; height: 100.0%;"><b>2026-12-11 — V03 (fourgon)</b><br>Trajet : D00 → D01 → D01 → D01 → D00<br>Arrêts : D01 (R003 @ 10:45) → D01 (R018 @ 10:45) → D01 (R040 @ 10:45)<br>Distance : 14.8 km · Durée : 32.0 min · Coût : <b>19.39 €</b></div>`)[0];
+                popup_9b366e1b837eec14141907aee3b3a5c9.setContent(html_2dd2811b392f23e7771f4df1e23530b0);
+            
+        
+
+        poly_line_e0d9b7dbcf8627ff550814c78ea44a37.bindPopup(popup_9b366e1b837eec14141907aee3b3a5c9)
+        ;
+
+        
+    
+    
+            poly_line_e0d9b7dbcf8627ff550814c78ea44a37.bindTooltip(
                 `<div>
-                     2026-12-11 | V03 (14.8 km, 19.39 €)
+                     2026-12-11 | V03 : D00 → D01 → D01 → D01 → D00 (14.8 km, 19.39 €)
                  </div>`,
                 {
   "sticky": true,
@@ -970,15 +1149,32 @@
             );
         
     
-            var poly_line_8af788327c2048dd4ad76b51dbddf150 = L.polyline(
-                [[35.78, 10.58], [35.8128, 10.587], [35.78, 10.58]],
+            var poly_line_8a678aa47fe945aff045168b27c56967 = L.polyline(
+                [[35.78, 10.58], [35.8168, 10.591], [35.78, 10.58]],
                 {"bubblingMouseEvents": true, "color": "#9467bd", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#9467bd", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 4}
-            ).addTo(map_27c9c4338d26d9417b8faca3d9a68d48);
+            ).addTo(feature_group_d62254b9bd775add1b4df5e93e26b05c);
         
     
-            poly_line_8af788327c2048dd4ad76b51dbddf150.bindTooltip(
+        var popup_cf4edee7f130a91f71d02106ca07415f = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_0632c650ecb6a4b47e63f6d323174570 = $(`<div id="html_0632c650ecb6a4b47e63f6d323174570" style="width: 100.0%; height: 100.0%;"><b>2026-12-11 — V04 (fourgon)</b><br>Trajet : D00 → D04 → D00<br>Arrêts : D04 (R030 @ 12:15)<br>Distance : 9.6 km · Durée : 24.0 min · Coût : <b>12.67 €</b></div>`)[0];
+                popup_cf4edee7f130a91f71d02106ca07415f.setContent(html_0632c650ecb6a4b47e63f6d323174570);
+            
+        
+
+        poly_line_8a678aa47fe945aff045168b27c56967.bindPopup(popup_cf4edee7f130a91f71d02106ca07415f)
+        ;
+
+        
+    
+    
+            poly_line_8a678aa47fe945aff045168b27c56967.bindTooltip(
                 `<div>
-                     2026-12-11 | V04 (9.6 km, 12.67 €)
+                     2026-12-11 | V04 : D00 → D04 → D00 (9.6 km, 12.67 €)
                  </div>`,
                 {
   "sticky": true,
@@ -986,19 +1182,69 @@
             );
         
     
-            var poly_line_3f27aa411f8b11d4a0e0526f19c0c1e5 = L.polyline(
-                [[35.78, 10.58], [35.7643, 10.8113], [35.5047, 11.0622], [35.78, 10.58]],
+            var poly_line_2a48318a6b540936388bcab54a982e37 = L.polyline(
+                [[35.78, 10.58], [35.7723, 10.819299999999998], [35.5127, 11.0702], [35.78, 10.58]],
                 {"bubblingMouseEvents": true, "color": "#2ca02c", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#2ca02c", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 4}
-            ).addTo(map_27c9c4338d26d9417b8faca3d9a68d48);
+            ).addTo(feature_group_d62254b9bd775add1b4df5e93e26b05c);
         
     
-            poly_line_3f27aa411f8b11d4a0e0526f19c0c1e5.bindTooltip(
+        var popup_6c6a86b9a93d4ca215230ea2ea540f35 = L.popup({
+  "maxWidth": 320,
+});
+
+        
+            
+                var html_d9c2d470848b77a63d00a3c061ff80ed = $(`<div id="html_d9c2d470848b77a63d00a3c061ff80ed" style="width: 100.0%; height: 100.0%;"><b>2026-12-11 — V05 (fourgon)</b><br>Trajet : D00 → D05 → D05 → D03 → D00<br>Arrêts : D05 (R098 @ 08:45) → D05 (R096 @ 11:00) → D03 (R067 @ 12:45)<br>Distance : 144.1 km · Durée : 148.0 min · Coût : <b>184.45 €</b></div>`)[0];
+                popup_6c6a86b9a93d4ca215230ea2ea540f35.setContent(html_d9c2d470848b77a63d00a3c061ff80ed);
+            
+        
+
+        poly_line_2a48318a6b540936388bcab54a982e37.bindPopup(popup_6c6a86b9a93d4ca215230ea2ea540f35)
+        ;
+
+        
+    
+    
+            poly_line_2a48318a6b540936388bcab54a982e37.bindTooltip(
                 `<div>
-                     2026-12-11 | V05 (144.1 km, 184.45 €)
+                     2026-12-11 | V05 : D00 → D05 → D05 → D03 → D00 (144.1 km, 184.45 €)
                  </div>`,
                 {
   "sticky": true,
 }
+            );
+        
+    
+            feature_group_d62254b9bd775add1b4df5e93e26b05c.addTo(map_6adf669e4ff5659c325794ca628187f2);
+        
+    
+            var layer_control_ab63e3552dd4b2e3f70e6d6ae3bbe949_layers = {
+                base_layers : {
+                    "openstreetmap" : tile_layer_d40a21c881e71d8ccf7ba190be3e2c5d,
+                },
+                overlays :  {
+                    "Tourn\u00e9es 2026-12-07" : feature_group_3e90827fb1d4644c93eec88bce5eb04e,
+                    "Tourn\u00e9es 2026-12-08" : feature_group_2631a101a7561fc258184910ea03fa66,
+                    "Tourn\u00e9es 2026-12-09" : feature_group_e963bc69daa10a7631a6c990b3b06ab6,
+                    "Tourn\u00e9es 2026-12-10" : feature_group_7fd7e24a70169854b8eb5ccd7fe37569,
+                    "Tourn\u00e9es 2026-12-11" : feature_group_d62254b9bd775add1b4df5e93e26b05c,
+                },
+            };
+            let layer_control_ab63e3552dd4b2e3f70e6d6ae3bbe949 = L.control.layers(
+                layer_control_ab63e3552dd4b2e3f70e6d6ae3bbe949_layers.base_layers,
+                layer_control_ab63e3552dd4b2e3f70e6d6ae3bbe949_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_6adf669e4ff5659c325794ca628187f2);
+
+        
+    
+            map_6adf669e4ff5659c325794ca628187f2.fitBounds(
+                [[35.78, 10.58], [35.8256, 10.6084], [35.777, 10.8262], [35.5047, 11.0622], [35.8128, 10.587], [35.7643, 10.8113], [34.7406, 10.7603], [36.4513, 10.7357], [34.704800000000006, 10.725]],
+                {"padding": [30, 30]}
             );
         
 </script>

@@ -162,7 +162,7 @@ def export_outputs(payload: dict[str, Any], output_dir: Path) -> dict[str, str]:
 
     cout_doc = {
         "module": 4,
-        "departement": "Reinsertion",
+        "departement": "REI",
         "cout_total": payload["kpis"]["cout_total"],
     }
     cout_path.write_text(

@@ -40,15 +40,15 @@ except ImportError:
 
 UPLOAD_ROOT = ROOT / "data" / "uploads" / "module_5"
 
-DEFAUT_T_MAX = 30.0
+DEFAUT_T_MAX = 60.0
 DEFAUT_TIME_LIMIT = 60.0
-DEFAUT_IMPORTANCE = 1.0
+DEFAUT_IMPORTANCE = 10.0
 
 FICHIERS = {
     "points_surveillance": "points_surveillance.csv",
-    "distances": "distances.csv",
-    "ailes":"ailes.csv",
-    "ailes_priorite":"ailes_priorite.csv",
+    "distances": "distances_internes.csv",
+    "ailes": "ailes.csv",
+    "ailes_priorite": "ailes_priorite.csv",
 }
 
 # Colonnes minimales attendues (ajustez si vos fichiers utilisent d'autres noms)
@@ -56,7 +56,7 @@ COLONNES_REQUISES = {
     "points_surveillance": {"id_point", "aile", "priorite"},
     "distances": {"id_point_origine", "id_point_destination", "temps_trajet_min"},
     "ailes": {"id_aile"},
-    "aile_priorite" : {"id_aile","nb_rondes_min_par_vacation"}
+    "ailes_priorite": {"id_aile", "nb_rondes_min_par_vacation"},
 }
 
 SCENARIOS = {

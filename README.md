@@ -296,3 +296,10 @@ Statuts possibles : `optimal`, `infeasible`, `time_limit`.
 ---
 
 _Projet RO, Centre de Détention et Réinsertion Sociale · Décembre 2026_
+
+## Chaîne d'exécution canonique (passage unique déterministe)
+
+Ordre canonique : `M1 → M3 → M6 → M2 → M5 → M7 → M4 → M8` (`python run_chain.py`).
+
+- Tous les modules lisent leurs entrées de la période courante (`M3` lit `produits.csv:stock_initial` par défaut ; `M4` lit `budget.csv` par défaut).
+- Les sorties de `M6` (`stocks.csv`) et de `M8` (`budgets_alloues.csv`) alimentent la période **suivante** (`source_stock="stocks_m6"` pour `M3`, `periode="suivante"` pour `M4`).

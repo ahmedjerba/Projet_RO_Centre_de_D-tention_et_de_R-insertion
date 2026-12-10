@@ -1,11 +1,19 @@
 id_regime,id_aliment,nom,quantite_kg_par_repas,cout_par_repas
-STD,AL07,Pois chiches secs,0.172789,0.414693
-STD,AL16,Fromage (emmental),0.027469,0.219752
-DIAB,AL07,Pois chiches secs,0.133720,0.320928
-DIAB,AL16,Fromage (emmental),0.029805,0.238440
-VEGE,AL07,Pois chiches secs,0.112386,0.269727
-VEGE,AL16,Fromage (emmental),0.039966,0.319729
-VEGE,AL24,Sucre,0.043094,0.047403
-HYPER,AL07,Pois chiches secs,0.098706,0.236893
-HYPER,AL16,Fromage (emmental),0.048544,0.388350
-HYPER,AL24,Sucre,0.064061,0.070468
+STD,AL01,Riz blanc,0.079927,0.127883
+STD,AL06,Lentilles sèches,0.060182,0.132400
+STD,AL08,Haricots blancs secs,0.005844,0.013442
+STD,AL16,Fromage (emmental),0.007280,0.058237
+STD,AL23,Huile de colza,0.014752,0.047207
+STD,AL24,Sucre,0.014402,0.015842
+DIAB,AL01,Riz blanc,0.071272,0.114035
+DIAB,AL06,Lentilles sèches,0.044714,0.098372
+DIAB,AL16,Fromage (emmental),0.040000,0.320000
+DIAB,AL23,Huile de colza,0.003968,0.012699
+VEGE,AL01,Riz blanc,0.049399,0.079038
+VEGE,AL08,Haricots blancs secs,0.084692,0.194791
+VEGE,AL23,Huile de colza,0.016767,0.053653
+VEGE,AL24,Sucre,0.030000,0.033000
+HYPER,AL01,Riz blanc,0.102725,0.164360
+HYPER,AL06,Lentilles sèches,0.062261,0.136974
+HYPER,AL16,Fromage (emmental),0.040000,0.320000
+HYPER,AL23,Huile de colza,0.006850,0.021919

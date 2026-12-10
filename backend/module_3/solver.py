@@ -222,12 +222,20 @@ def load_data():
             valeur_produit = ligne["id_produit"]
             if not pd.isna(valeur_produit) and str(valeur_produit).strip():
                 produit = str(valeur_produit).strip()
+        vegetarien = 1
+        if "vegetarien" in aliments_df.columns and not pd.isna(ligne["vegetarien"]):
+            vegetarien = int(ligne["vegetarien"])
+        portion_max = None
+        if "portion_max_kg" in aliments_df.columns and not pd.isna(ligne["portion_max_kg"]):
+            portion_max = float(ligne["portion_max_kg"])
         aliments.append(
             {
                 "id_aliment": ident,
                 "nom": nom,
                 "cout_par_kg": float(ligne["cout_par_kg"]),
                 "id_produit": produit,
+                "vegetarien": vegetarien,
+                "portion_max_kg": portion_max,
             }
         )
         if produit in produit_vers_aliment and produit_vers_aliment[produit] != ident:
@@ -375,8 +383,9 @@ def load_data():
     nb_jours = max(1, nb_jours)
 
     # ── Stocks par aliment et par période ─────────────────────────────
+    source_stock = str((scenario or {}).get("source_stock", "produits")).strip().lower() if "scenario" in locals() else "produits"
     stocks, source_stocks = _charger_stocks(
-        aliments, ids_aliments, produit_vers_aliment, warnings
+        aliments, ids_aliments, produit_vers_aliment, warnings, source_stock=source_stock
     )
 
     return {
@@ -447,7 +456,7 @@ def _charger_population(warnings):
     return series.value_counts().to_dict(), str(chemin)
 
 
-def _charger_stocks(aliments, ids_aliments, produit_vers_aliment, warnings):
+def _charger_stocks(aliments, ids_aliments, produit_vers_aliment, warnings, source_stock="produits"):
     """
     Stock_f par période.
 
@@ -491,8 +500,8 @@ def _charger_stocks(aliments, ids_aliments, produit_vers_aliment, warnings):
         except Exception as exc:
             warnings.append(f"Lecture impossible de {chemin_produits} ({exc}).")
 
-    # 1) Source prioritaire : stocks du module 6
-    if STOCKS_M6.exists():
+    # 1) Source optionnelle : stocks du module 6 (uniquement si source_stock == "stocks_m6")
+    if source_stock == "stocks_m6" and STOCKS_M6.exists():
         try:
             stocks_df = _lire_csv(STOCKS_M6)
             stocks_df.columns = [str(c).strip() for c in stocks_df.columns]
@@ -705,14 +714,25 @@ def build_model(donnees):
     modele.Params.TimeLimit = time_limit
     modele.Params.DualReductions = 0  # distingue INFEASIBLE de INF_OR_UNBD
 
-    # C3 : q >= 0 et borne de diversité q[f,r] <= Qmax_f
+    # C3 : q >= 0 et borne de diversité q[f,r] <= min(Qmax_f, portion_max_kg[f])
+    # et q[f,r] = 0 si le régime r est végétarien et vegetarien[f] == 0
+    vegetarien_map = {a["id_aliment"]: int(a.get("vegetarien", 1)) for a in aliments}
+    portion_max_map = {a["id_aliment"]: a.get("portion_max_kg") for a in aliments}
+    regimes_vege = {
+        r for r in R
+        if "veg" in str(r).lower() or "vég" in str(r).lower()
+    }
     q = {}
     for f in F:
-        borne_sup = qmax if utilisable[f] else 0.0
+        borne_f = qmax
+        if portion_max_map.get(f) is not None:
+            borne_f = min(qmax, float(portion_max_map[f]))
+        borne_sup = borne_f if utilisable[f] else 0.0
         for r in R:
+            ub_fr = 0.0 if (r in regimes_vege and vegetarien_map.get(f, 1) == 0) else borne_sup
             q[f, r] = modele.addVar(
                 lb=0.0,
-                ub=borne_sup,
+                ub=ub_fr,
                 name=f"q_{f}_{r}",
             )
 
@@ -745,12 +765,11 @@ def build_model(donnees):
                     name=f"C2_max_{r}_{nutriment}",
                 )
 
-    # C4 : stock par période. La demande étant identique à chaque période,
-    # la contrainte ∀t équivaut à utiliser le stock minimal de l'horizon.
+    # C4 : stock par jour. REPAS_PAR_JOUR * Σ_r POP_r * q[f,r] <= Stock_f.
     for f in F:
         if f in stocks and stocks[f] is not None:
             modele.addConstr(
-                gp.quicksum(float(population[r]) * q[f, r] for r in R)
+                REPAS_PAR_JOUR * gp.quicksum(float(population[r]) * q[f, r] for r in R)
                 <= float(stocks[f]),
                 name=f"C4_stock_{f}",
             )
@@ -976,7 +995,7 @@ def export_results(resultat, donnees):
         json.dump(
             {
                 "module": 3,
-                "departement": "Restauration",
+                "departement": "RES",
                 "cout_total": _arrondi(resultat["cout_total"]),
             },
             fichier,

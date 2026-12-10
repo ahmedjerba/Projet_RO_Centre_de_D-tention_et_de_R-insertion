@@ -157,6 +157,38 @@ def preparer(cle, args):
             raise ErreurRequete("Import introuvable, refaire l'upload.")
         data_in = dossier
         source = "importées"
+        if cle == "surpopulation":
+            cle_hash = hashlib.sha1(f"{data_in}_surpopulation".encode("utf-8")).hexdigest()[:16]
+            dossier_surpop = UPLOAD_ROOT / "_derived" / cle_hash
+            dossier_surpop.mkdir(parents=True, exist_ok=True)
+            df_res = pd.read_csv(data_in / "residents.csv")
+            nb_extra = max(1, math.floor(len(df_res) * 0.20 + 0.5))
+            extra = df_res.sample(n=nb_extra, replace=True, random_state=42).copy()
+            orig_ids = extra["id_resident"].tolist()
+            clone_ids = [f"SURPOP_{k + 1}" for k in range(nb_extra)]
+            extra["id_resident"] = clone_ids
+            pd.concat([df_res, extra], ignore_index=True).to_csv(
+                dossier_surpop / "residents.csv", index=False
+            )
+            shutil.copy(data_in / "unites.csv", dossier_surpop / "unites.csv")
+            df_comp = pd.read_csv(data_in / "compatibilite.csv")
+            clones_by_orig = {}
+            for o_id, c_id in zip(orig_ids, clone_ids):
+                clones_by_orig.setdefault(o_id, []).append(c_id)
+            extra_comp = []
+            for _, row in df_comp[df_comp["compatible"] == 0].iterrows():
+                a, b = row["id_resident1"], row["id_resident2"]
+                for ca in clones_by_orig.get(a, []):
+                    extra_comp.append({"id_resident1": ca, "id_resident2": b, "compatible": 0})
+                for cb in clones_by_orig.get(b, []):
+                    extra_comp.append({"id_resident1": a, "id_resident2": cb, "compatible": 0})
+                for ca in clones_by_orig.get(a, []):
+                    for cb in clones_by_orig.get(b, []):
+                        extra_comp.append({"id_resident1": ca, "id_resident2": cb, "compatible": 0})
+            if extra_comp:
+                df_comp = pd.concat([df_comp, pd.DataFrame(extra_comp)], ignore_index=True)
+            df_comp.to_csv(dossier_surpop / "compatibilite.csv", index=False)
+            data_in = dossier_surpop
     elif cle == "surpopulation":
         if not DATA_120.exists():
             raise ErreurRequete(
@@ -176,7 +208,7 @@ def preparer(cle, args):
         dossier_derive.mkdir(parents=True, exist_ok=True)
         df_unites = pd.read_csv(data_in / "unites.csv")
         df_unites["capacite_max"] = df_unites["capacite_max"].apply(
-            lambda c: max(0, math.floor(float(c) * coef_capacite + 0.5))
+            lambda c: max(0, math.floor(float(c) * coef_capacite))
         )
         df_unites.to_csv(dossier_derive / "unites.csv", index=False)
         for nom_f in ("residents.csv", "compatibilite.csv"):
@@ -299,12 +331,14 @@ def executer(cle, args):
     if out.get("resultats"):
         out["tensions"] = construire_tensions(out)
     ajouter_kpi(out)
+    out.setdefault("status", "unknown")
     cache_key = (
         cle,
         str(prep["data_in"]),
         tuple(sorted(prep["deltas"].items())),
         prep["taux_max_aile"],
         prep["max_profil5_par_unite"],
+        prep["time_limit"],
     )
     _LAST_RUN[cache_key] = out
     return out

@@ -184,13 +184,24 @@ def solve(scenario=None):
         if p in NOM:
             D[p, int(t)] += float(q) * facteur
 
-    C, L, QMIN, NOMF, CF = {}, {}, {}, {}, {}
+    C, L, QMIN, NOMF = {}, {}, {}, {}
+    cf_vals = {}
     for r in fourn.itertuples(index=False):
         C[r.id_produit, r.id_fournisseur] = float(r.prix_unitaire)
         L[r.id_fournisseur, r.id_produit] = int(r.delai_livraison_jours)
         QMIN[r.id_produit, r.id_fournisseur] = float(r.quantite_min_commande)
         NOMF[r.id_fournisseur] = r.nom_fournisseur
-        CF[r.id_fournisseur] = float(r.cout_fixe_commande)
+        cf_vals.setdefault(r.id_fournisseur, []).append(float(r.cout_fixe_commande))
+    CF = {}
+    warnings = []
+    for s_id, vals in cf_vals.items():
+        distinct = sorted(set(vals))
+        CF[s_id] = sum(vals) / len(vals)
+        if len(distinct) > 1:
+            warnings.append(
+                f"fournisseurs.csv : plusieurs cout_fixe_commande pour {s_id} ({distinct}) ; "
+                f"moyenne utilisée ({CF[s_id]:.2f})."
+            )
     offres = list(C.keys())                       # couples (p, s) autorisés
 
     # Stock cible : sécurité chaque jour ; en fin d'horizon on reconstitue au
@@ -242,8 +253,8 @@ def solve(scenario=None):
     # ── 7. Contraintes
     # C1 : bilan de stock (conservation des flux)
     for p in P:
-        for t in T:
-            prec = I0[p] if t == t0 else I[p, t - 1]
+        for idx, t in enumerate(T):
+            prec = I0[p] if idx == 0 else I[p, T[idx - 1]]
             m.addConstr(
                 I[p, t] == prec + gp.quicksum(q[k] for k in arrivees[p, t]) - D[p, t] + r[p, t],
                 name=f"C1_bilan_{p}_{t}")
@@ -329,8 +340,8 @@ def solve(scenario=None):
 
     stocks = []
     for p in P:
-        for t in T:
-            debut = I0[p] if t == t0 else I[p, t - 1].X
+        for idx, t in enumerate(T):
+            debut = I0[p] if idx == 0 else I[p, T[idx - 1]].X
             arr = sum(q[k].X for k in arrivees[p, t])
             stocks.append({
                 "id_produit": p, "nom": NOM[p], "categorie": CAT[p], "periode": t,
@@ -406,6 +417,7 @@ def solve(scenario=None):
         "stocks": stocks,
         "par_fournisseur": par_fournisseur,
         "fournisseurs": [{"id_fournisseur": s, "nom_fournisseur": NOMF[s]} for s in S],
+        "warnings": warnings,
     }
 
 

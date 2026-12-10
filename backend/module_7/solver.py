@@ -28,7 +28,7 @@ DATA_OUT = ROOT / "data" / "outputs" / "module_7"
 M1_OUT = ROOT / "data" / "outputs" / "module_1" / "residents_affectes.csv"
 
 DEPOT_ID = "D00"
-DEPARTEMENT = "SEC"
+DEPARTEMENT = "TRA"
 FENETRE_DEFAUT_MIN = 60.0
 SERVICE_DEFAUT_MIN = 5.0
 SEUIL_HAUTE_SECURITE = 4
@@ -245,10 +245,11 @@ def _solve_day(
             name=f"C3_capacite_{v}",
         )
 
-    # C4 : propagation des temps et fenêtres temporelles
-    M_time = 1500.0
+    # C4 : propagation des temps et fenêtres temporelles (big-M par arc)
+    l_k_map: dict[str, float] = {}
     for k in K:
         l_k = float(t_map[k]["heure_min"])
+        l_k_map[k] = l_k
         e_k = max(0.0, l_k - fenetre_min)
         for v in V:
             m.addConstr(AR[k, v] >= e_k * a[k, v], name=f"C4_win_min_{k}_{v}")
@@ -266,9 +267,10 @@ def _solve_day(
                 continue
             dt = duree[dest_of(i), dest_of(j)]
             srv = service_min if dest_of(i) != dest_of(j) else 0.0
+            m_ij = l_k_map[i] + srv + dt
             for v in V:
                 m.addConstr(
-                    AR[j, v] >= AR[i, v] + srv + dt - M_time * (1 - p[i, j, v]),
+                    AR[j, v] >= AR[i, v] + srv + dt - m_ij * (1 - p[i, j, v]),
                     name=f"C4_prop_{i}_{j}_{v}",
                 )
 

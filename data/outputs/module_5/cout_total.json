@@ -1,5 +1,6 @@
 {
   "module": 5,
-  "departement": "sécurité",
-  "cout_total": 28.86
+  "departement": "SEC",
+  "cout_total": 390.95,
+  "duree_min": 57.74
 }

@@ -8,6 +8,7 @@ from flask import Blueprint, jsonify, request
 from module_2.solver import solve
 
 module_2_bp = Blueprint("module_2", __name__, url_prefix="/api/module_2")
+bp = module_2_bp
 
 
 def _build_scenario_from_args(args, payload=None):

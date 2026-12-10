@@ -111,7 +111,22 @@ def _extract_run_kwargs() -> dict[str, Any]:
         get_param("bonus_interet"), "bonus_interet", default=0.2
     )
     max_ateliers = _parse_int(get_param("max_ateliers"), "max_ateliers", default=2)
-    export = _parse_bool(get_param("export"), default=True)
+    for param_nom, param_val in (
+        ("facteur", facteur),
+        ("boost_factor", boost_factor),
+        ("max_ateliers", max_ateliers),
+        ("budget_override", budget_override),
+        ("bonus_interet", bonus_interet),
+    ):
+        if param_val is not None and param_val < 0:
+            raise ValueError(f"Le paramètre '{param_nom}' ne peut pas être négatif ({param_val}).")
+
+    scenario_nom = str(get_param("scenario") or get_param("nom") or "base").strip().lower()
+    export_param = get_param("export")
+    if export_param is None:
+        export = scenario_nom == "base"
+    else:
+        export = _parse_bool(export_param, default=True) and scenario_nom == "base"
 
     if "boost_ateliers" in request.args:
         boost_raw: Any = request.args.getlist("boost_ateliers")
