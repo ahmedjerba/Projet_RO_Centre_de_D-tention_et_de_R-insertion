@@ -65,9 +65,13 @@ def solve(scenario=None):
         with open(DATA_OUT / "cout_total.json", "w", encoding="utf-8") as f:
             json.dump(resultat,f,ensure_ascii=False, indent=2)
         return {
+            "arcs_aut": arcs_aut,
+            "points": P,
+            "points_by_aile":POINTS_BY_AILE,
+            "priorites":PR,
+            "distances":DISTANCES,
             "visites":visites,
             "arcs":arcs
         }
 if __name__ == "__main__":
     out = solve()
-    print(out)
