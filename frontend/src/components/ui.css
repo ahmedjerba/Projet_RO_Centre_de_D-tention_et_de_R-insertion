@@ -115,8 +115,9 @@
 }
 
 .cdrs-btn--primary {
-  background: var(--encre);
-  color: var(--papier);
+  background: var(--encre, #0f172a);
+  color: #ffffff !important;
+  border-color: var(--encre, #0f172a);
 }
 
 .cdrs-btn--primary:disabled {
@@ -176,6 +177,7 @@
   from {
     opacity: 0;
   }
+
   to {
     opacity: 1;
   }
@@ -185,6 +187,7 @@
   0% {
     transform: translateX(-100%);
   }
+
   100% {
     transform: translateX(350%);
   }

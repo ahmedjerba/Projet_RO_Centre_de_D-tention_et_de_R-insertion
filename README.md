@@ -303,3 +303,66 @@ Ordre canonique : `M1 → M3 → M6 → M2 → M5 → M7 → M4 → M8` (`python
 
 - Tous les modules lisent leurs entrées de la période courante (`M3` lit `produits.csv:stock_initial` par défaut ; `M4` lit `budget.csv` par défaut).
 - Les sorties de `M6` (`stocks.csv`) et de `M8` (`budgets_alloues.csv`) alimentent la période **suivante** (`source_stock="stocks_m6"` pour `M3`, `periode="suivante"` pour `M4`).
+
+---
+
+## Jeux de données générés (`data/input/`, `seed = 42`)
+
+Les données d'entrée sont générées de manière reproductible par `python data/input/generate_data.py` :
+
+| Fichier CSV | Lignes | Description |
+|---|---:|---|
+| `residents.csv` | 100 | Résidents (profil sécuritaire, besoins médicaux, régime, intérêts) |
+| `unites.csv` | 19 | Unités d'hébergement (aile, capacité, niveau sécurité, médical) |
+| `compatibilite.csv` | 80 | Paires de résidents incompatibles (`compatible = 0`) |
+| `agents.csv` | 22 | Agents de sécurité (grade, coût horaire, disponibilités) |
+| `equipes.csv` | 6 | Équipes par vacation (coût fixe, effectif min/max) |
+| `ailes.csv` | 3 | Ailes (`A`, `B`, `C`) et besoins minimaux |
+| `periodes.csv` | 21 | Horizon 7 jours × 3 vacations (`matin`, `soir`, `nuit`) |
+| `aliments.csv` | 25 | Aliments (coût/kg, apports nutritionnels, `vegetarien`, `portion_max_kg`) |
+| `regimes.csv` | 4 | Régimes (`STD`, `DIAB`, `VEGE`, `HYPER`) et bornes nutritionnelles |
+| `residents_regime.csv` | 100 | Répartition des résidents par régime |
+| `produits.csv` | 25 | Produits (stock initial, stock sécurité, stock max, coût stockage) |
+| `fournisseurs.csv` | 50 | Offres fournisseurs (prix, délai livraison, Qmin, coût fixe) |
+| `demande_prevue.csv` | 175 | Demande prévisionnelle (25 produits × 7 jours) |
+| `points_surveillance.csv` | 26 | Points de surveillance internes (aile, priorité) |
+| `distances_internes.csv` | 206 | Graphe interne (distances et temps de trajet en min) |
+| `ailes_priorite.csv` | 3 | Nombre minimal de points visités par aile |
+| `ateliers.csv` | 11 | Ateliers de réinsertion (capacité, coût, bénéfice, lieu, prérequis) |
+| `aile_atelier.csv` | 33 | Matrice d'autorisation aile × atelier |
+| `destinations.csv` | 9 | Destinations externes + dépôt `D00` |
+| `distances_externes.csv` | 72 | Distances (km) et durées (min) entre destinations |
+| `vehicules.csv` | 7 | Flotte de véhicules (capacité, coût/km, disponibilité) |
+| `transferts.csv` | 20 | Demandes de transfert (résident, destination, date, heure) |
+| `budget.csv` | 6 | Enveloppes budgétaires par département (`SEC`, `RES`, `REI`, `TRA`, `MAI`, `ADM`) |
+| `contraintes_budget.csv` | 2 | `budget_total = 88000.0`, `part_max_securite = 0.45` |
+| `couts_modules.csv` | 6 | Rattachement modules → départements et coûts de référence |
+
+---
+
+## Exécution et reproductibilité
+
+### 1. Avec Docker (recommandé)
+```bash
+docker-compose up --build
+```
+- Backend Flask : `http://localhost:5000`
+- Frontend React : `http://localhost:5173`
+
+### 2. En local (sans Docker)
+```bash
+# Terminal 1 — Backend
+pip install -r backend/requirements.txt
+python backend/app.py
+
+# Terminal 2 — Frontend
+cd frontend
+npm install
+npm start
+```
+
+### 3. Reproduire tous les résultats du rapport
+```bash
+python run_chain.py          # Exécute M1 → M3 → M6 → M2 → M5 → M7 → M4 → M8
+python run_all_scenarios.py  # Exporte data/outputs/rapport_resultats.json et .csv
+```
