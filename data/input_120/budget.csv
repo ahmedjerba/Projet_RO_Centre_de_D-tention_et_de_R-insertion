@@ -1,0 +1,7 @@
+id_departement,nom,budget_alloue,budget_min_requis,budget_max,priorite
+SEC,Sécurité,33000,28000,40000,5
+RES,Restauration,9000,6500,13000,4
+REI,Réinsertion,14000,12800,20000,3
+TRA,Transport,3500,2000,6000,3
+MAI,Maintenance,7000,4000,10000,2
+ADM,Administration,9000,6000,13000,1

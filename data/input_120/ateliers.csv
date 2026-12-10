@@ -1,0 +1,12 @@
+id_atelier,nom,capacite_max,duree_heures,cout_par_session,type,benefice_reinsertion,lieu,niveau_etudes_min,peine_restante_min_mois
+AT01,Menuiserie,14,3,119,travail,7,interne,0,6
+AT02,Cuisine collective (hôtellerie),16,3,98,formation,8,interne,0,6
+AT03,Alphabétisation et remise à niveau,24,2,63,formation,6,interne,0,3
+AT04,Informatique et bureautique,16,2,112,formation,8,interne,1,6
+AT05,Espaces verts (chantier extérieur),10,4,154,travail,9,exterieur,0,12
+AT06,Peinture et second œuvre (CAP),12,3,126,formation,8,interne,0,9
+AT07,Sport collectif,28,2,42,sport,4,interne,0,1
+AT08,Musculation encadrée,18,2,49,sport,3,interne,0,1
+AT09,Préparation à la sortie et insertion pro,20,2,77,formation,9,interne,2,3
+AT10,Chantier d'insertion (recyclage),8,4,168,travail,10,exterieur,1,18
+AT11,Théâtre et expression,15,2,56,formation,5,interne,0,3

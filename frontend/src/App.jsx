@@ -1,121 +1,86 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
+import { Component, Suspense, lazy, useState } from 'react'
 import './App.css'
 
+/*
+ * Découverte automatique des modules : NE PAS modifier ce fichier pour ajouter un module.
+ * Chaque membre crée seulement son dossier :
+ *   src/modules/module_X/index.jsx    -> export default du composant React
+ *   src/modules/module_X/module.json  -> { "titre": "...", "type": "PL|PLNE|PLM", "description": "..." }
+ * Tous les autres fichiers du module (composants, CSS, utilitaires) restent dans ce dossier.
+ */
+const chargeurs = import.meta.glob('./modules/module_*/index.jsx')
+const metas = import.meta.glob('./modules/module_*/module.json', { eager: true, import: 'default' })
+
+const NB_MODULES = 8
+const MODULES = Array.from({ length: NB_MODULES }, (_, i) => {
+  const id = i + 1
+  const dossier = `./modules/module_${id}`
+  const meta = metas[`${dossier}/module.json`] ?? {}
+  const chargeur = chargeurs[`${dossier}/index.jsx`]
+  return {
+    id,
+    titre: meta.titre ?? `Module ${id}`,
+    type: meta.type ?? '',
+    description: meta.description ?? '',
+    // lazy : le code d'un module n'est chargé qu'à l'ouverture de son onglet
+    Composant: chargeur ? lazy(chargeur) : null,
+  }
+})
+
+// Une erreur dans un module n'empêche pas les autres de fonctionner
+class IsolationModule extends Component {
+  state = { erreur: null }
+  static getDerivedStateFromError(erreur) {
+    return { erreur }
+  }
+  render() {
+    if (this.state.erreur)
+      return (
+        <div className="app-erreur">
+          <strong>Le module {this.props.id} a rencontré une erreur.</strong>
+          <pre>{String(this.state.erreur?.message ?? this.state.erreur)}</pre>
+        </div>
+      )
+    return this.props.children
+  }
+}
+
 function App() {
-  const [count, setCount] = useState(0)
+  const [actif, setActif] = useState(() => (MODULES.find((m) => m.Composant) ?? MODULES[0]).id)
+  const mod = MODULES.find((m) => m.id === actif)
+  const { Composant } = mod
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
+    <div className="app">
+      <nav className="app-nav">
+        <div className="app-logo">
+          CDRS <span>Aide à la décision</span>
         </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
+        {MODULES.map((m) => (
+          <button
+            key={m.id}
+            className={(m.id === actif ? 'actif' : '') + (m.Composant ? '' : ' absent')}
+            onClick={() => setActif(m.id)}
+            title={m.description}
+          >
+            <b>M{m.id}</b> {m.titre} {m.type && <small>{m.type}</small>}
+          </button>
+        ))}
+      </nav>
+      <main className="app-contenu">
+        {Composant ? (
+          <IsolationModule key={mod.id} id={mod.id}>
+            <Suspense fallback={<p className="app-vide">Chargement du module {mod.id}…</p>}>
+              <Composant onNavigate={setActif} />
+            </Suspense>
+          </IsolationModule>
+        ) : (
+          <p className="app-vide">
+            Module {mod.id} : en cours de développement (dossier <code>src/modules/module_{mod.id}/</code> absent).
           </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+        )}
+      </main>
+    </div>
   )
 }
 

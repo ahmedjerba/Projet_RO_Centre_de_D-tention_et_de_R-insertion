@@ -1,0 +1,27 @@
+id_point,nom,aile,type,priorite
+P01,Sas d'entrée,A,couloir,1
+P02,Couloir principal A,A,couloir,2
+P03,Couloir Nord A,A,couloir,3
+P04,Couloir Sud A,A,couloir,3
+P05,Cellules A1-A5,A,cellule,3
+P06,Cellules A6-A10,A,cellule,3
+P07,Cellules A11-A15,A,cellule,3
+P08,Cour de promenade A,A,cour,2
+P09,Salle commune A,A,couloir,2
+P10,Couloir principal B,B,couloir,2
+P11,Couloir Nord B,B,couloir,3
+P12,Couloir Sud B,B,couloir,3
+P13,Cellules B1-B5,B,cellule,3
+P14,Cellules B6-B10,B,cellule,3
+P15,Cellules B11-B15,B,cellule,2
+P16,Infirmerie B,B,cellule,1
+P17,Cour de promenade B,B,cour,2
+P18,Accès ateliers B,B,couloir,2
+P19,Couloir principal C,C,couloir,1
+P20,Couloir Nord C,C,couloir,2
+P21,Couloir Sud C,C,couloir,2
+P22,Cellules C1-C5,C,cellule,2
+P23,Cellules C6-C10,C,cellule,2
+P24,Quartier d'isolement C,C,cellule,1
+P25,Cour sécurisée C,C,cour,1
+P26,Sas de sécurité C,C,couloir,1

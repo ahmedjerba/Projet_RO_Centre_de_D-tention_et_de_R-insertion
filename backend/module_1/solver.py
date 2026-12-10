@@ -32,6 +32,10 @@ def solve(scenario=None):
     data_in = Path(scenario.get("data_in", DATA_IN))
     delta = scenario.get("delta_niveau_aile", {})
     time_limit = float(scenario.get("time_limit", 60))
+    taux_max_aile = float(scenario.get("taux_max_aile", 1.0))
+    max_profil5 = scenario.get("max_profil5_par_unite", None)
+    if max_profil5 is not None:
+        max_profil5 = int(max_profil5)
 
     # ── 1. Lecture des données ─────────────────────────────────────
     res = pd.read_csv(data_in / "residents.csv")
@@ -111,6 +115,34 @@ def solve(scenario=None):
             if (a, j) in x and (b, j) in x:
                 m.addConstr(x[a, j] + x[b, j] <= 1, name=f"C5_{k}_{j}")
 
+    contraintes_actives = ["C1_unique", "C2_capacite", "C3_securite", "C4_medical", "C5_incompatibilite"]
+
+    # E1 : taux d'occupation maximal par aile
+    if taux_max_aile < 1.0:
+        for aile_nom in sorted(set(AILE.values())):
+            unites_aile = [j for j in J if AILE[j] == aile_nom]
+            cap_aile = sum(CAP[j] for j in unites_aile)
+            m.addConstr(
+                gp.quicksum(x[i, j] for i in I for j in unites_aile if (i, j) in x)
+                <= taux_max_aile * cap_aile,
+                name=f"E1_taux_aile_{aile_nom}",
+            )
+        contraintes_actives.append("E1_taux_max_aile")
+
+    # E2 : nombre maximal de résidents de profil 5 par unité
+    if max_profil5 is not None:
+        profil5_I = [i for i in I if int(NP[i]) == 5]
+        for j in J:
+            m.addConstr(
+                gp.quicksum(x[i, j] for i in profil5_I if (i, j) in x) <= max_profil5,
+                name=f"E2_profil5_{j}",
+            )
+        contraintes_actives.append("E2_max_profil5_par_unite")
+
+    m.update()
+    num_vars = int(m.NumVars)
+    num_constrs = int(m.NumConstrs)
+
     # ── 7. Résolution
     m.optimize()
 
@@ -123,11 +155,21 @@ def solve(scenario=None):
             "scenario": nom,
             "message": "Modèle infaisable (capacité, sécurité, médical ou incompatibilités).",
             "contraintes_en_conflit": conflits[:50],
+            "num_vars": num_vars,
+            "num_constrs": num_constrs,
+            "contraintes_actives": contraintes_actives,
         }
 
     if m.SolCount == 0:  # limite de temps atteinte sans aucune solution
-        return {"status": "time_limit", "scenario": nom, "obj": None,
-                "message": "Aucune solution trouvée dans le temps imparti."}
+        return {
+            "status": "time_limit",
+            "scenario": nom,
+            "obj": None,
+            "message": "Aucune solution trouvée dans le temps imparti.",
+            "num_vars": num_vars,
+            "num_constrs": num_constrs,
+            "contraintes_actives": contraintes_actives,
+        }
 
     statut = "optimal" if m.Status == GRB.OPTIMAL else "time_limit"
 
@@ -151,6 +193,15 @@ def solve(scenario=None):
     with open(sortie / "cout_total.json", "w", encoding="utf-8") as f:
         json.dump({"module": 1, "departement": "Hebergement",
                    "cout_total": float(m.ObjVal)}, f, ensure_ascii=False)
+    if nom == "base":
+        with open(sortie / "kpi.json", "w", encoding="utf-8") as f:
+            json.dump({
+                "num_vars": num_vars,
+                "num_constrs": num_constrs,
+                "contraintes_actives": contraintes_actives,
+                "obj": float(m.ObjVal),
+                "temps_s": round(m.Runtime, 2),
+            }, f, ensure_ascii=False, indent=2)
 
     # Détails pour l'interface (tableau + graphiques Plotly)
     resultats = [
@@ -174,6 +225,9 @@ def solve(scenario=None):
         "temps_s": round(m.Runtime, 2),
         "nb_residents": len(I),
         "capacite_totale": int(sum(CAP.values())),
+        "num_vars": num_vars,
+        "num_constrs": num_constrs,
+        "contraintes_actives": contraintes_actives,
         "resultats": resultats,
         "occupation": occupation,
     }

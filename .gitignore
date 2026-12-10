@@ -226,3 +226,5 @@ venv/
 __pycache__/
 .env
 gurobi.lic
+data/uploads/
+data/input/*.bak

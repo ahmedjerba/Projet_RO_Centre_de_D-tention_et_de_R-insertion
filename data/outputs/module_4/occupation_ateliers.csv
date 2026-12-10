@@ -1,0 +1,12 @@
+id_atelier,nom,type,lieu,capacite_max,capacite_base,inscrits,taux_occupation_pct,cout_par_session,cout_total_atelier,benefice_total_atelier
+AT01,Menuiserie,travail,interne,14,14,12,85.71,119.0,1428.0,84.0
+AT02,Cuisine collective (hôtellerie),formation,interne,16,16,16,100.0,98.0,1568.0,128.0
+AT03,Alphabétisation et remise à niveau,formation,interne,24,24,24,100.0,63.0,1512.0,144.0
+AT04,Informatique et bureautique,formation,interne,16,16,16,100.0,112.0,1792.0,128.0
+AT05,Espaces verts (chantier extérieur),travail,exterieur,10,10,7,70.0,154.0,1078.0,63.0
+AT06,Peinture et second œuvre (CAP),formation,interne,12,12,12,100.0,126.0,1512.0,96.0
+AT07,Sport collectif,sport,interne,28,28,28,100.0,42.0,1176.0,112.0
+AT08,Musculation encadrée,sport,interne,18,18,18,100.0,49.0,882.0,54.0
+AT09,Préparation à la sortie et insertion pro,formation,interne,20,20,20,100.0,77.0,1540.0,180.0
+AT10,Chantier d'insertion (recyclage),travail,exterieur,8,8,4,50.0,168.0,672.0,40.0
+AT11,Théâtre et expression,formation,interne,15,15,15,100.0,56.0,840.0,75.0
