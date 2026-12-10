@@ -18,7 +18,7 @@ import './Module5.css';
  
 const ENDPOINT = '/api/module_5/run';
  
-const DEFAUT_T_MAX = 60;
+const DEFAUT_T_MAX = 30;
 const DEFAUT_TIME_LIMIT = 60;
 const DEFAUT_IMPORTANCE = 1;
  
