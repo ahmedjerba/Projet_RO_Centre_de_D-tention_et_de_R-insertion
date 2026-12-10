@@ -4,22 +4,26 @@ Ordre canonique : M1 -> M3 -> M6 -> M2 -> M5 -> M7 -> M4 -> M8
 """
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
+import pandas as pd
+
 ROOT = Path(__file__).resolve().parent
 BACKEND = ROOT / "backend"
-if str(BACKEND) not in sys.path:
-    sys.path.insert(0, str(BACKEND))
+for p in (str(ROOT), str(BACKEND)):
+    if p not in sys.path:
+        sys.path.insert(0, p)
 
-from module_1.solver import solve as solve_m1
-from module_2.solver import solve as solve_m2
-from module_3.solver import solve as solve_m3
-from module_4.solver import solve as solve_m4
-from module_5.solver import solve as solve_m5
-from module_6.solver import solve as solve_m6
-from module_7.solver import solve as solve_m7
-from module_8.solver import solve as solve_m8
+from backend.module_1.solver import solve as solve_m1
+from backend.module_2.solver import solve as solve_m2
+from backend.module_3.solver import solve as solve_m3
+from backend.module_4.solver import solve as solve_m4
+from backend.module_5.solver import solve as solve_m5
+from backend.module_6.solver import solve as solve_m6
+from backend.module_7.solver import solve as solve_m7
+from backend.module_8.solver import solve as solve_m8
 
 
 def run_chain() -> dict:
