@@ -1,0 +1,50 @@
+@import '../module_1/Module1.css';
+
+.m5-param-champ {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+ 
+.m5-param-label {
+  font-size: 13px;
+  color: rgba(32, 38, 46, 0.85);
+}
+ 
+.m5-param-input {
+  width: 100%;
+  padding: 6px 8px;
+  font: inherit;
+  color: #20262e;
+  background: #fbfbfa;
+  border: 1px solid rgba(32, 38, 46, 0.3);
+  border-radius: 4px;
+}
+ 
+.m5-param-input:focus-visible,
+.m5-range-input:focus-visible {
+  outline: 2px solid #20262e;
+  outline-offset: 2px;
+}
+ 
+.m5-range-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+ 
+.m5-range-output {
+  font-size: 13px;
+  color: rgba(32, 38, 46, 0.72);
+}
+ 
+.m5-range-input {
+  width: 100%;
+}
+ 
+.m5-reset-params {
+  margin-bottom: 12px;
+}
+ 

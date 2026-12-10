@@ -71,7 +71,8 @@ def solve(scenario=None):
             "priorites":PR,
             "distances":DISTANCES,
             "visites":visites,
-            "arcs":arcs
+            "arcs":arcs,
+            "resultat": resultat.get("cout_total")
         }
 if __name__ == "__main__":
     out = solve()

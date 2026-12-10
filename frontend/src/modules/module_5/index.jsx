@@ -1,0 +1,1 @@
+export { Module5 as default } from './Module5.jsx'
