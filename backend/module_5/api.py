@@ -40,13 +40,13 @@ except ImportError:
 
 UPLOAD_ROOT = ROOT / "data" / "uploads" / "module_5"
 
-DEFAUT_T_MAX = 30.0
+DEFAUT_T_MAX = 60.0
 DEFAUT_TIME_LIMIT = 60.0
 DEFAUT_IMPORTANCE = 1.0
 
 FICHIERS = {
     "points_surveillance": "points_surveillance.csv",
-    "distances": "distances.csv",
+    "distances": "distances_internes.csv",
     "ailes":"ailes.csv",
     "ailes_priorite":"ailes_priorite.csv",
 }
@@ -60,7 +60,7 @@ COLONNES_REQUISES = {
 }
 
 SCENARIOS = {
-    "base": "Base (durée max 30 min)",
+    "base": "Base (durée max 60 min)",
     "renfort_securite": "Renfort sécurité (+1 ronde par allée)",
     "ronde_rapide": "Ronde rapide (durée max 20 min)",
     "haute_priorite": "Focus priorités (importance ×2,5)",

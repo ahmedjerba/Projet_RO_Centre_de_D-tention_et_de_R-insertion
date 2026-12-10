@@ -37,7 +37,7 @@ const STATUT_LIBELLES = {
 const GRAVITE_ORDRE = { bloquant: 0, attention: 1, info: 2 };
 const GRAVITE_LIBELLES = { bloquant: 'Bloquant', attention: 'Attention', info: 'Information' };
 
-const DEFAUT_T_MAX = 30;
+const DEFAUT_T_MAX = 60;
 const DEFAUT_TIME_LIMIT = 60;
 const DEFAUT_IMPORTANCE = 1;
 
@@ -804,7 +804,7 @@ export function Module5({ onNavigate }) {
       description="Choisit les liaisons à parcourir entre les points de surveillance de chaque allée afin de couvrir les points les plus prioritaires, tout en limitant la durée totale de la ronde."
       recoitDe={[{ id: 1, libelle: 'M1 Affectation des résidents' }]}
       envoieA={[]}
-      entrees={['points_surveillance.csv', 'distances.csv']}
+      entrees={['points_surveillance.csv', 'distances_internes.csv']}
       sorties={['rondes.json', 'cout_total.json']}
       ailesActives={ailesDisponibles}
       panneau={panneau}
