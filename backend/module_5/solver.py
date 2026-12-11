@@ -111,7 +111,7 @@ def solve(scenario=None):
             "distances": DISTANCES,
             "visites": visites,
             "arcs": arcs,
-            "resultat": cout_euros,
+            "resultat": duree_min,
         }
 if __name__ == "__main__":
     out = solve()

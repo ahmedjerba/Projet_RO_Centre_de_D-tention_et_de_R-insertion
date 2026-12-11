@@ -60,7 +60,7 @@ COLONNES_REQUISES = {
 }
 
 SCENARIOS = {
-    "base": "Base (durée max 30 min)",
+    "base": "Base (durée max 60 min)",
     "renfort_securite": "Renfort sécurité (+1 ronde par allée)",
     "ronde_rapide": "Ronde rapide (durée max 20 min)",
     "haute_priorite": "Focus priorités (importance ×2,5)",
